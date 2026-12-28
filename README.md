@@ -1,8 +1,8 @@
-# Workbench Harness · 工作台 Harness
+# Workbench Studio Harness
 
-**一份 JSON 定义流程，聊天卡片与终端接力完成。** 从 8 个可运行的案例中选一个，替换字段、操作和产物，就能试跑自己的工作台。
+**在画布上搭工作台，在聊天和终端里接力完成。** 从 8 个可运行的案例开始，点选节点、修改表单、连接审核与退回分支。保存一次，浏览器和终端都能打开同一套流程。
 
-[快速上手](#快速上手) · [写一个案例](docs/authoring.md) · [把卡片嵌进聊天](docs/integration.md) · [English](docs/english.md) · [Apache-2.0](LICENSE)
+[快速上手](#快速上手) · [画布使用指南](docs/studio.md) · [写一个案例](docs/authoring.md) · [把卡片嵌进聊天](docs/integration.md) · [English](docs/english.md) · [Apache-2.0](LICENSE)
 
 ![工作台案例库，包含自媒体创作、审稿、分镜和协作案例](docs/images/cases.png)
 
@@ -11,8 +11,8 @@
 需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。首次安装会下载依赖。运行示例无需配置模型、平台密钥或云服务。
 
 ```sh
-git clone https://github.com/PeterGuy326/workbench-harness.git
-cd workbench-harness
+git clone https://github.com/PeterGuy326/workbench-studio-harness.git
+cd workbench-studio-harness
 uv sync --locked
 uv run wh web
 ```
@@ -21,7 +21,7 @@ uv run wh web
 
 **第一次体验建议用「自媒体创作工作台」。**
 
-1. 在网页改写示例稿，点「生成草稿与分镜」。分别查看公众号、知乎、头条和掘金四份草稿，以及分镜和 SRT 字幕。
+1. 点击精选案例的「开始运行」，改写示例稿，再点「生成草稿与分镜」。分别查看公众号、知乎、头条和掘金四份草稿，以及分镜和 SRT 字幕。
 2. 试一次「退回修改」，填写意见，重新生成。新旧产物按版本分开保存。
 3. 核对后勾选确认，点「通过并模拟提交」。本地收件箱会登记请求，卡片停在「核对回执」。
 4. 在终端按 `F3` 打开该记录，按 `Ctrl+S` 查询回执。回到网页点刷新，两个界面都会显示完成。原卡片无法重复执行提交。
@@ -30,9 +30,18 @@ uv run wh web
 
 > 案例使用本地模板、模拟回执和示例内容。按钮不会发布文章、付款、部署、联系客户或生成虚假互动。文章转分镜产出剪辑方案和字幕，成片需另行制作。
 
-## 五分钟写出自己的案例
+## 在画布里搭建自己的工作台
 
-在网页点击「新建案例」，可以从现有模板复制、实时预览和下载 JSON。也可以直接从命令行开始。
+![工作台的节点、审稿分支和 A2UI 实时预览](docs/images/studio.png)
+
+1. 进入[创作案例画布](http://localhost:18028/#studio/creator/review)，点「人工审稿」。在右侧改标题和说明，展开「字段与操作」设置输入、必填项与分支去向。
+2. 点连线上的 `+`，在两个节点之间插入一次确认。切换 A2UI、终端和消息预览，检查同一个节点在三个视图里的内容。
+3. 点「保存」，给案例取名。内置案例会自动分配新的副本 ID。打开终端按 `F2`，也能看到刚保存的案例。
+4. 点「试运行」，用测试输入完整走一遍。单独点预览卡片里的按钮，只会切到下一个节点。
+
+[画布操作与版本管理](docs/studio.md) · [JSON 编辑器](http://localhost:18028/#build) · [组件库](http://localhost:18028/#catalog)
+
+也可以直接从命令行创建。
 
 ```sh
 uv run wh init my-first
@@ -78,7 +87,7 @@ uv run wh --cases my-first.json web --port 18029
 
 - 开始运行时保存流程快照。每次成功的操作在同一笔 SQLite 事务中写入新版本、事件和产物，备注不改变卡片版本。
 - 每个按钮携带来源、事件名和版本。重复请求可以读回当前状态，过期卡片会收到 HTTP 409。模拟收件箱只用于练习，外部系统仍需独立的幂等与对账机制。
-- 默认在 `~/.local/share/workbench-harness/runs.db` 保存输入与日志，设置 `XDG_DATA_HOME` 可变更数据根目录。也可以把 `--db PATH` 放在子命令前。多个界面要使用同一个数据库。
+- 默认在 `~/.local/share/workbench-harness/runs.db` 保存案例、运行快照、输入与日志，设置 `XDG_DATA_HOME` 可变更数据根目录。也可以把 `--db PATH` 放在子命令前。多个界面要使用同一个数据库。
 - 面向单机个人使用，只监听回环地址。数据库、导出和日志包含明文业务内容，不要填写密钥或直接公开它们。内置聊天通过命令和按钮驱动，没有接入外部大模型。
 
 ## 开发与验证
@@ -91,6 +100,6 @@ uv run python examples/agent_roundtrip.py
 uv run python scripts/check_a2ui.py --fetch
 ```
 
-最后一条命令按固定提交下载上游协议文件，校验 SHA-256 后核对消息、组件和事件。已有这些文件时，使用 `--dir PATH` 离线验证。前端静态资源随 Python 包分发，无需 Node 构建。
+最后一条命令按固定提交下载上游协议文件，校验 SHA-256 后核对消息、组件和事件。已有这些文件时，使用 `--dir PATH` 离线验证。前端静态资源随 Python 包分发，无需 Node 构建。使用 Node.js 22.14+ 时，可额外运行 `node --test tests/studio.test.mjs` 检查布局与草稿行为。
 
 欢迎贡献小而完整的 [案例](CONTRIBUTING.md)。代码与原创示例采用 [Apache License 2.0](LICENSE)。

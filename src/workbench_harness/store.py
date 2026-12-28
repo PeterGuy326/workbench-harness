@@ -1,5 +1,7 @@
 """Versioned, transactional workflow store. A run pins the definition it started with."""
 
+from __future__ import annotations
+
 import hashlib
 import json
 import os
@@ -15,6 +17,8 @@ from .surface import Envelope, compile_surface, now, surface_id
 from .tools import produce
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS library(
+ id TEXT PRIMARY KEY, recipe TEXT NOT NULL, revision INTEGER NOT NULL, updated TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS runs(
  id TEXT PRIMARY KEY, recipe TEXT NOT NULL, title TEXT NOT NULL, case_id TEXT NOT NULL,
  step TEXT NOT NULL, step_title TEXT NOT NULL, rev INTEGER NOT NULL, done INTEGER NOT NULL,
@@ -61,7 +65,7 @@ def summary(row) -> dict:
 class Store:
     def __init__(self, path: Path | None = None, cases: dict[str, Recipe] | None = None):
         self.path = (path or default_db()).expanduser().resolve()
-        self.cases = load_cases() if cases is None else cases
+        self.templates = load_cases() if cases is None else cases
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         if not self.path.exists():
             self.path.touch(mode=0o600, exist_ok=True)
@@ -101,10 +105,50 @@ class Store:
                 for r in con.execute("SELECT * FROM runs ORDER BY updated DESC,rowid DESC")
             ]
 
+    def library(self) -> list[tuple[Recipe, int]]:
+        """Loaded files have precedence. Refresh saved definitions for every client."""
+        with self.db() as con:
+            items = [(recipe, 0) for recipe in self.templates.values()]
+            for row in con.execute("SELECT * FROM library ORDER BY updated DESC, rowid DESC"):
+                if row["id"] not in self.templates:
+                    items.append((Recipe.model_validate_json(row["recipe"]), row["revision"]))
+        return items
+
+    @property
+    def cases(self) -> dict[str, Recipe]:
+        return {recipe.id: recipe for recipe, _ in self.library()}
+
+    def case_summaries(self) -> list[dict]:
+        return [
+            recipe.summary_data() | ({"savedVersion": version} if version else {})
+            for recipe, version in self.library()
+        ]
+
+    def save_case(self, recipe: Recipe, previous: int = 0) -> dict:
+        """Save a template explicitly. Running sessions retain their original recipe."""
+        if recipe.id in self.templates:
+            raise Problem("模板和文件案例为只读，请换一个案例 ID", 409)
+        with self.db(True) as con:
+            row = con.execute("SELECT revision FROM library WHERE id=?", (recipe.id,)).fetchone()
+            version = row["revision"] if row else 0
+            if version != previous:
+                raise Problem("该 ID 已存在或版本已更新，请下载草稿或换一个 ID 另存", 409)
+            con.execute(
+                "INSERT INTO library(id,recipe,revision,updated) VALUES (?,?,?,?) "
+                "ON CONFLICT(id) DO UPDATE SET recipe=excluded.recipe, "
+                "revision=excluded.revision, updated=excluded.updated",
+                (recipe.id, recipe.model_dump_json(exclude_defaults=True), version + 1, now()),
+            )
+        return recipe.summary_data() | {"savedVersion": version + 1}
+
     def case(self, slug: str) -> Recipe:
-        if slug not in self.cases:
+        if slug in self.templates:
+            return self.templates[slug]
+        with self.db() as con:
+            row = con.execute("SELECT recipe FROM library WHERE id=?", (slug,)).fetchone()
+        if not row:
             raise Problem("找不到这个案例", 404)
-        return self.cases[slug]
+        return Recipe.model_validate_json(row["recipe"])
 
     def create(self, slug: str) -> dict:
         return self.start(self.case(slug))

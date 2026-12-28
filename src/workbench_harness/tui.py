@@ -112,7 +112,7 @@ class Renderer:
 
 
 class Workbench(App):
-    TITLE = "Workbench Harness"
+    TITLE = "Workbench Studio Harness"
     CSS_PATH = "tui.tcss"
     BINDINGS = [
         Binding("f2", "cases", "案例"),
@@ -133,7 +133,7 @@ class Workbench(App):
         self.busy = False
 
     def compose(self) -> ComposeResult:
-        yield Static("  ◈   WORKBENCH  /  HARNESS       本机工作台", id="brand")
+        yield Static("  ◈   WORKBENCH  /  STUDIO      本机工作台", id="brand")
         with Horizontal(id="body"):
             yield VerticalScroll(id="nav", can_focus=False)
             yield VerticalScroll(id="main", can_focus=False)
@@ -224,8 +224,8 @@ class Workbench(App):
         self.status_line("Tab 切换字段    Enter 选定    Ctrl+S 执行主操作")
         if not self.current:
             await main.mount(
-                text("工作台 Harness", "hero"),
-                text("选择左侧案例，按 Enter 开始。", "lead"),
+                text("Workbench Studio", "hero"),
+                text("选择内置或已保存的案例，按 Enter 开始。", "lead"),
                 text("01   在终端填写表单，或从聊天继续处理。", "fact"),
                 text("02   用 F4 查看按版本保存的本地产物。", "fact"),
                 text("03   按 F6 检查驱动当前卡片的 A2UI 消息。", "fact"),

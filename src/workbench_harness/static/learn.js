@@ -1,9 +1,9 @@
 import { h, link, button, icon, api, toast, pretty, codeblock, popup, download } from "./ui.js";
+import { draft } from "./drafts.js";
 import { card } from "./surface.js";
 
 const head = (title, sub, tools) =>
   h("div", "page-head", h("div", "", h("h1", "", title), h("p", "sub", sub)), tools);
-const edits = new Map();
 
 export async function library({ content, active }) {
   const data = await api("/catalog");
@@ -100,15 +100,10 @@ export async function library({ content, active }) {
 }
 
 export async function builder({ content, active, cases, navigate }, id) {
-  if (id && !cases.some((c) => c.id === id)) throw new Error("没有这个模板");
-  const data = await api(id ? "/cases/" + id : "/starter");
+  const key = id || "-",
+    buffer = await draft(cases, key);
   if (!active()) return;
-  if (id) {
-    data.id = "my-" + id.slice(0, 43).replace(/-+$/, "");
-    data.title = data.title.slice(0, 73) + " · 副本";
-  }
-  let key = id || "-",
-    last = 0;
+  let last = 0;
   const editor = h("textarea", {
     "aria-label": "流程 JSON",
     class: "json-editor",
@@ -116,10 +111,11 @@ export async function builder({ content, active, cases, navigate }, id) {
     wrap: "off",
     autocomplete: "off",
   });
-  editor.value = edits.get(key) ?? pretty(data);
+  editor.value = buffer.value;
   const preview = h("div", "build-preview");
   const status = h("div", { role: "status", class: "validate" });
   const run = button("试运行", launch, "btn primary", "play");
+  const visual = button("打开画布", () => navigate("#studio/" + key), "btn", "canvas");
   const templates = h(
     "select",
     {
@@ -127,7 +123,13 @@ export async function builder({ content, active, cases, navigate }, id) {
       onchange: (e) => navigate("#build" + (e.target.value ? "/" + e.target.value : "")),
     },
     h("option", { value: "" }, "交接卡 · 最小模板"),
-    cases.map((c) => h("option", { value: c.id, selected: c.id === id }, c.title)),
+    cases.map((c) =>
+      h(
+        "option",
+        { value: c.id, selected: c.id === id },
+        c.savedVersion ? c.title + " · 本机" : c.title,
+      ),
+    ),
   );
   const report = (msg, error = false) => {
     status.classList.toggle("invalid", error);
@@ -136,10 +138,10 @@ export async function builder({ content, active, cases, navigate }, id) {
   const current = () => JSON.parse(editor.value);
   async function validate() {
     const ticket = ++last;
-    run.disabled = true;
+    visual.disabled = run.disabled = true;
     try {
       const input = current();
-      if (cases.some((c) => c.id === input?.id)) throw new Error("请修改 id，避免与现有案例重名");
+      if (buffer.conflicts(input?.id)) throw new Error("请修改 id，避免与现有案例重名");
       const result = await api("/preview", input);
       if (ticket !== last || !active()) return;
       const demo = card(result.surface, (event) =>
@@ -157,7 +159,7 @@ export async function builder({ content, active, cases, navigate }, id) {
         ),
       );
       report("已通过校验 · " + result.case.steps.length + " 个节点");
-      run.disabled = false;
+      visual.disabled = run.disabled = false;
     } catch (e) {
       if (ticket === last) {
         report(e.message, true);
@@ -167,21 +169,21 @@ export async function builder({ content, active, cases, navigate }, id) {
   }
   async function launch() {
     if (run.disabled) return;
-    run.disabled = true;
+    visual.disabled = run.disabled = true;
     try {
       const result = await api("/custom", current());
       if (active()) navigate("#run/" + result.id);
     } catch (e) {
       report(e.message, true);
     } finally {
-      run.disabled = false;
+      visual.disabled = run.disabled = false;
     }
   }
   let timer;
   editor.oninput = () => {
-    edits.set(key, editor.value);
+    buffer.update(editor.value);
     last++;
-    run.disabled = true;
+    visual.disabled = run.disabled = true;
     clearTimeout(timer);
     timer = setTimeout(validate, 320);
   };
@@ -235,9 +237,9 @@ export async function builder({ content, active, cases, navigate }, id) {
       "div",
       "page",
       head(
-        "新建案例",
-        "从模板开始，改动会即时预览。下载 JSON 可在其他机器复用。",
-        h("div", "buttons", save, run),
+        "JSON 编辑器",
+        "改动会同步到画布。可以在画布保存案例，或下载 JSON。",
+        h("div", "buttons", visual, save, run),
       ),
       h(
         "div",
@@ -274,13 +276,13 @@ export function guide({ content }) {
         h(
           "p",
           "",
-          "打开案例库，点「查看流程」了解每一步，或从「新建案例」复制现有模板。输入只在提交时保存。普通消息作为备注，/ 列出可以执行的操作。",
+          "打开案例库，点「打开画布」编辑流程。选择节点调整标题、说明、字段和动作，在右侧预览卡片。点「保存」放入本机案例库。点「试运行」才会创建运行记录。",
         ),
         h(
           "div",
           "buttons",
           link("#cases", "btn primary", "进入案例库", icon("right", 16)),
-          link("#build", "btn", "新建案例"),
+          link("#studio/-", "btn", "新建案例"),
         ),
       ),
       section(

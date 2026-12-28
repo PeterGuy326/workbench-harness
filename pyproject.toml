@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "workbench-harness"
-version = "0.1.0"
+version = "0.2.0"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-description = "Run the same human-in-the-loop workflow in a terminal and an A2UI chat."
+description = "Design workflows on a visual canvas and run them in a terminal and an A2UI chat."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/PeterGuy326/workbench-harness"
+Repository = "https://github.com/PeterGuy326/workbench-studio-harness"
 
 [project.scripts]
 wh = "workbench_harness.cli:main"

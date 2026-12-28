@@ -1,6 +1,12 @@
 import "./embed.js";
 import { $, api, codeblock, h } from "./ui.js";
 
+try {
+  if (localStorage.getItem("workbench.theme") === "light")
+    document.documentElement.dataset.theme = "light";
+} catch {
+  /* Browser storage is optional. */
+}
 const snippet = `<workbench-card id="card"></workbench-card>
 <script type="module">
   import "./embed.js";
@@ -13,6 +19,7 @@ const snippet = `<workbench-card id="card"></workbench-card>
 </script>`;
 $("#source").append(codeblock(snippet, "HTML"));
 const item = $("#card");
+if (document.documentElement.dataset.theme === "light") item.dataset.theme = "light";
 item.addEventListener("workbench-action", ({ detail }) => {
   $("#event").replaceChildren(codeblock(JSON.stringify(detail, null, 2), "ACTION"));
 });

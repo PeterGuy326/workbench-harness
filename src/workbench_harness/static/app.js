@@ -1,18 +1,50 @@
 import { $, h, link, button, tool, icon, api, toast, badge, popup, date, codeblock } from "./ui.js";
+import { studio } from "./studio.js";
 import { chat } from "./chat.js";
 import { library, builder, guide } from "./learn.js";
 
+const themeKey = "workbench.theme";
+try {
+  if (localStorage.getItem(themeKey) === "light") document.documentElement.dataset.theme = "light";
+} catch {
+  /* Private windows may block storage. */
+}
+function themeButton() {
+  const day = document.documentElement.dataset.theme === "light";
+  const el = tool("切换到" + (day ? "深色" : "浅色") + "模式", day ? "moon" : "sun", () => {
+    const next = day ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(themeKey, next);
+    } catch {
+      /* Keep the theme for this tab. */
+    }
+    const replacement = themeButton();
+    el.replaceWith(replacement);
+    replacement.focus({ preventScroll: true });
+  });
+  el.classList.add("theme-button");
+  return el;
+}
 const content = $("#content");
 const side = $("#side");
 const titles = {
   cases: "案例库",
+  studio: "搭建画布",
   run: "交互工作台",
   catalog: "组件库",
   history: "运行记录",
-  build: "新建案例",
+  build: "JSON 编辑器",
   guide: "快速上手",
 };
-const menus = { cases: "grid", run: "chat", catalog: "blocks", history: "history" };
+const menus = {
+  cases: "grid",
+  studio: "canvas",
+  run: "chat",
+  catalog: "blocks",
+  build: "code",
+  history: "history",
+};
 let cases = [],
   runs = [],
   config = {},
@@ -57,7 +89,7 @@ function nav(mode, id) {
       "#cases",
       "brand",
       h("img", { src: "/assets/mark.svg", width: 36, height: 36, alt: "" }),
-      h("span", "", "Workbench", h("small", "", "HARNESS")),
+      h("span", "", "Workbench", h("small", "", "STUDIO")),
     ),
     h(
       "nav",
@@ -93,7 +125,7 @@ function header(mode, title) {
         },
         icon("menu", 20),
       ),
-      link("#cases", "home-label", "工作台 Harness"),
+      link("#cases", "home-label", "Workbench Studio"),
       icon("next", 14),
       h("span", "", title || titles[mode]),
     ),
@@ -101,12 +133,15 @@ function header(mode, title) {
       "div",
       "top-actions",
       h("span", "online", h("i", ""), "本地模式"),
-      mode === "build"
-        ? link("#guide", "btn", "快速上手")
-        : link("#build", "btn primary", icon("plus", 16), "新建案例"),
+      themeButton(),
+      mode === "studio"
+        ? link("#guide", "btn guide-link", icon("book", 16), "快速上手")
+        : mode === "build"
+          ? link("#guide", "btn", "快速上手")
+          : link("#studio/-", "btn primary", icon("plus", 16), "新建案例"),
     ),
   );
-  document.title = (title || titles[mode]) + " · Workbench Harness";
+  document.title = (title || titles[mode]) + " · Workbench Studio Harness";
 }
 async function start(id) {
   if (document.body.hasAttribute("data-starting")) return;
@@ -137,7 +172,8 @@ function flow(item) {
     h(
       "div",
       "buttons end",
-      link("#build/" + item.id, "btn", icon("code", 17), "复制为新案例"),
+      link("#build/" + item.id, "btn", icon("code", 17), "编辑 JSON"),
+      link("#studio/" + item.id, "btn", icon("canvas", 17), "打开画布"),
       button("开始运行", () => start(item.id), "btn primary", null, "right"),
     ),
   );
@@ -159,14 +195,14 @@ function showCases() {
     h(
       "div",
       "hero-copy",
-      h("div", "feature-label", icon("star", 16), "精选案例"),
+      h("div", "feature-label", h("i", ""), "精选案例", h("span", "", "/"), "01"),
       h("h2", "", featured.title),
       h("p", "", featured.summary),
       h(
         "div",
         "buttons",
-        button("开始运行", () => start(featured.id), "btn cream", null, "right"),
-        button("查看流程", () => flow(featured), "bare light", "branch"),
+        button("打开画布", () => navigate("#studio/" + featured.id), "btn hero-edit", "canvas"),
+        button("开始运行", () => start(featured.id), "btn cream", "play"),
         config.creatorUrl &&
           h(
             "a",
@@ -181,24 +217,43 @@ function showCases() {
           ),
       ),
     ),
-    h("img", {
-      src: "/assets/studio.svg",
-      alt: "原稿、对话与视频分镜的组合插画",
-      width: 560,
-      height: 270,
-    }),
+    h("div", "hero-orbits", h("i", ""), h("i", "")),
+    h("img", { src: "/assets/flux.png", alt: "", width: 960, height: 740, fetchpriority: "high" }),
+    h(
+      "div",
+      { class: "hero-map", "aria-label": "从流程节点进入画布" },
+      featured.steps
+        .slice(0, 3)
+        .map(({ title, id }, i) =>
+          h(
+            "button",
+            {
+              type: "button",
+              class: "mini-node",
+              title: "在画布中打开「" + title + "」",
+              onclick: () => navigate("#studio/" + featured.id + "/" + id),
+            },
+            h("i", "", icon([featured.icon, "review", "pen"][i], 16)),
+            title,
+            h("span", "port"),
+          ),
+        ),
+    ),
+    button("查看流程", () => flow(featured), "hero-more", "branch", "next"),
   );
   const update = () => {
     const main = filter === "全部" && !query.trim();
     hero.hidden = !main;
-    const items = cases.filter(
-      (c) =>
-        (!main || c.id !== featured.id) &&
-        (filter === "全部" || c.category === filter) &&
-        [c.title, c.summary, c.id, c.category].some((text) =>
-          text.toLowerCase().includes(query.trim().toLowerCase()),
-        ),
-    );
+    const items = [...cases]
+      .sort((a, b) => Number(!!b.savedVersion) - Number(!!a.savedVersion))
+      .filter(
+        (c) =>
+          (!main || c.id !== featured.id) &&
+          (filter === "全部" || c.category === filter) &&
+          [c.title, c.summary, c.id, c.category].some((text) =>
+            text.toLowerCase().includes(query.trim().toLowerCase()),
+          ),
+      );
     for (const tab of tabs.children)
       tab.setAttribute("aria-pressed", String(tab.dataset.value === filter));
     cards.replaceChildren(
@@ -210,16 +265,23 @@ function showCases() {
         );
         return h(
           "article",
-          { class: "case", "data-case": c.id },
-          h("div", "case-head", badge(c.icon), h("span", "corner", icon("jump", 19))),
+          { class: "case", "data-case": c.id, "data-icon": c.icon },
+          h(
+            "div",
+            "case-head",
+            badge(c.icon, 21),
+            c.savedVersion && h("small", "local-badge", "本机 · v" + c.savedVersion),
+            h("span", { "aria-hidden": "true", class: "case-art" }),
+          ),
           h("h3", "", open),
           h("p", "", c.summary),
           h(
             "footer",
             "",
-            h("span", "", c.category),
+            h("span", { title: c.category }, c.category),
             h("span", "", icon("branch", 14), c.steps.length + " 个节点"),
-            button("运行", () => start(c.id), "quick-run", null, "right"),
+            link("#studio/" + c.id, "edit-case", icon("canvas", 15), "画布"),
+            button("运行", () => start(c.id), "quick-run", "play"),
           ),
         );
       }),
@@ -241,12 +303,12 @@ function showCases() {
     if (main)
       cards.append(
         link(
-          "#build",
+          "#studio/-",
           "case add-card",
           badge("custom", 22),
           h("h3", "", "构建你的工作台"),
           h("p", "", "复制一个案例，换成自己的字段和步骤，在这里直接试跑。"),
-          h("span", "inline-link", "打开编辑器", icon("right", 16)),
+          h("span", "inline-link", "打开画布", icon("right", 16)),
         ),
       );
   };
@@ -273,7 +335,7 @@ function showCases() {
       "div",
       "",
       h("h1", "", "案例库", h("sup", "", String(cases.length))),
-      h("p", "sub", "选一个场景开始，在聊天卡片和终端之间接着做。"),
+      h("p", "sub", "组合流程节点，在 A2UI 聊天卡片和终端中运行。"),
     ),
     h("label", "search", icon("search"), search, h("kbd", "", "/")),
   );
@@ -344,11 +406,14 @@ function history() {
     ),
   );
 }
+let teardown;
 async function route() {
+  teardown?.();
+  teardown = undefined;
   const n = ++routeNumber;
   $("#modal").close();
   drawer(false);
-  const [path, id] = (location.hash.slice(1) || "cases").split("/");
+  const [path, id, step] = (location.hash.slice(1) || "cases").split("/");
   const mode = Object.hasOwn(titles, path) ? path : "cases";
   const active = () => routeNumber === n;
   content.className = "mode-" + mode;
@@ -362,6 +427,9 @@ async function route() {
       content,
       cases,
       active,
+      dispose(fn) {
+        teardown = fn;
+      },
       header,
       navigate,
       fail,
@@ -380,6 +448,9 @@ async function route() {
     switch (mode) {
       case "cases":
         showCases();
+        break;
+      case "studio":
+        await studio(ctx, id || cases[0].id, step);
         break;
       case "run":
         await chat(ctx, id);

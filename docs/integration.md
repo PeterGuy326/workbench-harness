@@ -85,7 +85,9 @@ uv run wh show RUN
 | --- | --- |
 | `GET /api/cases`、`GET /api/cases/{slug}` | 已加载的案例和完整定义 |
 | `GET /api/catalog`、`GET /api/schema` | 组件与案例格式 |
-| `POST /api/preview`、`POST /api/custom` | 提交案例 JSON 预览，或基于它新建一次运行 |
+| `POST /api/preview?step=review` | 提交完整案例 JSON，编译指定节点。省略 `step` 时预览起点 |
+| `POST /api/library` | 保存或更新本机案例，返回带 `savedVersion` 的摘要 |
+| `POST /api/custom` | 提交自定义流程定义，直接创建运行，保留案例库中的原定义 |
 | `POST /api/runs` | 请求体 `{"caseId":"review"}` |
 | `GET /api/runs`、`GET /api/runs/{id}` | 记录列表和单次状态 |
 | `GET /api/runs/{id}/case` | 创建运行时冻结的定义 |
@@ -93,6 +95,14 @@ uv run wh show RUN
 | `POST /api/runs/{id}/action` | 提交一条 action，返回下一个完整状态 |
 | `POST /api/runs/{id}/notes` | 请求体 `{"text":"留给下一位复核人"}`，不推进流程 |
 | `GET /api/runs/{id}/files/{revision}/{name}` | 下载指定版本的产物 |
+
+### 保存与试运行
+
+预览使用字段默认值，不执行操作，不新建记录。指定不存在的节点返回 404。新增案例时，在请求体的 `recipe` 中传入完整定义，将 `previous` 设为 0。更新时给出从 `GET /api/cases` 读到的当前 `savedVersion` 作为 `previous`。若 ID 已由文件占用、ID 与内置案例冲突或版本已变化，服务返回 409。请保留草稿，重新读取定义或另存为新 ID。
+
+保存后用 `POST /api/runs` 指定已保存的案例 ID。已有的运行继续使用启动时的定义。`POST /api/custom` 可以试跑本地案例的未保存改动，不能使用内置或文件案例的 ID。
+
+### 事件重试
 
 请求体使用 `application/json`。同一个操作遇到响应丢失时，重发原消息，保留相同时间戳和可选的 `Idempotency-Key` 请求头。命中已完成的请求时返回当前状态与 `replayed: true`。不同内容复用同一键，或使用已失效的卡片，会收到 409。先读取最新卡片，再由操作者决定下一步。422 表示需修正字段或动作。
 

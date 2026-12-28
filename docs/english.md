@@ -1,16 +1,16 @@
-# Workbench Harness
+# Workbench Studio Harness
 
-Define a workflow once in JSON. Start a run in chat, inspect its files in a terminal and resume from the same revision. The user interface and examples are in Simplified Chinese. Python 3.11+ is required.
+Design a workflow on a visual canvas or edit its JSON directly. Start a run in chat, inspect its files in a terminal and resume from the same revision. The user interface and examples are in Simplified Chinese. Python 3.11+ is required.
 
 [中文说明](../README.md) · [Apache-2.0](../LICENSE)
 
-![Workbench Harness example gallery](images/cases.png)
+![Workbench Studio Harness example gallery](images/cases.png)
 
 ## Run locally
 
 ```sh
-git clone https://github.com/PeterGuy326/workbench-harness.git
-cd workbench-harness
+git clone https://github.com/PeterGuy326/workbench-studio-harness.git
+cd workbench-studio-harness
 uv sync --locked
 uv run wh web
 ```
@@ -28,6 +28,16 @@ Try the featured creator workflow. Edit a sample article, generate four Markdown
 | `uv run wh surface RUN` | Print A2UI JSONL for a run |
 | `uv run wh export RUN ./my-output` | Save versioned artifacts, case definition and run log |
 | `uv run python examples/agent_roundtrip.py` | Run an isolated example using the Python API |
+
+## Build a workbench
+
+![A workflow graph and the editable review card](images/studio.png)
+
+Open the [creator canvas](http://localhost:18028/#studio/creator/review). Select any node to edit its title, prompt, input fields, required values and outgoing actions. Click the plus on an edge to insert a confirmation. Check the A2UI card, terminal layout or message tree in the inspector. Preview actions only navigate the graph.
+
+Choose **保存** to save a reusable case. Built-in and file templates are read-only, so the editor assigns a fresh ID for the copy. Cases saved in the same SQLite database are available in the gallery, in `wh cases` and under F2 in the terminal. Saving a newer revision leaves existing runs intact. Unsaved edits last until the page reloads. Use the download button to share a workflow definition. Review its defaults before sharing.
+
+Choose **试运行** to create an actual local run starting at the first node. Compact screens default to the searchable gallery and a step list with an optional canvas view.
 
 ## Design
 

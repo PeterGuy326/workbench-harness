@@ -19,7 +19,7 @@ const reserved = new Set(["__proto__", "constructor", "prototype"]);
 
 function check(messages) {
   const fail = () => {
-    throw new TypeError("Expected a Workbench Harness A2UI 1.0 card");
+    throw new TypeError("Expected a Workbench Studio Harness A2UI 1.0 card");
   };
   if (
     !Array.isArray(messages) ||

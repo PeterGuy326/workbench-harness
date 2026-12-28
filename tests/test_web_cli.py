@@ -22,7 +22,14 @@ def test_end_to_end_api(client, store):
     for url in [
         "/",
         "/assets/app.js",
-        "/assets/studio.svg",
+        "/assets/mark.svg",
+        "/assets/flux.png",
+        "/assets/studio.js",
+        "/assets/studio.css",
+        "/assets/graph.js",
+        "/assets/inspector.js",
+        "/assets/drafts.js",
+        "/assets/minis.png",
         "/embed",
         "/assets/embed.js",
         "/api/schema",
@@ -65,6 +72,21 @@ def test_end_to_end_api(client, store):
     assert client.get(base + "/files/2/secret.env").status_code == 404
     assert client.get("/api/runs/fake").status_code == 404
     assert client.get("/api/cases/absent").status_code == 404
+
+
+def test_preview_any_step_is_read_only(client):
+    doc = client.get("/api/cases/creator").json()
+    for name, stage in doc["steps"].items():
+        res = client.post("/api/preview", params={"step": name}, json=doc)
+        assert res.status_code == 200
+        nodes = res.json()["surface"][1]["updateComponents"]["components"]
+        assert next(n for n in nodes if n["id"] == "title")["text"] == "# " + stage["title"]
+        assert [n["action"]["event"]["name"] for n in nodes if n["component"] == "Button"] == [
+            a["event"] for a in stage.get("actions", [])
+        ]
+    assert client.post("/api/preview?step=unknown", json=doc).status_code == 404
+    assert client.post("/api/preview?step=review", json=doc | {"start": "bad"}).status_code == 422
+    assert client.get("/api/runs").json() == []
 
 
 def test_new_case(client):

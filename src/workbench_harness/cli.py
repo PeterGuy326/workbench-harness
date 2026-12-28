@@ -67,7 +67,7 @@ def template(name: str) -> Recipe:
 
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(
-        prog="wh", description="Workbench Harness · 用一份流程驱动终端和聊天卡片"
+        prog="wh", description="Workbench Studio Harness · 用一份流程驱动终端和聊天卡片"
     )
     root.add_argument("--version", action="version", version=__version__)
     root.add_argument("--db", type=Path, help="指定本地 SQLite 文件")
@@ -128,13 +128,13 @@ def execute(args):
         print("OK", read_case(args.file).id)
         return
     cases = load_cases(args.cases)
-    if cmd == "cases":
-        return output([case.summary_data() for case in cases.values()])
     if cmd == "validate":
         for slug in cases:
             print("OK", slug)
         return
     store = Store(args.db, cases)
+    if cmd == "cases":
+        return output(store.case_summaries())
     rid = getattr(args, "run_id", "")
     if cmd == "web":
         import uvicorn

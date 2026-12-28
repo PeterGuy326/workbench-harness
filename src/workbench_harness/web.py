@@ -21,6 +21,11 @@ class Start(Strict):
     caseId: Slug
 
 
+class SaveCase(Strict):
+    recipe: Recipe
+    previous: int = Field(default=0, ge=0)
+
+
 class Note(Strict):
     text: str = Field(min_length=1, max_length=2000)
 
@@ -30,7 +35,9 @@ def build_app(store: Store, creator_url: str | None = None) -> FastAPI:
         r"http://(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?/[A-Za-z0-9/#_=?.&%-]*", creator_url
     ):
         raise Problem("案例链接必须是本机 HTTP 地址")
-    app = FastAPI(title="Workbench Harness", version=__version__, docs_url=None, redoc_url=None)
+    app = FastAPI(
+        title="Workbench Studio Harness", version=__version__, docs_url=None, redoc_url=None
+    )
 
     @app.middleware("http")
     async def local(request: Request, call_next):
@@ -83,7 +90,11 @@ def build_app(store: Store, creator_url: str | None = None) -> FastAPI:
 
     @app.get("/api/cases")
     def cases():
-        return [case.summary_data() for case in store.cases.values()]
+        return store.case_summaries()
+
+    @app.post("/api/library")
+    def save_case(data: SaveCase):
+        return store.save_case(data.recipe, data.previous)
 
     @app.get("/api/cases/{slug}")
     def case(slug: str):
@@ -112,17 +123,20 @@ def build_app(store: Store, creator_url: str | None = None) -> FastAPI:
         return store.create(data.caseId)
 
     @app.post("/api/preview")
-    def preview(data: Recipe):
+    def preview(data: Recipe, step: str | None = None):
         from .surface import compile_surface
 
+        target = data.start if step is None else step
+        if target not in data.steps:
+            raise Problem("没有这个步骤", 404)
         return {
             "case": data.summary_data(),
-            "surface": compile_surface(data, data.start, data.initial(), "preview", 1),
+            "surface": compile_surface(data, target, data.initial(), "preview", 1),
         }
 
     @app.post("/api/custom", status_code=201)
     def custom(data: Recipe):
-        if data.id in store.cases:
+        if data.id in store.templates:
             raise Problem("请使用与内置案例不同的 id")
         return store.start(data)
 

@@ -1,4 +1,17 @@
 const paths = {
+  disk: "M4 3h12l5 5v13H3V3h1m3 0v7h10V4M7 21v-7h10v7M14 6v1",
+  canvas: "M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6",
+  fit: "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8z",
+  minus: "M5 12h14",
+  undo: "M4 10h10a6 6 0 1 1 0 12h-3M4 10l5-5m-5 5 5 5",
+  redo: "M20 10H10a6 6 0 1 0 0 12h3m7-12-5-5m5 5-5 5",
+  sun: "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+  moon: "M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z",
+  tune: "M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zm5 12h4v4h-4zM3 12h18",
+  move: "M12 2v20m-4-16 4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4",
+  layout: "M3 3h7v5H3zM14 3h7v5h-7zM3 16h7v5H3zM14 16h7v5h-7zM6.5 8v8m11-8v8",
+  trash: "M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+
   grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   chat: "M20 13a6 6 0 0 1-6 6H9l-5 3v-5a6 6 0 0 1-2-4V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6z M7 9h8M7 13h5",
   blocks: "M4 7l8-4 8 4-8 4z M3 12l9 4.5 9-4.5 M3 17l9 4.5 9-4.5",
