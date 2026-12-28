@@ -1,0 +1,7 @@
+Workbench Studio Harness
+Copyright 2026 PeterGuy326
+
+This project implements a subset of the A2UI 1.0 basic catalog.
+The optional verification script downloads upstream schemas from
+https://github.com/a2ui-project/a2ui for local validation.
+The upstream schemas are not bundled with this distribution.
