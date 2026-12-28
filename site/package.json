@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "name": "workbench-ui-docs",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>无极积木 · 嵌入示例</title>
+  <body style="max-width: 540px; margin: 5vh auto; padding: 16px; background: #f7f7f3">
+    <workbench-card
+      >请在解压目录运行 python -m http.server 8080，然后打开 http://localhost:8080</workbench-card
+    >
+    <pre aria-live="polite" style="white-space: pre-wrap; overflow-wrap: anywhere">
+点击「预览事件」查看数据</pre>
+    <script type="module">
+      import "./embed.js";
+      const host = document.querySelector("workbench-card");
+      host.messages = await (await fetch("./card.json")).json();
+      host.addEventListener("workbench-action", ({ detail }) => {
+        document.querySelector("pre").textContent = JSON.stringify(detail, null, 2);
+      });
+    </script>
+  </body>
+</html>

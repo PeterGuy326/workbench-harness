@@ -1,5 +1,7 @@
 # Workbench Studio Harness
 
+[无极积木 · 工作台搭建](https://peterguy326.github.io/workbench-studio-harness/) · [组件](https://peterguy326.github.io/workbench-studio-harness/#components) · [互动案例](https://peterguy326.github.io/workbench-studio-harness/#cases) · [设计与主题](https://peterguy326.github.io/workbench-studio-harness/#theme) · [构建静态站](site/README.md)
+
 **在画布上搭工作台，在聊天和终端里接力完成。** 从 8 个可运行的案例开始，点选节点、修改表单、连接审核与退回分支。保存一次，浏览器和终端都能打开同一套流程。
 
 [快速上手](#快速上手) · [画布使用指南](docs/studio.md) · [写一个案例](docs/authoring.md) · [把卡片嵌进聊天](docs/integration.md) · [English](docs/english.md) · [Apache-2.0](LICENSE)
