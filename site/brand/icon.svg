@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 120 120"><title>无极积木 · Wuji Blocks</title><rect x="0" y="0" width="120" height="120" rx="26" fill="#121621" /><g transform="translate(10.8 22) scale(0.82)">
+<path d="M4 16 21 6 38 16 21 26Z" fill="#ffad46" stroke="#ffad46" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M82 16 99 6 116 16 99 26Z" fill="#ffad46" stroke="#ffad46" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M21 26 38 16V46L21 56Z" fill="#da3205" stroke="#da3205" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M99 26 82 16V46L99 56Z" fill="#b52500" stroke="#b52500" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M4 16 21 26V56L40 67V87L4 66Z" fill="#ff5b19" stroke="#ff5b19" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M116 16 99 26V56L80 67V87L116 66Z" fill="#ff5417" stroke="#ff5417" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M21 56 60 33 99 56 80 67 60 55 40 67Z" fill="#ff9231" stroke="#ff9231" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M40 67 60 55V75L40 87Z" fill="#cb2d06" stroke="#cb2d06" stroke-width=".55" stroke-linejoin="round"/>
+<path d="M80 67 60 55V75L80 87Z" fill="#ff5417" stroke="#ff5417" stroke-width=".55" stroke-linejoin="round"/></g></svg>

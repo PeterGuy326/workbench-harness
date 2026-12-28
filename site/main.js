@@ -855,6 +855,11 @@ function themes() {
       ),
     ),
     box(
+      "signature",
+      h("img", { src: "brand/wordmark.svg", alt: "无极积木 Wuji Blocks" }),
+      h("img", { src: "brand/inverse.svg", alt: "深色背景组合标志" }),
+    ),
+    box(
       "colors",
       brandColors.map(([label, c]) =>
         h(
@@ -869,11 +874,11 @@ function themes() {
     box(
       "grid rules",
       [
-        ["01　形状", "W 由三段斜切的积木组成。保留一个笔画宽的留白，缩至 24 px 仍能辨认。"],
+        ["01　形状", "两侧立柱和中央折角拼成 W。保留一个笔画宽的留白，缩至 24 px 仍能辨认。"],
         ["02　用色", "纸白铺底，墨黑承载信息。球场橙标记品牌，深橙用于操作，蓝色描出键盘焦点。"],
         [
           "03　字体",
-          "界面用系统黑体，标题 32 px，正文 14 px。代码用等宽字。手记封面用宋体大标题。",
+          "界面用系统黑体，标题 32 px，正文 14 px。代码用等宽字。技术封面用粗黑体短标题。",
         ],
         ["04　间距", "以 4 px 为单位。字段间距 16 px，卡片内边距 24 px，操作区允许换行。"],
         ["05　反馈", "交互过渡 160 ms，按下位移 1 px。尊重减少动态效果设置，错误要给出文字原因。"],
@@ -882,9 +887,10 @@ function themes() {
     ),
     box(
       "actions",
+      a("wuji-brand.zip", "cta strong", icon("save", 16), "下载品牌标志"),
       cta("mark.svg", "W 标志", "outline", "jump"),
       cta("stack.svg", "品牌插画", "outline", "jump"),
-      cta("#start", "使用主题", "strong"),
+      cta("#start", "使用主题", "outline"),
     ),
   );
 }

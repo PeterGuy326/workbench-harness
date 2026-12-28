@@ -39,6 +39,13 @@ def build(out):
     for file in ("LICENSE", "NOTICE"):
         shutil.copyfile(ROOT / file, out / file)
     (out / ".nojekyll").touch()
+    shutil.copytree(SITE / "brand", out / "brand")
+    with ZipFile(out / "wuji-brand.zip", "w", ZIP_DEFLATED) as package:
+        package.write(out / "mark.svg", "mark.svg")
+        for asset in sorted((out / "brand").glob("*.svg")):
+            package.write(asset, asset.name)
+        for file in ("LICENSE", "NOTICE"):
+            package.write(out / file, file)
     entry = "import {init} from './main.js';init(" + json.dumps(data, ensure_ascii=False) + ")"
     binary = SITE / "node_modules/.bin" / ("esbuild.cmd" if os.name == "nt" else "esbuild")
     subprocess.run(
