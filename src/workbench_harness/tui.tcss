@@ -1,0 +1,31 @@
+Screen { background: #121e22; color: #e8f1ed; }
+#brand { height: 3; padding: 1 0; text-style: bold; background: #23413d; color: #96ead0; }
+#body { height: 1fr; }
+#nav { width: 32; background: #18292e; padding: 0 1; scrollbar-size: 1 1; }
+#main { width: 1fr; padding: 0 2 1 2; scrollbar-size: 1 1; }
+.section, .hero { margin: 1 0; color: #9ae6cf; text-style: bold; }
+.hero { margin-top: 3; }
+.lead { margin-bottom: 2; }
+Button.entry { width: 100%; content-align: left middle; text-align: left; color: #d0e3e1; background: transparent; text-style: none; padding: 0 1; margin-bottom: 1; height: 1; }
+Button.recent { height: 2; }
+Button.entry:hover { background: #253b41; }
+Button.entry:focus { background: #9ae6cf; color: #112322; text-style: bold; }
+#status { background: #1e3439; color: #a6c1c1; height: 1; }
+#status.error { background: #683525; color: #ffe5cf; }
+.card { background: #1b2e33; padding: 1 2; border-left: thick #6dd3b9; margin-bottom: 1; }
+.title { text-style: bold; color: #fcfbf0; }
+.hint { color: #abc1c2; margin: 1 0; }
+.fact { margin-bottom: 1; color: #d7e5e0; }
+.notice { color: #f6c999; margin-bottom: 1; }
+.field-label { color: #cbe2db; margin-top: 1; }
+Input, TextArea, SelectCurrent, Checkbox { background: #132328; border: tall #304d52; color: #e8f1ed; width: 100%; }
+Input:focus, TextArea:focus, Select:focus SelectCurrent, Checkbox:focus { border: tall #88e4c5; }
+TextArea { height: 6; }
+Rule { color: #355057; margin: 0; }
+Button { background: #2c474c; color: #d9ede6; margin-right: 1; }
+Button.submit { background: #86dfc2; color: #122c29; }
+Button:focus { text-style: bold reverse; }
+Detail { align: center middle; background: #071415 70%; }
+#dialog { width: 88%; height: 88%; padding: 0 2 1 2; background: #1b2e33; border: round #83dcc0; }
+#detail { height: 1fr; margin-bottom: 1; }
+Footer { background: #18292e; }

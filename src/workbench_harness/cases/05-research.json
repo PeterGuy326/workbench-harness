@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "research",
+  "title": "资料对照笔记",
+  "summary": "并排梳理两个来源的结论、口径和分歧，留下可追溯的研究笔记。",
+  "category": "研究分析",
+  "icon": "research",
+  "start": "collect",
+  "fields": {
+    "topic": {
+      "label": "问题",
+      "default": "新手第一次完成任务需要多久？"
+    },
+    "left": {
+      "label": "来源 A 与证据",
+      "default": "观察记录 A · 5 位用户，计入注册时间，平均 14 分钟。",
+      "kind": "paragraph"
+    },
+    "right": {
+      "label": "来源 B 与证据",
+      "default": "访谈记录 B · 8 位用户，跳过注册，约 9 分钟。",
+      "kind": "paragraph"
+    },
+    "finding": {
+      "label": "关系",
+      "default": [
+        "口径不同"
+      ],
+      "kind": "choice",
+      "options": [
+        "口径不同",
+        "互相支持",
+        "明显冲突"
+      ]
+    },
+    "reason": {
+      "label": "依据与待核查点",
+      "default": "先统一起始时间，再比较耗时。",
+      "kind": "paragraph"
+    }
+  },
+  "steps": {
+    "collect": {
+      "title": "整理材料",
+      "prompt": "粘贴来源标识和原文节选。这里只整理已提供的材料。",
+      "edit": [
+        "topic",
+        "left",
+        "right"
+      ],
+      "actions": [
+        {
+          "event": "compare",
+          "label": "开始对照",
+          "to": "compare",
+          "require": [
+            "topic",
+            "left",
+            "right"
+          ]
+        }
+      ]
+    },
+    "compare": {
+      "title": "记录分歧",
+      "prompt": "检查统计范围和计量单位。示例中的数字仅用于演示。",
+      "show": [
+        "left",
+        "right"
+      ],
+      "edit": [
+        "finding",
+        "reason"
+      ],
+      "actions": [
+        {
+          "event": "save",
+          "label": "生成对照笔记",
+          "to": "done",
+          "require": [
+            "reason"
+          ],
+          "files": {
+            "comparison.md": "# {topic}\n\n## 来源 A\n{left}\n\n## 来源 B\n{right}\n\n## {finding}\n{reason}"
+          }
+        },
+        {
+          "event": "change",
+          "label": "重选材料",
+          "to": "collect"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "已保存来源和核查点。",
+      "show": [
+        "topic",
+        "finding"
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "support",
+  "title": "客服工单分流",
+  "summary": "根据客户描述整理问题与复现条件，选择处理队列，写出交接单。",
+  "category": "客户服务",
+  "icon": "support",
+  "start": "intake",
+  "fields": {
+    "issue": {
+      "label": "客户反馈",
+      "default": "导出后表格里少了最后一天的数据。",
+      "kind": "paragraph"
+    },
+    "queue": {
+      "label": "处理队列",
+      "default": [
+        "产品支持"
+      ],
+      "kind": "choice",
+      "options": [
+        "产品支持",
+        "工程排查",
+        "客户成功"
+      ]
+    },
+    "priority": {
+      "label": "优先级",
+      "default": [
+        "常规"
+      ],
+      "kind": "choice",
+      "options": [
+        "常规",
+        "加急"
+      ]
+    },
+    "details": {
+      "label": "补充信息",
+      "default": "",
+      "kind": "paragraph"
+    },
+    "owner": {
+      "label": "接手人",
+      "default": "值班同学"
+    }
+  },
+  "steps": {
+    "intake": {
+      "title": "问题归类",
+      "prompt": "移除真实姓名、手机号和订单号，只记录复现所需信息。",
+      "edit": [
+        "issue",
+        "priority",
+        "queue"
+      ],
+      "actions": [
+        {
+          "event": "assign",
+          "label": "继续分派",
+          "to": "route",
+          "require": [
+            "issue"
+          ]
+        },
+        {
+          "event": "ask",
+          "label": "先补资料",
+          "to": "clarify",
+          "require": [
+            "issue"
+          ]
+        }
+      ]
+    },
+    "clarify": {
+      "title": "补齐资料",
+      "prompt": "复现需要哪些条件？例如导出时段、时区和输入格式。",
+      "show": [
+        "issue"
+      ],
+      "edit": [
+        "details"
+      ],
+      "actions": [
+        {
+          "event": "add",
+          "label": "返回分派",
+          "to": "route",
+          "require": [
+            "details"
+          ]
+        }
+      ]
+    },
+    "route": {
+      "title": "确认交接",
+      "prompt": "核对处理队列并指定接手人。导出本地交接单后可交给客服系统。",
+      "show": [
+        "issue",
+        "details",
+        "priority"
+      ],
+      "edit": [
+        "owner",
+        "queue"
+      ],
+      "actions": [
+        {
+          "event": "create",
+          "label": "生成交接单",
+          "to": "done",
+          "require": [
+            "owner"
+          ],
+          "files": {
+            "handoff.md": "# {priority} · {queue}\n\n接手人　{owner}\n\n问题\n{issue}\n\n补充\n{details}"
+          }
+        },
+        {
+          "event": "back",
+          "label": "退回分类",
+          "to": "intake"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "交接单已生成，没有发送给外部联系人。",
+      "show": [
+        "queue",
+        "owner"
+      ]
+    }
+  }
+}

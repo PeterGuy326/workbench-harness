@@ -1,0 +1,422 @@
+import { $, h, link, button, tool, icon, api, toast, badge, popup, date, codeblock } from "./ui.js";
+import { chat } from "./chat.js";
+import { library, builder, guide } from "./learn.js";
+
+const content = $("#content");
+const side = $("#side");
+const titles = {
+  cases: "案例库",
+  run: "交互工作台",
+  catalog: "组件库",
+  history: "运行记录",
+  build: "新建案例",
+  guide: "快速上手",
+};
+const menus = { cases: "grid", run: "chat", catalog: "blocks", history: "history" };
+let cases = [],
+  runs = [],
+  config = {},
+  routeNumber = 0;
+let filter = "全部",
+  query = "";
+const recentRun = () => (runs.length ? "#run/" + runs[0].id : "#run");
+const hash = (name) => "#" + name;
+const navigate = (path) => {
+  if (location.hash === path) route();
+  else location.hash = path;
+};
+const fail = (e) => toast(e.message || "暂时无法连接本机服务", true);
+function drawer(open) {
+  document.body.classList.toggle("open", open);
+  $("#veil").hidden = !open;
+}
+$("#veil").onclick = () => drawer(false);
+side.addEventListener("click", (e) => {
+  if (e.target.closest("a")) drawer(false);
+});
+function nav(mode, id) {
+  const row = (name, glyph) =>
+    link(
+      name === "run" ? recentRun() : hash(name),
+      "nav-row" + (mode === name ? " selected" : ""),
+      icon(glyph, 19),
+      titles[name],
+    );
+  const recent = runs
+    .slice(0, 5)
+    .map((r) =>
+      link(
+        "#run/" + r.id,
+        "recent" + (r.id === id ? " selected" : ""),
+        h("span", "dot" + (r.done ? " done" : "")),
+        h("span", "", r.title, h("small", "", r.stepTitle + " · v" + r.revision)),
+      ),
+    );
+  side.replaceChildren(
+    link(
+      "#cases",
+      "brand",
+      h("img", { src: "/assets/mark.svg", width: 36, height: 36, alt: "" }),
+      h("span", "", "Workbench", h("small", "", "HARNESS")),
+    ),
+    h(
+      "nav",
+      { "aria-label": "工作区" },
+      Object.entries(menus).map(([name, glyph]) => row(name, glyph)),
+    ),
+    h(
+      "section",
+      "recents",
+      h("div", "minihead", "最近运行", runs.length > 0 && link("#history", "", icon("next", 15))),
+      recent.length ? recent : h("p", "side-empty", "运行案例后，可以在这里继续上次的步骤。"),
+    ),
+    h(
+      "div",
+      "side-foot",
+      row("guide", "book"),
+      h("div", "version", icon("local", 16), "本机运行", h("span", "", "v" + config.version)),
+    ),
+  );
+}
+function header(mode, title) {
+  $("#top").replaceChildren(
+    h(
+      "div",
+      "crumb",
+      h(
+        "button",
+        {
+          type: "button",
+          class: "tool menu-btn",
+          "aria-label": "展开导航",
+          onclick: () => drawer(true),
+        },
+        icon("menu", 20),
+      ),
+      link("#cases", "home-label", "工作台 Harness"),
+      icon("next", 14),
+      h("span", "", title || titles[mode]),
+    ),
+    h(
+      "div",
+      "top-actions",
+      h("span", "online", h("i", ""), "本地模式"),
+      mode === "build"
+        ? link("#guide", "btn", "快速上手")
+        : link("#build", "btn primary", icon("plus", 16), "新建案例"),
+    ),
+  );
+  document.title = (title || titles[mode]) + " · Workbench Harness";
+}
+async function start(id) {
+  if (document.body.hasAttribute("data-starting")) return;
+  document.body.setAttribute("data-starting", "");
+  try {
+    const state = await api("/runs", { caseId: id });
+    $("#modal").close();
+    navigate("#run/" + state.id);
+  } catch (e) {
+    fail(e);
+  } finally {
+    delete document.body.dataset.starting;
+  }
+}
+function flow(item) {
+  const steps = h(
+    "ol",
+    "flow",
+    item.steps.map((s) => h("li", "", s.title)),
+  );
+  popup(
+    item.title,
+    item.summary,
+    h("h4", "", "流程节点"),
+    steps,
+    h("p", "sub", "所有操作保存在本机。可以随时离开，再从终端或聊天继续。"),
+    codeblock("wh start " + item.id, "CLI"),
+    h(
+      "div",
+      "buttons end",
+      link("#build/" + item.id, "btn", icon("code", 17), "复制为新案例"),
+      button("开始运行", () => start(item.id), "btn primary", null, "right"),
+    ),
+  );
+}
+function showCases() {
+  const featured = cases[0];
+  const tabs = h("div", { class: "tabs categories", "aria-label": "分类" });
+  const search = h("input", {
+    type: "search",
+    id: "search",
+    placeholder: "搜索案例",
+    "aria-label": "搜索案例",
+    value: query,
+  });
+  const cards = h("div", "case-grid");
+  const hero = h(
+    "section",
+    "hero",
+    h(
+      "div",
+      "hero-copy",
+      h("div", "feature-label", icon("star", 16), "精选案例"),
+      h("h2", "", featured.title),
+      h("p", "", featured.summary),
+      h(
+        "div",
+        "buttons",
+        button("开始运行", () => start(featured.id), "btn cream", null, "right"),
+        button("查看流程", () => flow(featured), "bare light", "branch"),
+        config.creatorUrl &&
+          h(
+            "a",
+            {
+              href: config.creatorUrl,
+              class: "bare light",
+              target: "_blank",
+              rel: "noopener noreferrer",
+            },
+            "本机实例",
+            icon("jump", 15),
+          ),
+      ),
+    ),
+    h("img", {
+      src: "/assets/studio.svg",
+      alt: "原稿、对话与视频分镜的组合插画",
+      width: 560,
+      height: 270,
+    }),
+  );
+  const update = () => {
+    const main = filter === "全部" && !query.trim();
+    hero.hidden = !main;
+    const items = cases.filter(
+      (c) =>
+        (!main || c.id !== featured.id) &&
+        (filter === "全部" || c.category === filter) &&
+        [c.title, c.summary, c.id, c.category].some((text) =>
+          text.toLowerCase().includes(query.trim().toLowerCase()),
+        ),
+    );
+    for (const tab of tabs.children)
+      tab.setAttribute("aria-pressed", String(tab.dataset.value === filter));
+    cards.replaceChildren(
+      ...items.map((c) => {
+        const open = h(
+          "button",
+          { type: "button", class: "card-link", onclick: () => flow(c) },
+          c.title,
+        );
+        return h(
+          "article",
+          { class: "case", "data-case": c.id },
+          h("div", "case-head", badge(c.icon), h("span", "corner", icon("jump", 19))),
+          h("h3", "", open),
+          h("p", "", c.summary),
+          h(
+            "footer",
+            "",
+            h("span", "", c.category),
+            h("span", "", icon("branch", 14), c.steps.length + " 个节点"),
+            button("运行", () => start(c.id), "quick-run", null, "right"),
+          ),
+        );
+      }),
+    );
+    if (!items.length)
+      cards.append(
+        h(
+          "div",
+          "empty",
+          icon("search", 30),
+          h("h3", "", "没找到相关案例"),
+          button("重置筛选", () => {
+            filter = "全部";
+            search.value = query = "";
+            update();
+          }),
+        ),
+      );
+    if (main)
+      cards.append(
+        link(
+          "#build",
+          "case add-card",
+          badge("custom", 22),
+          h("h3", "", "构建你的工作台"),
+          h("p", "", "复制一个案例，换成自己的字段和步骤，在这里直接试跑。"),
+          h("span", "inline-link", "打开编辑器", icon("right", 16)),
+        ),
+      );
+  };
+  for (const label of ["全部", ...new Set(cases.map((c) => c.category))]) {
+    const tab = button(
+      label,
+      () => {
+        filter = label;
+        update();
+      },
+      "tab",
+    );
+    tab.dataset.value = label;
+    tabs.append(tab);
+  }
+  search.oninput = () => {
+    query = search.value;
+    update();
+  };
+  const heading = h(
+    "div",
+    "page-head",
+    h(
+      "div",
+      "",
+      h("h1", "", "案例库", h("sup", "", String(cases.length))),
+      h("p", "sub", "选一个场景开始，在聊天卡片和终端之间接着做。"),
+    ),
+    h("label", "search", icon("search"), search, h("kbd", "", "/")),
+  );
+  content.replaceChildren(h("div", "page", heading, hero, tabs, cards));
+  update();
+}
+function history() {
+  const list = h("div", "runs");
+  const tabs = h("div", "tabs categories");
+  for (const status of ["全部", "进行中", "已完成"]) {
+    const btn = button(
+      status,
+      () => {
+        for (const el of tabs.children) el.setAttribute("aria-pressed", String(el === btn));
+        const filtered = runs.filter((r) => status === "全部" || r.done === (status === "已完成"));
+        list.replaceChildren(
+          ...filtered.map((r) =>
+            link(
+              "#run/" + r.id,
+              "run-row",
+              badge(cases.find((c) => c.id === r.caseId)?.icon || "custom", 19),
+              h(
+                "span",
+                "run-name",
+                h("b", "", r.title),
+                h("small", "", r.id.slice(0, 8) + " · v" + r.revision),
+              ),
+              h("span", "run-step", r.stepTitle),
+              h("span", "state" + (r.done ? " done" : ""), r.done ? "已完成" : "进行中"),
+              h("time", "", date(r.updated)),
+              icon("next", 16),
+            ),
+          ),
+        );
+        if (!filtered.length)
+          list.append(
+            h(
+              "div",
+              "empty",
+              icon("history", 32),
+              h("p", "", "这里还没有记录。"),
+              link("#cases", "btn", "前往案例库"),
+            ),
+          );
+      },
+      "tab",
+    );
+    tabs.append(btn);
+  }
+  tabs.firstChild.click();
+  content.replaceChildren(
+    h(
+      "div",
+      "page",
+      h(
+        "div",
+        "page-head",
+        h(
+          "div",
+          "",
+          h("h1", "", "运行记录"),
+          h("p", "sub", "打开任意一次运行，查看当时的卡片、操作和产物。"),
+        ),
+        tool("重新加载", "refresh", route),
+      ),
+      tabs,
+      list,
+    ),
+  );
+}
+async function route() {
+  const n = ++routeNumber;
+  $("#modal").close();
+  drawer(false);
+  const [path, id] = (location.hash.slice(1) || "cases").split("/");
+  const mode = Object.hasOwn(titles, path) ? path : "cases";
+  const active = () => routeNumber === n;
+  content.className = "mode-" + mode;
+  try {
+    const result = await Promise.all([api("/cases"), api("/runs"), api("/health")]);
+    if (!active()) return;
+    [cases, runs, config] = result;
+    nav(mode, id);
+    header(mode);
+    const ctx = {
+      content,
+      cases,
+      active,
+      header,
+      navigate,
+      fail,
+      start,
+      refresh: async () => {
+        const fresh = await api("/runs");
+        if (active()) {
+          runs = fresh;
+          nav(mode, id);
+        }
+      },
+    };
+    content.replaceChildren();
+    content.scrollTop = 0;
+    window.scrollTo(0, 0);
+    switch (mode) {
+      case "cases":
+        showCases();
+        break;
+      case "run":
+        await chat(ctx, id);
+        break;
+      case "catalog":
+        await library(ctx);
+        break;
+      case "history":
+        history();
+        break;
+      case "build":
+        await builder(ctx, id);
+        break;
+      case "guide":
+        guide(ctx);
+        break;
+    }
+  } catch (e) {
+    if (active())
+      content.replaceChildren(
+        h(
+          "div",
+          "empty",
+          h("h3", "", "暂时无法打开"),
+          h("p", "", e.message),
+          button("重新加载", route),
+          link("#cases", "bare", "回到案例库"),
+        ),
+      );
+  }
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") drawer(false);
+  if (e.key === "/" && !e.target.matches("textarea,input,select") && !$("#modal").open && $("#search")) {
+    e.preventDefault();
+    $("#search").focus();
+  }
+});
+route();

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>嵌入聊天 · Workbench Harness</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <script type="module" src="/assets/embed-demo.js"></script>
+  </head>
+  <body>
+    <main class="page guide">
+      <a class="inline-link" href="/#catalog">← 返回组件库</a>
+      <section class="page-head embed-title">
+        <div>
+          <h1>把卡片嵌进聊天</h1>
+          <p class="sub">试着补充要求并退回。这里只预览按钮事件，不写入运行记录。</p>
+        </div>
+      </section>
+      <div class="guide-block">
+        <div class="agent-line">
+          <img alt="Harness" src="/assets/mark.svg" width="28" height="28" />
+          <p>这篇稿子还缺一行图注，交给你来审。</p>
+        </div>
+        <workbench-card id="card"></workbench-card>
+        <div id="event" aria-live="polite"></div>
+      </div>
+      <section class="guide-block">
+        <h2>接入自己的页面</h2>
+        <p>
+          将 embed.js、surface.js、ui.js 和 app.css
+          放进同一目录。给元素传入消息数组，在宿主页面接收事件并决定如何处理。
+        </p>
+        <div id="source"></div>
+      </section>
+    </main>
+  </body>
+</html>

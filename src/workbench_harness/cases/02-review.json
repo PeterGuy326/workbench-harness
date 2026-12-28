@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "review",
+  "title": "图注审稿卡",
+  "summary": "让退回按钮带上具体意见。作者补齐图注后，审稿人可以继续签收。",
+  "category": "内容创作",
+  "icon": "review",
+  "start": "review",
+  "fields": {
+    "title": {
+      "label": "待审文章",
+      "default": "把实验结果放进一张图"
+    },
+    "caption": {
+      "label": "图注",
+      "default": ""
+    },
+    "note": {
+      "label": "修改要求",
+      "default": "请补上横轴单位，并注明图中为示例数据。",
+      "kind": "paragraph"
+    },
+    "verified": {
+      "label": "已检查图注与原图一致",
+      "default": false,
+      "kind": "check"
+    }
+  },
+  "steps": {
+    "review": {
+      "title": "初审",
+      "prompt": "稿件的第一张图缺少说明。点击退回，查看 A2UI 如何将要求与这张卡片的版本一起传回。",
+      "show": [
+        "title"
+      ],
+      "edit": [
+        "note"
+      ],
+      "actions": [
+        {
+          "event": "request_caption",
+          "label": "退回补图注",
+          "to": "author",
+          "require": [
+            "note"
+          ],
+          "button": "back"
+        }
+      ]
+    },
+    "author": {
+      "title": "补图注",
+      "prompt": "按审稿意见补一行说明，再送回原步骤核对。",
+      "show": [
+        "note"
+      ],
+      "edit": [
+        "caption"
+      ],
+      "actions": [
+        {
+          "event": "supply",
+          "label": "送审",
+          "to": "check",
+          "require": [
+            "caption"
+          ]
+        }
+      ]
+    },
+    "check": {
+      "title": "复审",
+      "prompt": "检查读者能否独立看懂这张图。",
+      "show": [
+        "caption"
+      ],
+      "edit": [
+        "verified",
+        "note"
+      ],
+      "actions": [
+        {
+          "event": "accept",
+          "label": "通过审稿",
+          "to": "done",
+          "require": [
+            "verified"
+          ],
+          "files": {
+            "caption.md": "# {title}\n\n图 1 · {caption}\n\n审稿要求 · {note}"
+          }
+        },
+        {
+          "event": "request_caption",
+          "label": "再次退回",
+          "to": "author",
+          "require": [
+            "note"
+          ],
+          "button": "back"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "图注已归档，作者可以在稿件中引用。",
+      "show": [
+        "title",
+        "caption"
+      ]
+    }
+  }
+}

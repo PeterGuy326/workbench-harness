@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "budget",
+  "title": "活动预算复核",
+  "summary": "调整单价和数量，按精确小数计算合计，保留每次测算和最终意见。",
+  "category": "日常办公",
+  "icon": "budget",
+  "start": "entry",
+  "fields": {
+    "item": {
+      "label": "活动项目",
+      "default": "社区分享会 · 桌牌"
+    },
+    "unit_cost": {
+      "label": "单价（元）",
+      "default": "18.50"
+    },
+    "quantity": {
+      "label": "数量",
+      "default": 12,
+      "kind": "slider",
+      "minimum": 1,
+      "maximum": 80
+    },
+    "limit": {
+      "label": "预算上限（元）",
+      "default": "250.00"
+    },
+    "opinion": {
+      "label": "建议",
+      "default": [
+        "提交复核"
+      ],
+      "kind": "choice",
+      "options": [
+        "提交复核",
+        "暂缓采购"
+      ]
+    },
+    "reason": {
+      "label": "复核意见",
+      "default": "价格以最终书面报价为准。",
+      "kind": "paragraph"
+    }
+  },
+  "steps": {
+    "entry": {
+      "title": "录入预算",
+      "prompt": "输入正数金额，最多保留两位小数。",
+      "edit": [
+        "item",
+        "unit_cost",
+        "quantity",
+        "limit"
+      ],
+      "actions": [
+        {
+          "event": "calculate",
+          "label": "计算差额",
+          "to": "review",
+          "require": [
+            "item",
+            "unit_cost",
+            "limit"
+          ],
+          "tool": "budget"
+        }
+      ]
+    },
+    "review": {
+      "title": "记录建议",
+      "prompt": "查看测算表后再决定是否提交复核。",
+      "show": [
+        "item",
+        "unit_cost",
+        "quantity",
+        "limit"
+      ],
+      "edit": [
+        "opinion",
+        "reason"
+      ],
+      "actions": [
+        {
+          "event": "record",
+          "label": "保存意见",
+          "to": "done",
+          "require": [
+            "reason"
+          ],
+          "files": {
+            "review.md": "# {item}\n\n处理建议　{opinion}\n\n{reason}"
+          }
+        },
+        {
+          "event": "change",
+          "label": "重新测算",
+          "to": "entry"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "预算和意见已保存在本地，未下单或付款。",
+      "show": [
+        "item",
+        "opinion"
+      ]
+    }
+  }
+}

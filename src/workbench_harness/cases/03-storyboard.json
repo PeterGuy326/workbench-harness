@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "storyboard",
+  "title": "文章转分镜",
+  "summary": "把原文按语义停顿拆成镜头，安排时长、画面动作与字幕，导出 SRT。",
+  "category": "内容创作",
+  "icon": "video",
+  "start": "draft",
+  "fields": {
+    "title": {
+      "label": "视频标题",
+      "default": "给书桌做一次减法"
+    },
+    "body": {
+      "label": "原稿",
+      "default": "上周，我做了一个小试验。我把桌面的东西全部收进箱子里，每次用到再拿出来。七天后，箱子里还剩下大半的东西。真正需要留在手边的只有一本笔记、一支笔和水杯。",
+      "kind": "paragraph"
+    },
+    "seconds": {
+      "label": "目标时长（秒）",
+      "default": 30,
+      "kind": "slider",
+      "minimum": 15,
+      "maximum": 90
+    },
+    "format": {
+      "label": "画幅",
+      "default": [
+        "竖屏 9:16"
+      ],
+      "kind": "choice",
+      "options": [
+        "竖屏 9:16",
+        "横屏 16:9"
+      ]
+    },
+    "ok": {
+      "label": "已粗读字幕并确认节奏",
+      "default": false,
+      "kind": "check"
+    }
+  },
+  "steps": {
+    "draft": {
+      "title": "拆分镜头",
+      "prompt": "试着修改时长，分镜会重新分配字幕时间。脚本和字幕可交给剪辑软件继续制作。",
+      "edit": [
+        "title",
+        "body",
+        "format",
+        "seconds"
+      ],
+      "actions": [
+        {
+          "event": "cut",
+          "label": "生成分镜和字幕",
+          "to": "preview",
+          "require": [
+            "title",
+            "body"
+          ],
+          "tool": "storyboard"
+        }
+      ]
+    },
+    "preview": {
+      "title": "检查节奏",
+      "prompt": "预览分镜表和 SRT。字数过多时，请精简稿件或增加时长。",
+      "show": [
+        "title",
+        "seconds"
+      ],
+      "edit": [
+        "ok"
+      ],
+      "actions": [
+        {
+          "event": "keep",
+          "label": "保存方案",
+          "to": "done",
+          "require": [
+            "ok"
+          ]
+        },
+        {
+          "event": "change",
+          "label": "调整节奏",
+          "to": "draft"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "分镜与 SRT 已就绪。这里交付剪辑计划，不会自动合成实拍视频。",
+      "show": [
+        "title",
+        "format",
+        "seconds"
+      ]
+    }
+  }
+}

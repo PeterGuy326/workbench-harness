@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "release",
+  "title": "发布前检查",
+  "summary": "用可回退的检查清单做一次上线演练，缺少验证时转到整改步骤。",
+  "category": "工程协作",
+  "icon": "release",
+  "start": "audit",
+  "fields": {
+    "version": {
+      "label": "版本号",
+      "default": "v1.2.0"
+    },
+    "tests": {
+      "label": "核心用例已通过",
+      "default": false,
+      "kind": "check"
+    },
+    "rollback": {
+      "label": "已验证回退方案",
+      "default": false,
+      "kind": "check"
+    },
+    "contact": {
+      "label": "值班角色",
+      "default": "版本负责人"
+    },
+    "blocker": {
+      "label": "未通过的原因",
+      "default": "",
+      "kind": "paragraph"
+    }
+  },
+  "steps": {
+    "audit": {
+      "title": "核对清单",
+      "prompt": "勾选两项并填写负责人，或说明阻塞原因后暂停。",
+      "edit": [
+        "version",
+        "tests",
+        "rollback",
+        "contact",
+        "blocker"
+      ],
+      "actions": [
+        {
+          "event": "sign",
+          "label": "生成检查单",
+          "to": "done",
+          "require": [
+            "version",
+            "tests",
+            "rollback",
+            "contact"
+          ],
+          "files": {
+            "checklist.md": "# {version} 检查记录\n\n- 核心用例　{tests}\n- 回退演练　{rollback}\n- 值班角色　{contact}"
+          }
+        },
+        {
+          "event": "hold",
+          "label": "暂停并记录",
+          "to": "fix",
+          "require": [
+            "blocker"
+          ],
+          "files": {
+            "blocker.md": "# {version} 暂停\n\n{blocker}"
+          }
+        }
+      ]
+    },
+    "fix": {
+      "title": "处理阻塞",
+      "prompt": "保留原始原因，整改完成后重新检验。",
+      "show": [
+        "blocker",
+        "contact"
+      ],
+      "actions": [
+        {
+          "event": "retry",
+          "label": "回到检查清单",
+          "to": "audit"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "已导出检查单，未执行部署。",
+      "show": [
+        "version",
+        "contact"
+      ]
+    }
+  }
+}

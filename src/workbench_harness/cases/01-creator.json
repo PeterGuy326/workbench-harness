@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "id": "creator",
+  "title": "自媒体创作工作台",
+  "summary": "一篇原稿生成四份草稿和视频分镜，审稿后核对模拟回执。",
+  "category": "内容创作",
+  "icon": "pen",
+  "start": "write",
+  "fields": {
+    "title": {
+      "label": "文章标题",
+      "default": "我把一周的选题画成了一张地图"
+    },
+    "body": {
+      "label": "原稿",
+      "default": "每到周一，我都会在白板上写下读者最近问的三个问题。\n这周我把相近的问题用线连起来，发现五条留言都在问同一件事。于是我决定先做一篇实测，把过程和失败的地方一起给大家看。",
+      "kind": "paragraph"
+    },
+    "format": {
+      "label": "视频画幅",
+      "default": [
+        "竖屏 9:16"
+      ],
+      "kind": "choice",
+      "options": [
+        "竖屏 9:16",
+        "横屏 16:9"
+      ]
+    },
+    "approved": {
+      "label": "我已检查四份草稿和分镜",
+      "default": false,
+      "kind": "check"
+    },
+    "reason": {
+      "label": "退回意见",
+      "default": "",
+      "kind": "paragraph"
+    }
+  },
+  "steps": {
+    "write": {
+      "title": "准备原稿",
+      "prompt": "先改一改示例稿。会在本地整理出公众号、知乎、头条和掘金四份可编辑的 Markdown 草稿，另附一份分镜表。",
+      "edit": [
+        "title",
+        "body",
+        "format"
+      ],
+      "actions": [
+        {
+          "event": "prepare",
+          "label": "生成草稿与分镜",
+          "to": "review",
+          "require": [
+            "title",
+            "body"
+          ],
+          "tool": "media"
+        }
+      ]
+    },
+    "review": {
+      "title": "人工审稿",
+      "prompt": "打开产物逐份核对。可以退回修改，确认后将模拟一次已提交但没有收到回执的情况。",
+      "show": [
+        "title",
+        "format"
+      ],
+      "edit": [
+        "approved",
+        "reason"
+      ],
+      "actions": [
+        {
+          "event": "approve",
+          "label": "通过并模拟提交",
+          "to": "pending",
+          "require": [
+            "approved"
+          ],
+          "tool": "submit"
+        },
+        {
+          "event": "revise",
+          "label": "退回修改",
+          "to": "revise",
+          "require": [
+            "reason"
+          ]
+        }
+      ]
+    },
+    "revise": {
+      "title": "修改原稿",
+      "prompt": "根据意见更新内容，旧版产物仍可在历史版本中查看。",
+      "show": [
+        "reason"
+      ],
+      "edit": [
+        "title",
+        "body",
+        "format"
+      ],
+      "actions": [
+        {
+          "event": "prepare",
+          "label": "重新生成草稿",
+          "to": "review",
+          "require": [
+            "title",
+            "body"
+          ],
+          "tool": "media"
+        }
+      ]
+    },
+    "pending": {
+      "title": "核对回执",
+      "prompt": "本地模拟收件箱已登记这次提交，但没有返回确认。先按提交编号查询，避免重复提交。",
+      "show": [
+        "title"
+      ],
+      "actions": [
+        {
+          "event": "reconcile",
+          "label": "查询本地回执",
+          "to": "done",
+          "tool": "verify"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "回执已核对。四份草稿和分镜可导出，本次没有调用任何外部平台。",
+      "show": [
+        "title",
+        "format"
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "weekly",
+  "title": "团队周报",
+  "summary": "整理本周成果、风险和下周重点，经手动确认后导出 Markdown。",
+  "category": "日常办公",
+  "icon": "report",
+  "start": "write",
+  "fields": {
+    "team": {
+      "label": "小组",
+      "default": "产品体验组"
+    },
+    "wins": {
+      "label": "完成的工作",
+      "default": "完成了 5 次可用性访谈，整理了首次体验清单。",
+      "kind": "paragraph"
+    },
+    "risk": {
+      "label": "风险与依赖",
+      "default": "需要确认移动端适配范围。",
+      "kind": "paragraph"
+    },
+    "next": {
+      "label": "下周优先项",
+      "default": "验证修改后的首屏流程。",
+      "kind": "paragraph"
+    },
+    "privacy": {
+      "label": "已移除敏感信息",
+      "default": false,
+      "kind": "check"
+    }
+  },
+  "steps": {
+    "write": {
+      "title": "收集进展",
+      "prompt": "用具体结果写出一条进展，再补充需要协作的事项。",
+      "edit": [
+        "team",
+        "wins",
+        "risk",
+        "next"
+      ],
+      "actions": [
+        {
+          "event": "preview",
+          "label": "预览周报",
+          "to": "review",
+          "require": [
+            "team",
+            "wins",
+            "next"
+          ]
+        }
+      ]
+    },
+    "review": {
+      "title": "核对内容",
+      "prompt": "这份周报会保存到本机，请先检查信息范围。",
+      "show": [
+        "team",
+        "wins",
+        "risk",
+        "next"
+      ],
+      "edit": [
+        "privacy"
+      ],
+      "actions": [
+        {
+          "event": "finish",
+          "label": "导出周报",
+          "to": "done",
+          "require": [
+            "privacy"
+          ],
+          "files": {
+            "weekly.md": "# {team} · 周报\n\n## 本周成果\n{wins}\n\n## 风险与依赖\n{risk}\n\n## 下周优先项\n{next}"
+          }
+        },
+        {
+          "event": "revise",
+          "label": "返回修改",
+          "to": "write"
+        }
+      ]
+    },
+    "done": {
+      "title": "完成",
+      "prompt": "周报已保存，可在产物中预览或下载。",
+      "show": [
+        "team"
+      ]
+    }
+  }
+}
