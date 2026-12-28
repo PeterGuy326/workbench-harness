@@ -371,6 +371,12 @@ export async function chat(ctx, id) {
     failed = null;
     message.hidden = true;
     header("run", state.title);
+    ctx.identify({
+      title: state.title,
+      glyph: state.case.icon,
+      status: state.done ? "已完成" : "运行中",
+      step: state.done ? null : state.stepTitle,
+    });
     formsKey = id + ":" + state.revision;
     current = card(
       state.surface,

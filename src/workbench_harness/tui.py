@@ -204,6 +204,17 @@ class Workbench(App):
             if len(children) == 1:
                 children.append(text("当前还没有产物", "hint"))
             children.append(Button("返回卡片", id="return", classes="entry", compact=True))
+        if self.current:
+            status = "已完成" if self.current["done"] else "运行中 · " + self.current["stepTitle"]
+            children.insert(
+                0,
+                VerticalGroup(
+                    text("当前工作台", "bench-label"),
+                    text(self.current["title"], "bench-name"),
+                    text(status, "bench-detail"),
+                    id="bench",
+                ),
+            )
         await nav.mount(*children)
         nav.scroll_home(animate=False)
 
@@ -314,6 +325,7 @@ class Workbench(App):
                 self.store.create(b.name) if b.has_class("new") else self.store.get(b.name)
             )
             await self.page()
+            await self.sidebar()
         elif b.has_class("submit") or b.has_class("secondary"):
             await self.submit(b.name)
         elif b.has_class("file"):

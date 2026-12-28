@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "workbench-harness"
-version = "0.2.0"
+version = "0.2.1"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 description = "Design workflows on a visual canvas and run them in a terminal and an A2UI chat."

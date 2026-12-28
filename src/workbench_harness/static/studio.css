@@ -6,6 +6,171 @@
 #side {
   overflow-y: auto;
   scrollbar-width: thin;
+  scroll-padding-top: 202px;
+}
+.side-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rail);
+  padding-bottom: 16px;
+}
+.side-heading > .tool,
+.bench-crumb {
+  display: none;
+}
+.bench-switch {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 5px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.45;
+  background: linear-gradient(120deg, var(--panel), color-mix(in srgb, var(--tint) 9%, var(--panel)));
+  border: 1px solid color-mix(in srgb, var(--tint) 15%, var(--line));
+}
+.bench-switch::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 auto;
+  z-index: -1;
+  width: 86px;
+  height: 64px;
+  background: url("./minis.png") left var(--sprite) / 103px 900% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black);
+  opacity: 0.4;
+}
+.bench-switch:hover {
+  border-color: color-mix(in srgb, var(--tint) 60%, var(--line));
+}
+.bench-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--tint);
+}
+:root[data-theme="light"] .bench-label {
+  color: color-mix(in srgb, var(--tint) 54%, black);
+}
+.bench-label svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.bench-name {
+  font-size: 16px;
+  font-weight: 650;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.bench-detail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--tone);
+}
+.bench-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.bench-option {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  gap: 13px;
+}
+.bench-option:hover {
+  background: var(--soft);
+}
+.bench-option[aria-current] {
+  background: var(--wash);
+  color: var(--accent);
+}
+.bench-option .badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.bench-option span {
+  overflow-wrap: anywhere;
+}
+.bench-option small {
+  display: block;
+  color: var(--muted);
+}
+.bench-option > svg {
+  margin-left: auto;
+}
+.recents {
+  min-height: 132px;
+}
+@media (max-width: 960px) {
+  .side-heading > .tool {
+    display: flex;
+    position: absolute;
+    top: 25px;
+    right: 0;
+  }
+  .side-heading .brand {
+    width: calc(100% - 34px);
+  }
+  .bench-crumb:not(:empty) {
+    display: block;
+    font-size: 11px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: var(--muted);
+  }
+}
+@media (max-height: 785px) {
+  .side-heading {
+    padding-bottom: 10px;
+  }
+  .side-heading .brand {
+    height: 65px;
+  }
+  .side-heading > .tool {
+    top: 15px;
+  }
+  .recents {
+    padding-block: 14px;
+    margin-top: 14px;
+  }
+  .nav-row {
+    height: 38px;
+  }
+  .nav-row.selected::before {
+    top: 10px;
+  }
+}
+@media (max-height: 650px) {
+  .recents {
+    flex: none;
+    overflow: visible;
+    min-height: auto;
+  }
+}
+@media (max-height: 420px) {
+  .side-heading {
+    position: relative;
+  }
+  #side {
+    scroll-padding-top: 0;
+  }
 }
 .side-foot {
   margin-top: auto;
@@ -692,28 +857,17 @@ dialog {
   margin-top: 3px;
 }
 .template-choice {
-  position: relative;
-  max-width: 172px;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  border-radius: 4px;
 }
 .template-choice svg {
-  pointer-events: none;
-  position: absolute;
-  right: 0;
-  color: var(--muted);
+  width: 14px;
+  height: 14px;
 }
-.template-choice select {
-  appearance: none;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  padding: 0 21px 0 0;
-  cursor: pointer;
-  border-radius: 4px;
-  text-overflow: ellipsis;
-}
-.template-choice select:hover {
+.template-choice:hover {
   color: var(--ink);
 }
 option {
@@ -1531,9 +1685,6 @@ option {
   .preview-head b,
   .design-row-title b {
     font-size: 13px;
-  }
-  .template-choice {
-    max-width: 150px;
   }
   .design-panel .a-Card {
     padding: 13px;

@@ -29,6 +29,7 @@ def test_end_to_end_api(client, store):
         "/assets/graph.js",
         "/assets/inspector.js",
         "/assets/drafts.js",
+        "/assets/workbenches.js",
         "/assets/minis.png",
         "/embed",
         "/assets/embed.js",

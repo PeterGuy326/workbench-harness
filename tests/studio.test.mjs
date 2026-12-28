@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { arrange, pathsFor, outgoing } from "../src/workbench_harness/static/graph.js";
 import { draft, edits } from "../src/workbench_harness/static/drafts.js";
+import { choiceList, draftTitle, editorPath } from "../src/workbench_harness/static/workbenches.js";
 
 const directory = new URL("../src/workbench_harness/cases/", import.meta.url);
 const definitions = readdirSync(directory)
@@ -83,4 +84,31 @@ test("switching editors retains the draft's base revision for conflict checks", 
   assert.equal(JSON.parse(next.value).title, "Mine");
   next.update(next.initial);
   assert.equal(edits.has("saved"), false);
+});
+
+test("canvas, source and starter keep their original route after renaming", () => {
+  const draft = new Map([
+    ["creator", { value: '{"id":"new-copy","title":"我的工作台"}' }],
+    ["-", { value: '{"id":"another-copy","title":"交接记录"}' }],
+  ]);
+  const items = choiceList(definitions, draft);
+  const creator = items.find((item) => item.id === "creator");
+  assert.equal(creator.title, "我的工作台");
+  assert.equal(creator.draft, true);
+  assert.equal(editorPath("build", creator.id), "#build/creator");
+  assert.equal(editorPath("studio", creator.id, "review"), "#studio/creator/review");
+  assert.equal(items.at(-1).title, "交接记录");
+  assert.equal(editorPath("build", items.at(-1).id), "#build");
+  assert.equal(editorPath("studio", items.at(-1).id), "#studio/-");
+  assert.notEqual(definitions.find((item) => item.id === "creator").title, creator.title);
+});
+
+test("incomplete and invalid drafts stay identifiable without overriding saved data", () => {
+  const saved = { id: "saved", title: "客户交接", savedVersion: 2 };
+  const incomplete = new Map([[saved.id, { value: '{"title":' }]]);
+  const [entry] = choiceList([saved], incomplete);
+  assert.deepEqual(entry, { ...saved, draft: true });
+  assert.equal(draftTitle('{"title":42}', "fallback"), "fallback");
+  assert.equal(draftTitle('{"title":" "}', "fallback"), "fallback");
+  assert.equal(choiceList([saved], new Map())[0].draft, undefined);
 });

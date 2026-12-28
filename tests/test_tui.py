@@ -15,14 +15,18 @@ def test_keyboard_workflow(store, size):
         app = Workbench(store)
         async with app.run_test(size=size) as pilot:
             assert app.focused.id == "new_creator"
+            assert not app.query("#bench")
             await pilot.press("enter")
             assert app.current["step"] == "write"
+            assert str(app.query_one("#bench .bench-name").content) == app.current["title"]
+            assert "准备原稿" in str(app.query_one("#bench .bench-detail").content)
             app.query_one("#field_title", Input).value = "试着交接"
             app.query_one("#field_body", TextArea).text = "给本地读者的两句话。第二句。"
             app.query_one("#field_format", Select).value = "横屏 16:9"
             await pilot.press("ctrl+s")
             rid = app.current["id"]
             assert app.current["step"] == "review"
+            assert "人工审稿" in str(app.query_one("#bench .bench-detail").content)
             assert "试着交接" in store.artifact(rid, 2, "wechat.md")
             assert "横屏" in store.artifact(rid, 2, "storyboard.md")
             await pilot.press("ctrl+s")
@@ -35,6 +39,7 @@ def test_keyboard_workflow(store, size):
             assert "reconcile" in app.screen.body
             await pilot.press("escape", "ctrl+s")
             assert app.current["done"]
+            assert str(app.query_one("#bench .bench-detail").content) == "已完成"
             await pilot.press("f4", "enter")
             assert isinstance(app.screen, Detail)
             assert "local-simulation" in app.screen.body

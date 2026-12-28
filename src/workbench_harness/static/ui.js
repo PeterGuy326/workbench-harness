@@ -139,6 +139,7 @@ export async function api(path, data, key) {
 }
 export function popup(title, detail, ...body) {
   const dialog = $("#modal");
+  dialog.setAttribute("aria-label", title);
   dialog.replaceChildren(
     h(
       "header",

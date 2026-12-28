@@ -16,11 +16,16 @@ import {
 import { card } from "./surface.js";
 import { board, outgoing } from "./graph.js";
 import { draft, edits } from "./drafts.js";
+import { draftTitle, editorPath } from "./workbenches.js";
 import { inspector, projectSettings, terminal } from "./inspector.js";
 
-const editorPath = (id) => "#build" + (id === "-" ? "" : "/" + id);
-export async function studio({ active, cases, content, navigate, dispose }, id, step) {
+export async function studio(
+  { active, cases, content, navigate, dispose, identify, switchWorkbench, openRun },
+  id,
+  step,
+) {
   const blank = id === "-";
+  const jsonPath = editorPath("build", id);
   const buffer = await draft(cases, id);
   if (!active()) return;
   let data, diagram;
@@ -29,13 +34,18 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
     if (edits.has(id)) await api("/preview", data);
   } catch (e) {
     if (!active()) return;
+    identify({
+      title: draftTitle(buffer.value, JSON.parse(buffer.initial).title),
+      glyph: "code",
+      status: "检查 JSON 定义",
+    });
     content.replaceChildren(
       h(
         "div",
         "empty",
         h("h2", "", "请先修正流程定义"),
         h("p", "", e.message),
-        link(editorPath(id), "btn primary", "回到 JSON 编辑器"),
+        link(jsonPath, "btn primary", "回到 JSON 编辑器"),
         button("重置为原模板", () => reset(), "bare", "refresh"),
       ),
     );
@@ -61,21 +71,11 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
     "design-title",
   );
   project.title = "修改案例名称、ID 和简介";
-  const templates = h(
-    "select",
-    { "aria-label": "切换案例模板", onchange: (e) => navigate("#studio/" + e.target.value) },
-    h("option", { value: "-", selected: blank }, "交接卡 · 最小模板"),
-    cases.map((c) =>
-      h(
-        "option",
-        { value: c.id, selected: c.id === id },
-        c.savedVersion ? c.title + " · 本机" : c.title,
-      ),
-    ),
-  );
+  const templates = button("切换工作台", switchWorkbench, "template-choice", null, "down");
+  templates.setAttribute("aria-haspopup", "dialog");
   const undo = tool("撤销", "undo", () => restore(history, future));
   const redo = tool("重做", "redo", () => restore(future, history));
-  const source = link(editorPath(id), "btn", icon("code", 16), "JSON");
+  const source = link(jsonPath, "btn", icon("code", 16), "JSON");
   const save = tool("下载案例 JSON", "save", () => download(data.id + ".json", pretty(data) + "\n"));
   const persist = button(
     "保存",
@@ -138,12 +138,7 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
         "div",
         "studio-project",
         badge(data.icon || "custom", 20),
-        h(
-          "div",
-          "",
-          project,
-          h("div", "studio-meta", h("span", "template-choice", templates, icon("down", 13)), status),
-        ),
+        h("div", "", project, h("div", "studio-meta", templates, status)),
       ),
       tools,
     ),
@@ -295,6 +290,13 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
     preview.replaceChildren(view);
   }
   function schedule(delay = 0) {
+    identify({
+      title: data.title,
+      glyph: data.icon || "custom",
+      status: "搭建中",
+      step: data.steps[selected].title || "未命名节点",
+      stepId: selected,
+    });
     const request = ++ticket;
     messages = null;
     clearTimeout(timer);
@@ -324,7 +326,7 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
           "design-error",
           h("b", "", "流程未通过校验"),
           h("p", "", e.message),
-          link(editorPath(id), "inline-link", "打开 JSON 编辑器", icon("right", 15)),
+          link(jsonPath, "inline-link", "打开 JSON 编辑器", icon("right", 15)),
         ),
       );
     } finally {
@@ -346,9 +348,8 @@ export async function studio({ active, cases, content, navigate, dispose }, id, 
     launching = true;
     persist.disabled = run.disabled = save.disabled = true;
     try {
-      const result =
-        blank || edits.has(id) ? await api("/custom", data) : await api("/runs", { caseId: id });
-      if (active()) navigate("#run/" + result.id);
+      const result = blank || edits.has(id) ? await api("/custom", data) : await api("/runs", { caseId: id });
+      if (active()) openRun(result.id);
     } catch (e) {
       if (active()) toast(e.message, true);
     } finally {

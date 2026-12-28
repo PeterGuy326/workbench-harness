@@ -1,5 +1,6 @@
 import { h, link, button, icon, api, toast, pretty, codeblock, popup, download } from "./ui.js";
 import { draft } from "./drafts.js";
+import { choiceList, draftTitle } from "./workbenches.js";
 import { card } from "./surface.js";
 
 const head = (title, sub, tools) =>
@@ -99,7 +100,7 @@ export async function library({ content, active }) {
   );
 }
 
-export async function builder({ content, active, cases, navigate }, id) {
+export async function builder({ content, active, cases, identify, switchTo, openRun }, id) {
   const key = id || "-",
     buffer = await draft(cases, key);
   if (!active()) return;
@@ -115,19 +116,18 @@ export async function builder({ content, active, cases, navigate }, id) {
   const preview = h("div", "build-preview");
   const status = h("div", { role: "status", class: "validate" });
   const run = button("试运行", launch, "btn primary", "play");
-  const visual = button("打开画布", () => navigate("#studio/" + key), "btn", "canvas");
+  const visual = button("打开画布", () => switchTo("studio", key), "btn", "canvas");
   const templates = h(
     "select",
     {
       "aria-label": "选择模板",
-      onchange: (e) => navigate("#build" + (e.target.value ? "/" + e.target.value : "")),
+      onchange: (e) => switchTo("build", e.target.value),
     },
-    h("option", { value: "" }, "交接卡 · 最小模板"),
-    cases.map((c) =>
+    choiceList(cases).map((c) =>
       h(
         "option",
-        { value: c.id, selected: c.id === id },
-        c.savedVersion ? c.title + " · 本机" : c.title,
+        { value: c.id, selected: c.id === key },
+        c.title + (c.draft ? " · 未保存" : c.savedVersion ? " · 本机" : ""),
       ),
     ),
   );
@@ -136,6 +136,14 @@ export async function builder({ content, active, cases, navigate }, id) {
     status.replaceChildren(icon(error ? "close" : "ok", 16), msg);
   };
   const current = () => JSON.parse(editor.value);
+  const option = templates.selectedOptions[0];
+  let title = draftTitle(buffer.value, JSON.parse(buffer.initial).title);
+  function describe(info) {
+    title = info.title;
+    option.textContent =
+      title + (editor.value !== buffer.initial ? " · 未保存" : buffer.version ? " · 本机" : "");
+    identify(info);
+  }
   async function validate() {
     const ticket = ++last;
     visual.disabled = run.disabled = true;
@@ -144,6 +152,12 @@ export async function builder({ content, active, cases, navigate }, id) {
       if (buffer.conflicts(input?.id)) throw new Error("请修改 id，避免与现有案例重名");
       const result = await api("/preview", input);
       if (ticket !== last || !active()) return;
+      describe({
+        title: result.case.title,
+        glyph: result.case.icon,
+        status: "编辑 JSON",
+        step: result.case.steps.length + " 个节点",
+      });
       const demo = card(result.surface, (event) =>
         popup("事件预览", "预览不推进流程。试运行会生成一条本地记录。", codeblock(pretty(event))),
       );
@@ -161,7 +175,8 @@ export async function builder({ content, active, cases, navigate }, id) {
       report("已通过校验 · " + result.case.steps.length + " 个节点");
       visual.disabled = run.disabled = false;
     } catch (e) {
-      if (ticket === last) {
+      if (ticket === last && active()) {
+        describe({ title: draftTitle(editor.value, title), glyph: "code", status: "检查 JSON 定义" });
         report(e.message, true);
         preview.replaceChildren(h("p", "sub", "修正左侧定义后，预览会自动更新。"));
       }
@@ -172,7 +187,7 @@ export async function builder({ content, active, cases, navigate }, id) {
     visual.disabled = run.disabled = true;
     try {
       const result = await api("/custom", current());
-      if (active()) navigate("#run/" + result.id);
+      if (active()) openRun(result.id);
     } catch (e) {
       report(e.message, true);
     } finally {

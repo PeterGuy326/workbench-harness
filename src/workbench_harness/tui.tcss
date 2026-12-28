@@ -2,6 +2,10 @@ Screen { background: #0e0f13; color: #f5f5fb; }
 #brand { height: 3; padding: 1 0; text-style: bold; background: #28212a; color: #ff9366; }
 #body { height: 1fr; }
 #nav { width: 32; background: #16171d; padding: 0 1; scrollbar-size: 1 1; }
+#bench { dock: top; background: #28212a; border-left: thick #ff8050; padding: 0 1; margin-top: 1; }
+.bench-label { color: #ff996c; }
+.bench-name { text-style: bold; max-height: 2; text-overflow: ellipsis; }
+.bench-detail { color: #cac8d7; height: 1; text-overflow: ellipsis; }
 #main { width: 1fr; padding: 0 2 1 2; scrollbar-size: 1 1; }
 .section, .hero { margin: 1 0; color: #ff9163; text-style: bold; }
 .hero { margin-top: 3; }

@@ -2,6 +2,7 @@ import { $, h, link, button, tool, icon, api, toast, badge, popup, date, codeblo
 import { studio } from "./studio.js";
 import { chat } from "./chat.js";
 import { library, builder, guide } from "./learn.js";
+import { editorPath, workbenchPicker } from "./workbenches.js";
 
 const themeKey = "workbench.theme";
 try {
@@ -52,44 +53,66 @@ let cases = [],
 let filter = "全部",
   query = "";
 const recentRun = () => (runs.length ? "#run/" + runs[0].id : "#run");
-const hash = (name) => "#" + name;
+const lastSteps = new Map();
+const runEditors = new Map();
 const navigate = (path) => {
   if (location.hash === path) route();
   else location.hash = path;
 };
 const fail = (e) => toast(e.message || "暂时无法连接本机服务", true);
 function drawer(open) {
+  const wasOpen = document.body.classList.contains("open");
   document.body.classList.toggle("open", open);
   $("#veil").hidden = !open;
+  $("#work").inert = open;
+  $(".menu-btn")?.setAttribute("aria-expanded", String(open));
+  if (open) $(".bench-switch", side)?.focus({ preventScroll: true });
+  else if (wasOpen) $(".menu-btn")?.focus({ preventScroll: true });
 }
+matchMedia("(max-width: 960px)").addEventListener("change", () => drawer(false));
 $("#veil").onclick = () => drawer(false);
 side.addEventListener("click", (e) => {
   if (e.target.closest("a")) drawer(false);
 });
-function nav(mode, id) {
-  const row = (name, glyph) =>
-    link(
-      name === "run" ? recentRun() : hash(name),
+function nav(mode, id, key, picker) {
+  function path(name) {
+    if (name === mode) return location.hash || "#cases";
+    if (name === "run") return recentRun();
+    if (key && (name === "studio" || name === "build")) return editorPath(name, key, lastSteps.get(key));
+    return "#" + name;
+  }
+  const row = (name, glyph) => {
+    const anchor = link(
+      path(name),
       "nav-row" + (mode === name ? " selected" : ""),
       icon(glyph, 19),
       titles[name],
     );
+    if (mode === name) anchor.setAttribute("aria-current", "page");
+    return anchor;
+  };
   const recent = runs
     .slice(0, 5)
     .map((r) =>
       link(
         "#run/" + r.id,
-        "recent" + (r.id === id ? " selected" : ""),
+        "recent" + (mode === "run" && r.id === id ? " selected" : ""),
         h("span", "dot" + (r.done ? " done" : "")),
         h("span", "", r.title, h("small", "", r.stepTitle + " · v" + r.revision)),
       ),
     );
   side.replaceChildren(
-    link(
-      "#cases",
-      "brand",
-      h("img", { src: "/assets/mark.svg", width: 36, height: 36, alt: "" }),
-      h("span", "", "Workbench", h("small", "", "STUDIO")),
+    h(
+      "div",
+      "side-heading",
+      link(
+        "#cases",
+        "brand",
+        h("img", { src: "/assets/mark.svg", width: 36, height: 36, alt: "" }),
+        h("span", "", "Workbench", h("small", "", "STUDIO")),
+      ),
+      tool("关闭导航", "close", () => drawer(false)),
+      picker.el,
     ),
     h(
       "nav",
@@ -121,13 +144,15 @@ function header(mode, title) {
           type: "button",
           class: "tool menu-btn",
           "aria-label": "展开导航",
+          "aria-expanded": "false",
+          "aria-controls": "side",
           onclick: () => drawer(true),
         },
         icon("menu", 20),
       ),
       link("#cases", "home-label", "Workbench Studio"),
       icon("next", 14),
-      h("span", "", title || titles[mode]),
+      h("span", "page-crumb", h("small", "bench-crumb"), title || titles[mode]),
     ),
     h(
       "div",
@@ -421,7 +446,17 @@ async function route() {
     const result = await Promise.all([api("/cases"), api("/runs"), api("/health")]);
     if (!active()) return;
     [cases, runs, config] = result;
-    nav(mode, id);
+    let key;
+    if (mode === "studio") key = id || cases[0].id;
+    if (mode === "build") key = id || "-";
+    if (mode === "run") {
+      const run = runs.find((r) => r.id === id);
+      key = runEditors.get(id) ?? run?.caseId;
+    }
+    if (key !== "-" && !cases.some((c) => c.id === key)) key = undefined;
+    const switchTo = (target, key) => navigate(editorPath(target, key, lastSteps.get(key)));
+    const picker = workbenchPicker({ cases, mode, key, switchTo });
+    nav(mode, id, key, picker);
     header(mode);
     const ctx = {
       content,
@@ -431,6 +466,23 @@ async function route() {
         teardown = fn;
       },
       header,
+      switchTo,
+      switchWorkbench: picker.open,
+      openRun(runId) {
+        runEditors.set(runId, key);
+        navigate("#run/" + runId);
+      },
+      identify(info) {
+        if (!active()) return;
+        picker.show(info);
+        if (mode === "run") return;
+        if (mode === "studio" && info.stepId) {
+          lastSteps.set(key, info.stepId);
+          $("nav .selected", side).href = editorPath(mode, key, info.stepId);
+        }
+        $(".bench-crumb").textContent = info.title;
+        document.title = info.title + " · " + titles[mode] + " · Workbench Studio Harness";
+      },
       navigate,
       fail,
       start,
@@ -438,7 +490,7 @@ async function route() {
         const fresh = await api("/runs");
         if (active()) {
           runs = fresh;
-          nav(mode, id);
+          nav(mode, id, key, picker);
         }
       },
     };
@@ -484,7 +536,7 @@ async function route() {
 }
 window.addEventListener("hashchange", route);
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") drawer(false);
+  if (e.key === "Escape" && !$("#modal").open) drawer(false);
   if (e.key === "/" && !e.target.matches("textarea,input,select") && !$("#modal").open && $("#search")) {
     e.preventDefault();
     $("#search").focus();

@@ -31,6 +31,8 @@ Try the featured creator workflow. Edit a sample article, generate four Markdown
 
 ## Build a workbench
 
+The sidebar shows the current workbench and step. Select its name to switch cases. Switching between the canvas and JSON editor in one tab keeps your draft and returns to the selected node if it still exists. Chat and terminal runs keep the name captured when the run started.
+
 ![A workflow graph and the editable review card](images/studio.png)
 
 Open the [creator canvas](http://localhost:18028/#studio/creator/review). Select any node to edit its title, prompt, input fields, required values and outgoing actions. Click the plus on an edge to insert a confirmation. Check the A2UI card, terminal layout or message tree in the inspector. Preview actions only navigate the graph.
