@@ -1,60 +1,62 @@
-(()=>{var ke={disk:"M4 3h12l5 5v13H3V3h1m3 0v7h10V4M7 21v-7h10v7M14 6v1",canvas:"M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6",fit:"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8z",minus:"M5 12h14",undo:"M4 10h10a6 6 0 1 1 0 12h-3M4 10l5-5m-5 5 5 5",redo:"M20 10H10a6 6 0 1 0 0 12h3m7-12-5-5m5 5-5 5",sun:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",moon:"M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z",tune:"M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zm5 12h4v4h-4zM3 12h18",move:"M12 2v20m-4-16 4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4",layout:"M3 3h7v5H3zM14 3h7v5h-7zM3 16h7v5H3zM14 16h7v5h-7zM6.5 8v8m11-8v8",trash:"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",chat:"M20 13a6 6 0 0 1-6 6H9l-5 3v-5a6 6 0 0 1-2-4V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6z M7 9h8M7 13h5",blocks:"M4 7l8-4 8 4-8 4z M3 12l9 4.5 9-4.5 M3 17l9 4.5 9-4.5",history:"M3 11a9 9 0 1 1 1 6M3 5v6h6 M12 7v6l3 2",search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",close:"M6 6l12 12M18 6 6 18",plus:"M5 12h14M12 5v14",right:"M4 12h16M14 6l6 6-6 6",left:"M20 12H4m6 6-6-6 6-6",next:"M9 6l6 6-6 6",down:"M6 9l6 6 6-6",jump:"M5 19 19 5M6 5h13v13",refresh:"M3 10a9 9 0 0 1 17-2M20 3v6h-6M21 14a9 9 0 0 1-17 2M4 21v-6h6",book:"M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1zM12 6v14",branch:"M4 3h6v6H4zM14 15h6v6h-6zM7 9v9h7M10 6h7v5",copy:"M9 9h12v12H9z M5 15H3V3h12v2",save:"M12 3v12M7 10l5 5 5-5M4 15v5h16v-5",play:"M6 4v16l14-8z",ok:"M4 12l5 5L20 6",pen:"M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M9 12 19 2l3 3-10 10-4 1zM16 5l3 3",review:"M13 3H5v18h14V9zM13 3v6h6M8 14l3 3 5-5",video:"M3 7h18v13H3zM3 7 2 4l18-3 1 4M9 3 6 7m9-5-3 5m-2 4 5 3-5 3z",support:"M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-4 M3 11h4v6H4a1 1 0 0 1-1-1zM21 11h-4v6h4zM10 21h3",research:"M10 5H4v15h11v-3 M20 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M18.5 13l4 4",release:"M9 3h6v4H9zM9 5H5v16h14V5h-4M8 13l3 3 5-6",budget:"M4 7h16v14H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2l12-2v5 M21 12h-6a2 2 0 0 0 0 4h6z",report:"M4 20V4h16v16zM8 16v-4m4 4V8m4 8v-6",custom:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18",file:"M14 3H5v18h14V8zM14 3v5h5M9 12h6m-6 4h4",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",terminal:"M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",menu:"M3 6h18M3 12h18M3 18h18",send:"M12 20V4m-7 7 7-7 7 7",star:"M12 2l3 7 7 .8-5.3 4.8 1.7 7.2-6.4-3.9-6.4 3.9 1.7-7.2L2 9.8 9 9z",panel:"M3 4h18v16H3zm11 0v16",local:"M3 4h18v13H3zM8 21h8m-4-4v4"},E=(e,n=document)=>n.querySelector(e);function t(e,n,...o){let r=document.createElement(e);if(typeof n=="string")r.className=n;else for(let[i,a]of Object.entries(n||{}))i.startsWith("on")?r.addEventListener(i.slice(2),a):a!=null&&a!==!1&&r.setAttribute(i,a===!0?"":a);for(let i of o.flat(1/0))i!=null&&i!==!1&&r.append(i);return r}function f(e,n=18){let o="http://www.w3.org/2000/svg",r=document.createElementNS(o,"svg"),i=document.createElementNS(o,"path");for(let[a,c]of Object.entries({viewBox:"0 0 24 24",width:n,height:n,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linejoin":"round","stroke-linecap":"round","aria-hidden":"true"}))r.setAttribute(a,c);return i.setAttribute("d",ke[e]||ke.custom),r.append(i),r}var M=(e,n,...o)=>t("a",{href:e,class:n},...o);function q(e,n,o="btn",r,i){return t("button",{type:"button",class:o,onclick:n},r&&f(r,17),e,i&&f(i,17))}function J(e,n){let o=URL.createObjectURL(new Blob([n],{type:"application/json;charset=utf-8"}));t("a",{href:o,download:e}).click(),setTimeout(()=>URL.revokeObjectURL(o),5e3)}function Y(e,n=()=>{},o=()=>{}){let r=e[0].createSurface,i=e[1].updateComponents.components,a=new Map(i.map(p=>[p.id,p])),c=structuredClone(e.find(p=>p.updateDataModel)?.updateDataModel.value||{}),s=p=>p?.["@path"]?c[p["@path"].slice(6)]:p,v=new Map,g=i.filter(p=>p.component==="Button");function b(p){let l=p.action.event,u=Object.fromEntries(Object.entries(l.context).map(([_,C])=>[_,s(C)]));return{version:"1.0",action:{name:l.name,surfaceId:r.surfaceId,sourceComponentId:p.id,timestamp:new Date().toISOString(),context:u}}}function k(p){let l=a.get(p),u="a-"+l.component,_=l.value?.["@path"].slice(6),C=s(l.value),B=T=>{c[_]=T,o({...c})},R=T=>(v.set(_,T),T),S;switch(l.component){case"Column":case"Row":S=t("div",u,l.children.map(k));break;case"Card":S=t("div",u,k(l.child));break;case"Text":{let T=s(l.text);if(p==="title")S=t("h3",u,T.replace(/^# /,""));else if(p.startsWith("fact_")){let[D,...F]=T.split("　");S=t("div",u+" fact",t("b","",D),t("p","",F.join("　")))}else S=t("span",u+" "+(l.variant||"body"),T);break}case"TextField":{let T=l.variant==="longText",D=R(t(T?"textarea":"input",{rows:T?4:void 0,autocomplete:"off",maxlength:T?8e3:240,name:_,oninput:F=>B(F.target.value)}));D.value=C,S=t("label",u,t("span","",l.label),D);break}case"ChoicePicker":{let T=R(t("fieldset",u,t("legend","",l.label))),D=crypto.randomUUID();for(let F of l.options){let W=t("input",{type:"radio",name:D,value:F.value,checked:F.value===C[0],onchange:()=>B([F.value])});T.append(t("label","pill",W,t("span","",F.label)))}S=T;break}case"CheckBox":{let T=R(t("input",{type:"checkbox",name:_,checked:C,onchange:D=>B(D.target.checked)}));S=t("label",u,T,t("span","",l.label));break}case"Slider":{let T=t("output","",String(C)),D=R(t("input",{type:"range",min:l.min,max:l.max,value:C,name:_,step:1,oninput:F=>{T.textContent=F.target.value,B(Number(F.target.value))}}));S=t("label",u,t("span","",l.label,T),D);break}case"Divider":S=t("hr",u);break;case"Button":S=t("button",{class:"btn "+u+(l.variant==="primary"?" primary":""),type:"button","data-event":l.action.event.name,onclick:()=>n(b(l))},k(l.child),l.variant==="primary"&&f("right",16));break;default:throw new Error("不支持的组件 "+l.component)}return S.dataset.component=l.component,S.dataset.node=p,S}let h=k("root");function m(p){for(let[l,u]of Object.entries(p)){let _=v.get(l);if(_){if(_.tagName==="FIELDSET")for(let C of _.querySelectorAll("input"))C.checked=C.value===u[0];else _.type==="checkbox"?_.checked=u:(_.value=u,_.type==="range"&&(_.previousElementSibling.querySelector("output").textContent=u));c[l]=u}}}return{el:h,form:c,restore:m,actions:g.map(p=>({name:p.action.event.name,label:a.get(p.child).text,run:()=>n(b(p)),event:()=>b(p)}))}}function fe(e){return typeof e=="boolean"?e?"是":"否":Array.isArray(e)?e.join("、"):String(e)}function we({body:e,title:n,format:o,seconds:r=30}){let i=[];for(let p of e.split(/(?<=[。！？!?；;])|\n+/)){let l=Array.from(p.trim());for(;l.length;){let u=l.slice(6,21).findLastIndex(C=>"，,、 ".includes(C)),_=l.length<=21?l.length:u<0?20:u+7;i.push(l.splice(0,_).join("").trim())}}if(!i.length)throw Error("请补齐原稿");let a=Math.min(i.length,Math.floor(r/3)),c=Array.from({length:a},(p,l)=>i[Math.round(l*(i.length-1)/Math.max(1,a-1))]),s=c.reduce((p,l)=>p+Math.max(5,l.length),0),v=p=>new Date(p).toISOString().slice(11,23).replace(".",","),g=["用实物特写引出问题","切到操作画面，突出当前动作","并排对照前后变化","停在细节上，标出关键位置"],b=["# "+n,o[0]+" · "+r+" 秒 · "+a+" 个镜头","字幕节选自原稿，请核对语义和衔接。"],k=[],h=0,m=0;for(let[p,l]of c.entries()){m+=Math.max(5,l.length);let u=1e3*(p+1)+Math.round((r-a)*1e3*m/s),_=p===a-1&&p>0?"回到开场画面，留足阅读时间":g[p%4];b.push("## "+(p+1)+"　"+h/1e3+"–"+u/1e3+` 秒
+(()=>{var He={disk:"M4 3h12l5 5v13H3V3h1m3 0v7h10V4M7 21v-7h10v7M14 6v1",canvas:"M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6",fit:"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8z",minus:"M5 12h14",undo:"M4 10h10a6 6 0 1 1 0 12h-3M4 10l5-5m-5 5 5 5",redo:"M20 10H10a6 6 0 1 0 0 12h3m7-12-5-5m5 5-5 5",sun:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",moon:"M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z",tune:"M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zm5 12h4v4h-4zM3 12h18",move:"M12 2v20m-4-16 4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4",layout:"M3 3h7v5H3zM14 3h7v5h-7zM3 16h7v5H3zM14 16h7v5h-7zM6.5 8v8m11-8v8",trash:"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",chat:"M20 13a6 6 0 0 1-6 6H9l-5 3v-5a6 6 0 0 1-2-4V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6z M7 9h8M7 13h5",blocks:"M4 7l8-4 8 4-8 4z M3 12l9 4.5 9-4.5 M3 17l9 4.5 9-4.5",history:"M3 11a9 9 0 1 1 1 6M3 5v6h6 M12 7v6l3 2",search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",close:"M6 6l12 12M18 6 6 18",plus:"M5 12h14M12 5v14",right:"M4 12h16M14 6l6 6-6 6",left:"M20 12H4m6 6-6-6 6-6",next:"M9 6l6 6-6 6",down:"M6 9l6 6 6-6",jump:"M5 19 19 5M6 5h13v13",refresh:"M3 10a9 9 0 0 1 17-2M20 3v6h-6M21 14a9 9 0 0 1-17 2M4 21v-6h6",book:"M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1zM12 6v14",branch:"M4 3h6v6H4zM14 15h6v6h-6zM7 9v9h7M10 6h7v5",copy:"M9 9h12v12H9z M5 15H3V3h12v2",save:"M12 3v12M7 10l5 5 5-5M4 15v5h16v-5",play:"M6 4v16l14-8z",ok:"M4 12l5 5L20 6",pen:"M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M9 12 19 2l3 3-10 10-4 1zM16 5l3 3",review:"M13 3H5v18h14V9zM13 3v6h6M8 14l3 3 5-5",video:"M3 7h18v13H3zM3 7 2 4l18-3 1 4M9 3 6 7m9-5-3 5m-2 4 5 3-5 3z",support:"M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-4 M3 11h4v6H4a1 1 0 0 1-1-1zM21 11h-4v6h4zM10 21h3",research:"M10 5H4v15h11v-3 M20 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M18.5 13l4 4",release:"M9 3h6v4H9zM9 5H5v16h14V5h-4M8 13l3 3 5-6",budget:"M4 7h16v14H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2l12-2v5 M21 12h-6a2 2 0 0 0 0 4h6z",report:"M4 20V4h16v16zM8 16v-4m4 4V8m4 8v-6",custom:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18",file:"M14 3H5v18h14V8zM14 3v5h5M9 12h6m-6 4h4",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",terminal:"M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",menu:"M3 6h18M3 12h18M3 18h18",send:"M12 20V4m-7 7 7-7 7 7",star:"M12 2l3 7 7 .8-5.3 4.8 1.7 7.2-6.4-3.9-6.4 3.9 1.7-7.2L2 9.8 9 9z",panel:"M3 4h18v16H3zm11 0v16",local:"M3 4h18v13H3zM8 21h8m-4-4v4"},Y=(e,t=document)=>t.querySelector(e);function n(e,t,...a){let s=document.createElement(e);if(typeof t=="string")s.className=t;else for(let[r,o]of Object.entries(t||{}))r.startsWith("on")?s.addEventListener(r.slice(2),o):o!=null&&o!==!1&&s.setAttribute(r,o===!0?"":o);for(let r of a.flat(1/0))r!=null&&r!==!1&&s.append(r);return s}function v(e,t=18){let a="http://www.w3.org/2000/svg",s=document.createElementNS(a,"svg"),r=document.createElementNS(a,"path");for(let[o,i]of Object.entries({viewBox:"0 0 24 24",width:t,height:t,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linejoin":"round","stroke-linecap":"round","aria-hidden":"true"}))s.setAttribute(o,i);return r.setAttribute("d",He[e]||He.custom),s.append(r),s}var j=(e,t,...a)=>n("a",{href:e,class:t},...a);function q(e,t,a="btn",s,r){return n("button",{type:"button",class:a,onclick:t},s&&v(s,17),e,r&&v(r,17))}function Z(e,t){let a=URL.createObjectURL(new Blob([t],{type:"application/json;charset=utf-8"}));n("a",{href:a,download:e}).click(),setTimeout(()=>URL.revokeObjectURL(a),5e3)}function Me(e){let t=Number(e.max)-Number(e.min),a=t>0?(Number(e.value)-Number(e.min))/t:0;e.style.setProperty("--position",a*100+"%")}function Q(e,t=()=>{},a=()=>{}){let s=e[0].createSurface,r=e[1].updateComponents.components,o=new Map(r.map(p=>[p.id,p])),i=structuredClone(e.find(p=>p.updateDataModel)?.updateDataModel.value||{}),l=p=>p?.["@path"]?i[p["@path"].slice(6)]:p,g=new Map,m=r.filter(p=>p.component==="Button");function b(p){let c=p.action.event,h=Object.fromEntries(Object.entries(c.context).map(([x,M])=>[x,l(M)]));return{version:"1.0",action:{name:c.name,surfaceId:s.surfaceId,sourceComponentId:p.id,timestamp:new Date().toISOString(),context:h}}}function w(p){let c=o.get(p),h="a-"+c.component,x=c.value?.["@path"].slice(6),M=l(c.value),D=f=>{i[x]=f,a({...i})},A=f=>(g.set(x,f),f),S;switch(c.component){case"Column":case"Row":S=n("div",h,c.children.map(w));break;case"Card":S=n("div",h,w(c.child));break;case"Text":{let f=l(c.text);if(p==="title")S=n("h3",h,f.replace(/^# /,""));else if(p.startsWith("fact_")){let[k,...C]=f.split("　");S=n("div",h+" fact",n("b","",k),n("p","",C.join("　")))}else S=n("span",h+" "+(c.variant||"body"),f);break}case"TextField":{let f=c.variant==="longText",k=A(n(f?"textarea":"input",{rows:f?4:void 0,autocomplete:"off",maxlength:f?8e3:240,name:x,oninput:C=>D(C.target.value)}));k.value=M,S=n("label",h,n("span","",c.label),k);break}case"ChoicePicker":{let f=A(n("fieldset",h,n("legend","",c.label))),k=crypto.randomUUID();for(let C of c.options){let E=n("input",{type:"radio",name:k,value:C.value,checked:C.value===M[0],onchange:()=>D([C.value])});f.append(n("label","pill",E,n("span","",C.label)))}S=f;break}case"CheckBox":{let f=A(n("input",{type:"checkbox",name:x,checked:M,onchange:k=>D(k.target.checked)}));S=n("label",h,f,n("span","",c.label));break}case"Slider":{let f=n("output","",String(M)),k=A(n("input",{type:"range",min:c.min,max:c.max,value:M,name:x,step:1,oninput:C=>{f.textContent=C.target.value,Me(C.target),D(Number(C.target.value))}}));Me(k),S=n("label",h,n("span","",c.label,f),k);break}case"Divider":S=n("hr",h);break;case"Button":S=n("button",{class:"btn "+h+(c.variant==="primary"?" primary":""),type:"button","data-event":c.action.event.name,onclick:()=>t(b(c))},w(c.child),c.variant==="primary"&&v("right",16));break;default:throw new Error("不支持的组件 "+c.component)}return S.dataset.component=c.component,S.dataset.node=p,S}let u=w("root");function d(p){for(let[c,h]of Object.entries(p)){let x=g.get(c);if(x){if(x.tagName==="FIELDSET")for(let M of x.querySelectorAll("input"))M.checked=M.value===h[0];else x.type==="checkbox"?x.checked=h:(x.value=h,x.type==="range"&&(x.previousElementSibling.querySelector("output").textContent=h,Me(x)));i[c]=h}}}return{el:u,form:i,restore:d,actions:m.map(p=>({name:p.action.event.name,label:o.get(p.child).text,run:()=>t(b(p)),event:()=>b(p)}))}}var P=(e,t)=>["label",e,t],G=(e,...t)=>["type",e,t],J=(e,...t)=>["layout",e,t],ve={Button:{fields:[P("按钮文字","保存草稿"),G("按钮样式","主要","次要"),J("事件名称","save","confirm","submit")],hint:"用动词说明点击后的结果。每组操作只突出一个主按钮。",keys:"Enter 或空格触发，提交中应由宿主防止重复点击。"},ChoicePicker:{fields:[P("字段名称","选择画幅"),G("选项组","画幅","优先级","清晰度"),J("选项个数","3 项","2 项")],hint:"适合少量互斥选项。选项名称要能脱离上下文独立理解。",keys:"Tab 进入选项组，用方向键切换选项。"},Slider:{fields:[P("字段名称","视频时长（秒）"),G("最小值","0","10","15"),J("最大值","60","90","120")],hint:"适合有上下限的整数。把单位写进字段名，同时显示当前值。",keys:"方向键微调，Home 和 End 跳到两个端点。"},TextField:{fields:[P("字段名称","文章标题"),G("输入类型","单行","多行"),J("初始内容","示例文本","留空")],hint:"标题用单行输入，修改意见用多行输入。字段名要明确说明需要填写什么。",keys:"Tab 移动焦点，多行输入中 Enter 换行。"},CheckBox:{fields:[P("确认事项","已核对图片来源"),G("初始状态","已勾选","未勾选"),J("场景","单项","清单")],hint:"每一项只确认一件事。涉及授权时应让用户主动勾选，并在服务端核验。",keys:"Tab 定位后按空格切换，值为 true 或 false。"},Card:{fields:[P("卡片标题","发布前检查"),G("卡片内容","确认项","操作组","输入框"),J("辅助说明","隐藏","显示")],hint:"把同一步骤的内容、输入和操作收在一张卡片里，标题直接描述任务。",keys:"卡片容器本身不获取焦点。用 Tab 依次访问内部控件。"},Row:{fields:[P("主要操作","提交审核"),G("子项数量","2 项","3 项"),J("主要操作位置","末尾","开头")],hint:"适合并列操作。窄屏会自动换行，请把关联最强的操作放在一起。",keys:"Tab 顺序与 children 中的组件顺序一致。"},Column:{fields:[P("标题","新建任务"),G("子项数量","3 项","2 项"),J("排列顺序","输入在前","核对在前")],hint:"按阅读顺序排列内容。先说明任务，再让用户输入或确认。",keys:"从上到下排列。Tab 自动跳过静态标题。"},Divider:{fields:[P("上方文本","稿件信息"),G("下方内容","说明","确认项","操作组"),J("分隔线","显示","隐藏")],hint:"用分隔线区分内容与操作。语义相近的字段之间通常只需留白。",keys:"水平分隔线不进入键盘焦点顺序。"},Text:{fields:[P("文本内容","方案已就绪"),G("文本样式","标题","正文","辅助"),J("辅助示例","显示","隐藏")],hint:"用标题说明当前步骤，辅助文字补充必要条件。内容按纯文本呈现。",keys:"静态文本不接收焦点。不要用它替代操作按钮。"}};function de(e){return Object.fromEntries(ve[e].fields.map(([t,,a])=>[t,Array.isArray(a)?a[0]:a]))}function Te(e,t,a,s={}){let r=de(t),{type:o,layout:i}=a,l=a.label.trim()||r.label,g=[],m=[],b={},w={revision:1};function u(f,k,C){return g.push({id:f,component:k,...C}),f}let d=(f,k,C)=>u(f,"Text",{text:k,...C});function p(f,k,C,E,z){return b[f]=s[f]??E,w[f]={"@path":"/form/"+f},u("field_"+f,k,{label:C,value:w[f],...z})}let c=(f="已核对图片来源",k=!1)=>p("checked","CheckBox",f,k),h=(f="任务名称",k="整理用户反馈",C="shortText")=>p("headline","TextField",f,C==="shortText"?k.slice(0,240):k,{variant:C});function x(f,k,C=!1){let E=d("label_"+f,k);return u(f,"Button",{variant:C?"primary":"default",child:E,action:{event:{name:f,context:{...w}}}})}function M(f="提交审核",k=2,C=!1){let E=x("submit",f,!0),z=[x("cancel","取消")];return k===3&&z.push(x("save","暂存")),u("buttons","Row",{children:C?[E,...z]:[...z,E],align:"center"})}let D=f=>d("hint",f,{variant:"caption"});switch(u("root","Card",{child:"stack"}),u("stack","Column",{children:m,align:"stretch"}),t){case"Button":m.push(x(i,l,o==="主要"));break;case"Slider":{let f=Number(o),k=Number(i);m.push(p("seconds","Slider",l,45,{min:f,max:k,steps:k-f})),b.seconds=Math.min(k,Math.max(f,b.seconds));break}case"CheckBox":m.push(c(l,o==="已勾选")),i==="清单"&&m.push(p("proof","CheckBox","已校对文章内容",!1));break;case"ChoicePicker":{let f={画幅:["竖屏","横屏","方形"],优先级:["普通","紧急","加急"],清晰度:["标清","高清","超清"]}[o].slice(0,parseInt(i));m.push(p("mode","ChoicePicker",l,[f[0]],{variant:"mutuallyExclusive",displayStyle:"chips",options:f.map(k=>({label:k,value:k}))})),f.includes(b.mode[0])||(b.mode=[f[0]]);break}case"TextField":m.push(h(l,i==="留空"?"":"我的第一篇开发手记",o==="多行"?"longText":"shortText")),o==="单行"&&(b.headline=b.headline.replace(/[\r\n]+/g," ").slice(0,240));break;case"Card":m.push(d("title","# "+l)),i==="显示"&&m.push(D("核对文章标题和图片来源后再提交。")),m.push(o==="确认项"?c():o==="操作组"?M():h("文章标题","我的第一篇开发手记"));break;case"Row":m.push(M(l,parseInt(o),i==="开头"));break;case"Column":{m.push(d("title","# "+l));let f=i==="输入在前"?[h()]:[c()];o==="3 项"&&f.push(i==="输入在前"?c():h()),m.push(...f);break}case"Divider":m.push(d("heading",l)),i==="显示"&&m.push(u("divider","Divider",{axis:"horizontal"})),m.push(o==="说明"?D("上次修改由编辑保存。"):o==="确认项"?c():M());break;case"Text":m.push(o==="标题"?d("title","# "+l):o==="正文"?d("body",l):d("helper",l,{variant:"caption"})),i==="显示"&&m.push(D("可在工作台中查看详情。"));break;default:throw Error("未知组件")}let A="run_demo_"+t.toLowerCase()+"_v1",S=[{version:"1.0",createSurface:{surfaceId:A,catalogId:e[0].createSurface.catalogId}},{version:"1.0",updateComponents:{surfaceId:A,components:g}}];return Object.keys(b).length&&S.push({version:"1.0",updateDataModel:{surfaceId:A,path:"/form",value:b}}),S}function Le(e,t){let a=JSON.stringify(t,null,2).replaceAll("<","\\u003c");return'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>无极积木 · 组件示例</title><style>'+e.css+'</style><main></main><script id="messages" type="application/json">'+a+"<\/script><script>"+e.js+`<\/script><!--
+`+e.notice.replaceAll("--","- -")+`
+--></html>`}var T=(e,...t)=>n("div",e,...t),ie=e=>JSON.stringify(e,null,2),Ce=e=>"#components"+(e?"/"+e:""),Ne=["动作","输入","布局","内容"],tt={Button:"M4 15H3V5H21V15H18M10 10L19 15L15 16L13 21Z",ChoicePicker:"M10 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M6 12h.01M14 12h8",Slider:"M3 12H11M17 12H21M17 12A3 3 0 1 1 11 12A3 3 0 1 1 17 12",TextField:"M8 6H3V18H8M16 18H21V6H16M10 3H14M12 3V21M10 21H14",CheckBox:"M4 4H20V20H4ZM8 12L11 15L17 9",Card:"M3 4H21V20H3ZM3 9H21",Column:"M4 4H20V10H4ZM4 14H20V20H4Z",Row:"M4 4H10V20H4ZM14 4H20V20H14Z",Divider:"M2 12H22M10 5L12 7 14 5M10 19L12 17 14 19",Text:"M4 8V4H20V8M12 4V20M8 20H16"};function Ie(e){let t=v("grid",17);return e&&t.firstChild.setAttribute("d",tt[e]),t}function nt({components:e,data:t},a){let s=n("div",{class:"doc-menu kit-menu",role:"navigation","aria-label":"组件目录"},T("doc-brand",v("blocks",19),"工作台搭建",n("span","","v"+t.version))),r=n("select",{"aria-label":"切换组件",onchange:i=>location.hash=i.target.value});function o(i){let l=Ce(i?.name),g=i?.title||"组件总览";s.append(n("a",{href:l,"aria-current":a===i?"page":null},Ie(i?.name),g,n("span","",i?.name||e.length))),r.append(n("option",{value:l,selected:a===i},g+(i?" "+i.name:"")))}o();for(let i of Ne)s.append(n("strong","",i)),e.filter(l=>l.category===i).forEach(o);return s.append(n("strong","","资源"),j("#theme","",v("tune",17),"设计与主题"),j("#start/embed","",v("code",17),"嵌入网页")),[T("doc-side",s),T("doc-switch",v("menu",16),r)]}function ot(e,t){let a=Te(e.data.surface,t.name,de(t.name)),s=Q(a,o=>e.toast("已触发 "+o.action.name+" · 仅本页预览")),r=T("kit-sample",s.el);return n("article",{class:"kit-tile","data-kind":t.name},r,j(Ce(t.name),"tile-link",Ie(t.name),n("b","",t.title),n("span","",t.name),n("small","",t.description),v("jump",16)))}function it(e){let{components:t,data:a,tabs:s,tool:r}=e,o=T("kit-grid"),i="全部",l=n("input",{type:"search",placeholder:"搜索组件…","aria-label":"搜索组件",oninput:w}),g=t.map(d=>[d,ot(e,d)]),m=n("span",{"aria-live":"polite",class:"kit-count"}),b=s(Object.fromEntries(["全部",...Ne].map(d=>[d,d])),"全部",d=>{i=d,w()});function w(){let d=l.value.trim().toLowerCase(),p=g.filter(([c])=>(i==="全部"||i===c.category)&&[c.name,c.title,c.description,c.category].join(" ").toLowerCase().includes(d));m.textContent=p.length+" 个组件",o.replaceChildren(...p.map(([,c])=>c)),p.length||o.append(T("kit-empty",v("search",24),"没有匹配的组件",q("清除筛选",()=>{l.value="",b.firstChild.click(),l.focus()},"doc-link")))}w();let u=["网格视图","列表视图"].map((d,p)=>r(d,p?"menu":"grid",()=>{o.classList.toggle("kit-list",!!p),u.forEach((c,h)=>c.setAttribute("aria-pressed",String(p===h)))}));return u[0].setAttribute("aria-pressed","true"),u[1].setAttribute("aria-pressed","false"),[T("kit-hero",n("h1","doc-head","组件库"),n("p","doc-text",t.length+" 个 A2UI 基础组件，组合成可交互的工作台卡片。"),T("doc-buttons",j("#start/embed","doc-action",v("code",16),"接入指南"),n("a",{class:"doc-action subtle",href:"./wuji-card.zip",download:!0},v("save",16),"下载示例")),n("img",{src:"components.svg",alt:"",width:500,height:210})),T("kit-bar",b,T("kit-search",v("search",16),l),T("kit-modes",u)),m,o,T("between sub",n("h2","","组合案例"),j("#cases","quiet","查看全部案例",v("right",15))),e.caseGrid(e.cases.slice(0,3))]}function at(e,t,a){let s=new Blob([Le(e,t)],{type:"text/html;charset=utf-8"}),r=URL.createObjectURL(s);n("a",{href:r,download:"wuji-"+a+".html"}).click(),setTimeout(()=>URL.revokeObjectURL(r),5e3)}function rt(e,t){let{data:a,code:s,copy:r,tool:o,toast:i}=e,l=ve[t.name].fields,g=T("kit-canvas"),m=T("kit-fields"),b=n("div",{class:"kit-result",role:"status"}),w=s("","card.json"),u=T("kit-source",w.el),d=T("kit-workspace",g,m),p=de(t.name),c,h={},x,M,D=["交互预览","完整消息","操作事件"].map((z,N)=>q(z,()=>f(N),"try-tab",["play","code","history"][N])),A=()=>{if(x)return["事件",x.action.name,v("ok",15)];let z=Object.entries(h);return z.length?["绑定值",z.map(([N,F])=>N+" = "+JSON.stringify(F)).join(" · ")]:["节点",c[1].updateComponents.components.find(N=>N.component===t.name)?.id||"已隐藏"]};function S(){let[z,N,F]=A();b.replaceChildren(n("span","",z),n("code",{title:N},N),...F?[F]:[]),D[2].classList.toggle("has-event",!!x)}function f(z){D.forEach((N,F)=>N.setAttribute("aria-pressed",String(z===F))),u.hidden=!z,d.hidden=!!z,z===1?(w.update(ie(c)),u.replaceChildren(w.el)):z===2&&(x?u.replaceChildren(s(ie(x),"workbench-action").el):M==="event"?u.replaceChildren(T("try-empty",v("history",24),"点击预览中的按钮后，这里会显示最近一次操作。")):M==="data"?u.replaceChildren(s(ie(c[2].updateDataModel),"updateDataModel").el):u.replaceChildren(s(ie(c[1].updateComponents.components),"updateComponents · components").el))}function k(){c=Te(a.surface,t.name,p,h),h=c[2]?.updateDataModel.value||{},x=null,M=c[1].updateComponents.components.some(O=>O.component==="Button")?"event":c[2]?"data":"nodes";let[z,N]={event:["history","操作事件"],data:["branch","数据绑定"],nodes:["blocks","组件节点"]}[M];D[2].replaceChildren(v(z,17),N);let F=Q(c,O=>{x=O,S(),i("已记录 "+O.action.name+" 事件")},O=>{h=c[2].updateDataModel.value=O,x=null,S()});g.replaceChildren(F.el),S()}function C(){m.replaceChildren(T("between",n("strong","",v("tune",16),"属性配置"),q("重置",E,"quiet","refresh")));for(let[z,N,F]of l)if(typeof F=="string"){let O=n("input",{type:"text",value:p[z],placeholder:F,maxlength:72,oninput:()=>{p[z]=O.value,k()}});m.append(n("label","kit-field",N,O))}else{let O=n("fieldset","kit-field",n("legend","",N)),fe=F.map(X=>q(X,()=>{p[z]=X,t.name==="CheckBox"&&z==="type"&&delete h.checked,t.name==="TextField"&&z==="layout"&&delete h.headline;for(let ne of O.querySelectorAll("button"))ne.setAttribute("aria-pressed",String(ne.textContent===X));k()},""));fe.forEach(X=>X.setAttribute("aria-pressed",String(X.textContent===p[z]))),O.append(T("kit-options",fe)),m.append(O)}}function E(){Object.assign(p,de(t.name)),h={},C(),k(),f(0)}return E(),T("kit-play",T("try-tools",D,T("try-more",o("复制完整消息","copy",()=>r(ie(c))),o("下载 card.json","save",()=>Z("card.json",ie(c))))),d,u,T("kit-bottom",b,q("下载离线 HTML",()=>at(a.offline,c,t.name),"quiet","save")))}function Oe(e,t){let[a,s]=nt(e,t);if(!t)return T("manual kit",a,T("kit-body",s,it(e)));let{components:r,copy:o,data:i,cases:l}=e,g=r.indexOf(t),m=r[(g+1)%r.length],b=ve[t.name],w=l.filter(d=>Object.values(i.cases[d.id].steps).some(p=>p[1].updateComponents.components.some(c=>c.component===t.name))),u=T("doc-crumb",Ie(),j("#components","","组件总览"),v("next",13),n("span","",t.category),s,T("doc-copy",q("复制链接",()=>o(location.href),"doc-meta","copy")));return T("manual kit",a,T("kit-body",u,n("h1","kit-name",t.title,n("span","",t.name)),n("p","doc-text",t.description),rt(e,t),T("kit-advice",T("",n("b","",v("book",16),"使用建议"),n("p","",b.hint)),T("",n("b","",v("terminal",16),"键盘操作"),n("p","",b.keys))),T("between sub",n("h2","","组件参数 ",n("span","kit-api","API")),j("#start/embed","quiet","嵌入网页",v("right",15))),e.matrix(t),t.name==="Button"&&e.rejection(),e.composition(t),T("between sub",n("h2","","使用此组件的案例"),j("#cases","quiet","全部案例",v("right",15))),T("kit-usage",w.map(d=>j("#cases/"+d.id,"",v(d.icon,16),d.title,v("jump",13)))),T("kit-tail",j("#components","quiet",v("grid",16),"组件总览"),j(Ce(m.name),"doc-action subtle","下一个 · "+m.title,v("right",16)))))}function Se(e){return typeof e=="boolean"?e?"是":"否":Array.isArray(e)?e.join("、"):String(e)}function Ae({body:e,title:t,format:a,seconds:s=30}){let r=[];for(let p of e.split(/(?<=[。！？!?；;])|\n+/)){let c=Array.from(p.trim());for(;c.length;){let h=c.slice(6,21).findLastIndex(M=>"，,、 ".includes(M)),x=c.length<=21?c.length:h<0?20:h+7;r.push(c.splice(0,x).join("").trim())}}if(!r.length)throw Error("请补齐原稿");let o=Math.min(r.length,Math.floor(s/3)),i=Array.from({length:o},(p,c)=>r[Math.round(c*(r.length-1)/Math.max(1,o-1))]),l=i.reduce((p,c)=>p+Math.max(5,c.length),0),g=p=>new Date(p).toISOString().slice(11,23).replace(".",","),m=["用实物特写引出问题","切到操作画面，突出当前动作","并排对照前后变化","停在细节上，标出关键位置"],b=["# "+t,a[0]+" · "+s+" 秒 · "+o+" 个镜头","字幕节选自原稿，请核对语义和衔接。"],w=[],u=0,d=0;for(let[p,c]of i.entries()){d+=Math.max(5,c.length);let h=1e3*(p+1)+Math.round((s-o)*1e3*d/l),x=p===o-1&&p>0?"回到开场画面，留足阅读时间":m[p%4];b.push("## "+(p+1)+"　"+u/1e3+"–"+h/1e3+` 秒
 
-`+_+`
+`+x+`
 
-字幕　`+l),k.push([p+1,v(h)+" --> "+v(u),l].join(`
-`)),h=u}return{"storyboard.md":b.join(`
+字幕　`+c),w.push([p+1,g(u)+" --> "+g(h),c].join(`
+`)),u=h}return{"storyboard.md":b.join(`
 
-`),"captions.srt":k.join(`
+`),"captions.srt":w.join(`
 
 `)+`
-`}}function Le(e){let n=e.title.trim(),o=e.body.trim(),r=o.split(/(?<=[。！？!?])|\n/)[0].slice(0,100),i=o.split(`
-`).map(a=>a.trim()).filter(Boolean).map((a,c)=>"## "+String(c+1).padStart(2,"0")+"　"+a.slice(0,14).replace(/[，。！]+$/,"")+`
+`}}function ct(e){let t=e.title.trim(),a=e.body.trim(),s=a.split(/(?<=[。！？!?])|\n/)[0].slice(0,100),r=a.split(`
+`).map(o=>o.trim()).filter(Boolean).map((o,i)=>"## "+String(i+1).padStart(2,"0")+"　"+o.slice(0,14).replace(/[，。！]+$/,"")+`
 
-`+a);return{"wechat.md":"# "+n+`
+`+o);return{"wechat.md":"# "+t+`
 
-`+o+`
+`+a+`
 
 ---
 
-如果你也试过，哪一步最值得保留？`,"zhihu.md":"# 关于「"+n.replace(/[？?。]+$/,"")+`」，实践中有哪些细节？
+如果你也试过，哪一步最值得保留？`,"zhihu.md":"# 关于「"+t.replace(/[？?。]+$/,"")+`」，实践中有哪些细节？
 
 先说我观察到的现象。
 
-> `+r+`
+> `+s+`
 
 ## 具体过程
 
-`+o+`
+`+a+`
 
 ## 适用范围
 
-这是一份个人记录，欢迎补充不同条件下的结果。`,"toutiao.md":"# "+n+`，过程里有哪些发现？
+这是一份个人记录，欢迎补充不同条件下的结果。`,"toutiao.md":"# "+t+`，过程里有哪些发现？
 
-`+i.join(`
+`+r.join(`
 
 `)+`
 
-你通常会怎样处理这个问题？`,"juejin.md":"# 实践笔记 · "+n+`
+你通常会怎样处理这个问题？`,"juejin.md":"# 实践笔记 · "+t+`
 
 ## 背景和过程
 
-`+o+`
+`+a+`
 
 ## 复现清单
 
 - [ ] 写清前置条件
-- [ ] 记录限制和失败的尝试`,...we(e)}}function Ue({unit_cost:e,quantity:n,limit:o}){let r=c=>{if(!/^\d{1,8}(\.\d{1,2})?$/.test(c.trim())||Number(c)<=0)throw Error("单价和上限需为正数，最多 8 位整数、2 位小数");return Math.round(Number(c)*100)},i=r(e)*n,a=r(o)-i;return{"budget.md":`# 预算测算
+- [ ] 记录限制和失败的尝试`,...Ae(e)}}function st({unit_cost:e,quantity:t,limit:a}){let s=i=>{if(!/^\d{1,8}(\.\d{1,2})?$/.test(i.trim())||Number(i)<=0)throw Error("单价和上限需为正数，最多 8 位整数、2 位小数");return Math.round(Number(i)*100)},r=s(e)*t,o=s(a)-r;return{"budget.md":`# 预算测算
 
-合计 `+(i/100).toFixed(2)+" 元，"+(a>=0?"剩余":"超出")+(Math.abs(a)/100).toFixed(2)+" 元。"}}function Te(e,n){let o=e.tool==="media"?Le(n):e.tool==="storyboard"?we(n):e.tool==="budget"?Ue(n):{};for(let[r,i]of Object.entries(e.files||{}))o[r]=i.replace(/\{(\w+)\}/g,(a,c)=>fe(n[c]));return o}function ce(e,n){let o=e.recipe,r=structuredClone(e.values),i=o.start,a=1;function c(){let s=o.steps[i],v=structuredClone(e.steps[i]),g="run_"+o.id+"_v"+a;for(let m of v)(m.createSurface||m.updateComponents||m.updateDataModel).surfaceId=g;for(let m of v[1].updateComponents.components)if(m.action&&(m.action.event.context.revision=a),m.id.startsWith("fact_")){let p=m.id.slice(5);m.text=o.fields[p].label+"　"+(fe(r[p])||"未填写")}let b=t("p",{class:"error",role:"alert"});function k(m){b.textContent="",v[2]&&(v[2].updateDataModel.value={...m})}let h=Y(v,m=>{if(m.action.surfaceId!=="run_"+o.id+"_v"+a)return;let p=s.actions.find(B=>B.event===m.action.name),l={...r,...h.form},u=p.require?.find(B=>l[B]===!1||String(l[B]).trim()==="");if(u){b.textContent="请完成「"+o.fields[u].label+"」",h.el.querySelector('[name="'+u+'"]')?.focus();return}let _;try{_=Te(p,l)}catch(B){b.textContent=B.message;return}r=l,i=p.to;let C=a++;n({rev:C,results:_,envelope:m})},k);return h.restore(r),k(h.form),h.el.querySelector(".a-Row")?.before(b),{el:h.el,key:i,step:s,messages:v}}return{render:c}}var O=[["intro","快速上手","play","开始使用","在线体验 安装 审稿"],["install","安装与运行","save","开始使用","环境 Python uv 本机 Web"],["create","创建工作台","canvas","工作台开发","自定义 画布 JSON Schema"],["embed","嵌入网页","code","工作台开发","Web Component A2UI 聊天卡片"],["terminal","终端接力","terminal","工作台开发","TUI 快捷键 CLI 恢复运行"],["cli","命令行参考","file","参考与社区","wh 命令 导出"],["faq","常见问题","chat","参考与社区","排错 反馈 贡献"]],w=(e,...n)=>t("div",e,...n),I=(...e)=>t("p","doc-text",...e),H=e=>t("code","inline-code",e),Ce=e=>JSON.stringify(e,null,2),L=(e,n)=>"#start/"+e+(n?"/"+n:""),A=(e,n)=>M(e,"doc-link",n,f(e.startsWith("#")?"right":"jump",14)),ve=(e,n)=>t("a",{href:"./"+e,class:"doc-action",download:e},f("save",16),n);function Pe({data:e,code:n,tool:o,copy:r}){let i=e.cases.review,a=w("try-canvas"),c=w("try-inspect"),s,v,g,b=["交互预览","A2UI 消息","事件"].map((l,u)=>q(l,()=>k(u),"try-tab",["play","code","history"][u]));function k(l){b.forEach((u,_)=>u.setAttribute("aria-pressed",String(_===l))),a.hidden=l!==0,c.hidden=l===0,l&&c.replaceChildren(l===2&&!g?w("try-empty",f("history",24),"在交互预览里提交一次，事件就会出现在这里。"):n(Ce(l===1?v.messages:g),l===1?"当前卡片 · A2UI 1.0":"最近一次操作 · "+g.action.name).el)}function h(l={}){v=s.render();let{el:u,key:_,step:C}=v,B=Object.keys(i.recipe.steps),R=B.indexOf(_),S=t("ol",{"aria-label":"审稿进度",class:"try-progress"},B.map((me,$)=>t("li",{"aria-current":$===R?"step":null,class:$<R?"past":""},t("b","",$<R?f("ok",14):$+1),i.recipe.steps[me].title))),T=l["caption.md"];if(T){a.replaceChildren(S,w("try-file",w("between",t("strong","",f("review"),"caption.md"),o("复制图注","copy",()=>r(T))),t("pre","",T),q("下载 caption.md",()=>J("caption.md",T),"doc-action","save")));return}u.setAttribute("role","group"),u.setAttribute("aria-label",C.title+"。"+C.prompt);let D=u.querySelector('[name="caption"]');D&&(D.placeholder="说明横轴的单位和数据来源",D.closest("label").after(q("填入示例",()=>{D.value="横轴为实验时长（小时），图中数据仅作示例。",D.dispatchEvent(new Event("input",{bubbles:!0})),D.focus()},"try-example","pen")));let F=u.querySelector("textarea");F&&(F.rows=2);let W=u.querySelector(".a-Button");W.classList.contains("primary")||(W.classList.add("primary"),W.append(f("right",16))),u.querySelector(".fact").prepend(f(_==="review"?"file":"chat",18));let ue={review:"审稿人",author:"作者",check:"审稿人"};u.querySelector(".a-Row").prepend(t("span","try-role",f("review",15),ue[_]+" · "+C.title)),a.replaceChildren(S,u)}function m(){g=null,s=ce(i,({results:l,envelope:u})=>{g=u,b[2].classList.add("has-event"),h(l),a.querySelector("input, .try-file button, .a-Button")?.focus({preventScroll:!0}),a.scrollIntoView({block:"nearest"})}),b[2].classList.remove("has-event"),h(),k(0)}m();let p={...i.recipe,id:"my-review",title:"我的图注审稿卡"};return w("try",w("try-tools",b,w("try-more",o("重置预览","refresh",m),o("下载案例 my-review.json","save",()=>J("my-review.json",Ce(p))))),a,c)}var ne;function Me(e="intro",n){return!ne||e!==ne.id?!1:(ne.go(n),!0)}function Ie(e){let{repo:n,copy:o,data:r,code:i}=e,a=O.find(x=>x[0]===e.id)||O[0],[c,s,,v]=a,g=w("doc-body"),b=new Map,k=(x,y,z="")=>{let j=L(c,x);return t("a",{href:j,class:z,onclick:N=>{location.hash===j&&!N.metaKey&&!N.ctrlKey&&!N.shiftKey&&(N.preventDefault(),he(x))}},y)};function h(x,y,...z){let j=t("section",{class:"doc-section",tabindex:-1},t("h2","",k(x,y,"doc-anchor")),z);b.set(x,{el:j,title:y}),g.append(j)}let m=(x,y="Terminal")=>{let z=x.split(`
-`);return w("doc-command",w("between",w("cmd-label",f("terminal",16),y),q("复制",()=>o(x),"quiet","copy")),t("pre",{tabindex:0},z.map((j,N)=>[t("span","cmd-bin",j.split(" ")[0]),j.slice(j.split(" ")[0].length),N<z.length-1?`
-`:""])))},p=(x,y)=>M("./"+x,"doc-screen",t("img",{src:"./"+x,loading:"lazy",alt:y,width:x==="studio.png"?1440:1360,height:x==="studio.png"?1040:978})),l=x=>t("dl","doc-defs",x.map(([y,z])=>[t("dt","",y),t("dd","",z)])),u=x=>w("doc-paths",x.map(y=>{let[,z,j]=O.find(N=>N[0]===y);return M(L(y),"doc-path",f(j),z,f("right",16))})),_="git clone "+n+`.git
+合计 `+(r/100).toFixed(2)+" 元，"+(o>=0?"剩余":"超出")+(Math.abs(o)/100).toFixed(2)+" 元。"}}function Ee(e,t){let a=e.tool==="media"?ct(t):e.tool==="storyboard"?Ae(t):e.tool==="budget"?st(t):{};for(let[s,r]of Object.entries(e.files||{}))a[s]=r.replace(/\{(\w+)\}/g,(o,i)=>Se(t[i]));return a}function be(e,t){let a=e.recipe,s=structuredClone(e.values),r=a.start,o=1;function i(){let l=a.steps[r],g=structuredClone(e.steps[r]),m="run_"+a.id+"_v"+o;for(let d of g)(d.createSurface||d.updateComponents||d.updateDataModel).surfaceId=m;for(let d of g[1].updateComponents.components)if(d.action&&(d.action.event.context.revision=o),d.id.startsWith("fact_")){let p=d.id.slice(5);d.text=a.fields[p].label+"　"+(Se(s[p])||"未填写")}let b=n("p",{class:"error",role:"alert"});function w(d){b.textContent="",g[2]&&(g[2].updateDataModel.value={...d})}let u=Q(g,d=>{if(d.action.surfaceId!=="run_"+a.id+"_v"+o)return;let p=l.actions.find(D=>D.event===d.action.name),c={...s,...u.form},h=p.require?.find(D=>c[D]===!1||String(c[D]).trim()==="");if(h){b.textContent="请完成「"+a.fields[h].label+"」",u.el.querySelector('[name="'+h+'"]')?.focus();return}let x;try{x=Ee(p,c)}catch(D){b.textContent=D.message;return}s=c,r=p.to;let M=o++;t({rev:M,results:x,envelope:d})},w);return u.restore(s),w(u.form),u.el.querySelector(".a-Row")?.before(b),{el:u.el,key:r,step:l,messages:g}}return{render:i}}var U=[["intro","快速上手","play","开始使用","在线体验 安装 审稿"],["install","安装与运行","save","开始使用","环境 Python uv 本机 Web"],["create","创建工作台","canvas","工作台开发","自定义 画布 JSON Schema"],["embed","嵌入网页","code","工作台开发","Web Component A2UI 聊天卡片"],["terminal","终端接力","terminal","工作台开发","TUI 快捷键 CLI 恢复运行"],["cli","命令行参考","file","参考与社区","wh 命令 导出"],["faq","常见问题","chat","参考与社区","排错 反馈 贡献"]],B=(e,...t)=>n("div",e,...t),H=(...e)=>n("p","doc-text",...e),K=e=>n("code","inline-code",e),Re=e=>JSON.stringify(e,null,2),$=(e,t)=>"#start/"+e+(t?"/"+t:""),W=(e,t)=>j(e,"doc-link",t,v(e.startsWith("#")?"right":"jump",14)),je=(e,t)=>n("a",{href:"./"+e,class:"doc-action",download:e},v("save",16),t);function lt({data:e,code:t,tool:a,copy:s}){let r=e.cases.review,o=B("try-canvas"),i=B("try-inspect"),l,g,m,b=["交互预览","A2UI 消息","事件"].map((c,h)=>q(c,()=>w(h),"try-tab",["play","code","history"][h]));function w(c){b.forEach((h,x)=>h.setAttribute("aria-pressed",String(x===c))),o.hidden=c!==0,i.hidden=c===0,c&&i.replaceChildren(c===2&&!m?B("try-empty",v("history",24),"在交互预览里提交一次，事件就会出现在这里。"):t(Re(c===1?g.messages:m),c===1?"当前卡片 · A2UI 1.0":"最近一次操作 · "+m.action.name).el)}function u(c={}){g=l.render();let{el:h,key:x,step:M}=g,D=Object.keys(r.recipe.steps),A=D.indexOf(x),S=n("ol",{"aria-label":"审稿进度",class:"try-progress"},D.map((F,O)=>n("li",{"aria-current":O===A?"step":null,class:O<A?"past":""},n("b","",O<A?v("ok",14):O+1),r.recipe.steps[F].title))),f=c["caption.md"];if(f){o.replaceChildren(S,B("try-file",B("between",n("strong","",v("review"),"caption.md"),a("复制图注","copy",()=>s(f))),n("pre","",f),q("下载 caption.md",()=>Z("caption.md",f),"doc-action","save")));return}h.setAttribute("role","group"),h.setAttribute("aria-label",M.title+"。"+M.prompt);let k=h.querySelector('[name="caption"]');k&&(k.placeholder="说明横轴的单位和数据来源",k.closest("label").after(q("填入示例",()=>{k.value="横轴为实验时长（小时），图中数据仅作示例。",k.dispatchEvent(new Event("input",{bubbles:!0})),k.focus()},"try-example","pen")));let C=h.querySelector("textarea");C&&(C.rows=2);let E=h.querySelector(".a-Button");E.classList.contains("primary")||(E.classList.add("primary"),E.append(v("right",16))),h.querySelector(".fact").prepend(v(x==="review"?"file":"chat",18));let N={review:"审稿人",author:"作者",check:"审稿人"};h.querySelector(".a-Row").prepend(n("span","try-role",v("review",15),N[x]+" · "+M.title)),o.replaceChildren(S,h)}function d(){m=null,l=be(r,({results:c,envelope:h})=>{m=h,b[2].classList.add("has-event"),u(c),o.querySelector("input, .try-file button, .a-Button")?.focus({preventScroll:!0}),o.scrollIntoView({block:"nearest"})}),b[2].classList.remove("has-event"),u(),w(0)}d();let p={...r.recipe,id:"my-review",title:"我的图注审稿卡"};return B("try",B("try-tools",b,B("try-more",a("重置预览","refresh",d),a("下载案例 my-review.json","save",()=>Z("my-review.json",Re(p))))),o,i)}var pe;function Fe(e="intro",t){return!pe||e!==pe.id?!1:(pe.go(t),!0)}function We(e){let{repo:t,copy:a,data:s,code:r}=e,o=U.find(_=>_[0]===e.id)||U[0],[i,l,,g]=o,m=B("doc-body"),b=new Map,w=(_,I,R="")=>{let L=$(i,_);return n("a",{href:L,class:R,onclick:V=>{location.hash===L&&!V.metaKey&&!V.ctrlKey&&!V.shiftKey&&(V.preventDefault(),_e(_))}},I)};function u(_,I,...R){let L=n("section",{class:"doc-section",tabindex:-1},n("h2","",w(_,I,"doc-anchor")),R);b.set(_,{el:L,title:I}),m.append(L)}let d=(_,I="Terminal")=>{let R=_.split(`
+`);return B("doc-command",B("between",B("cmd-label",v("terminal",16),I),q("复制",()=>a(_),"quiet","copy")),n("pre",{tabindex:0},R.map((L,V)=>[n("span","cmd-bin",L.split(" ")[0]),L.slice(L.split(" ")[0].length),V<R.length-1?`
+`:""])))},p=(_,I)=>j("./"+_,"doc-screen",n("img",{src:"./"+_,loading:"lazy",alt:I,width:_==="studio.png"?1440:1360,height:_==="studio.png"?1040:978})),c=_=>n("dl","doc-defs",_.map(([I,R])=>[n("dt","",I),n("dd","",R)])),h=_=>B("doc-paths",_.map(I=>{let[,R,L]=U.find(V=>V[0]===I);return j($(I),"doc-path",v(L),R,v("right",16))})),x="git clone "+t+`.git
 cd workbench-studio-harness
-uv sync --locked`,C="uv run wh web",B=I("保持终端打开，访问 ",A("http://127.0.0.1:18028/#cases","本机案例库"),"。按 Ctrl + C 停止服务。"),R=n+"/blob/main/",S=x=>g.append(t("h1","doc-head",s),I(x)),T=()=>I("先安装 Git、Python 3.11 或更高版本和 ",A("https://docs.astral.sh/uv/getting-started/installation/","uv"),"。在终端依次运行以下命令。"),D=()=>I("下列命令在仓库根目录执行。还没下载源码？",A(L("install"),"安装与运行"));c==="intro"&&(g.append(w("doc-hero",w("doc-summary",t("h1","doc-head",s),I("用一张审稿卡，跑通你的第一个工作台。"),w("doc-buttons",k("play",[f("play",16),"在线体验"],"doc-action"),k("local",[f("terminal",16),"本地运行"],"doc-action subtle"))),t("img",{src:"./guide.svg",alt:"",width:360,height:197}))),h("play","体验审稿流程",I("从「退回补图注」开始，补写图注并复审通过，即可下载 ",H("caption.md"),"。"),Pe(e),w("doc-tip",f("local",16),"预览只在当前页面运行。切换到「A2UI 消息」查看表单值，切换到「事件」查看提交内容。")),h("local","本地运行",T(),m(_+`
-`+C),B,A(L("install","import"),"加载预览中下载的案例")),h("next","下一步",u(["create","embed","terminal"]))),c==="install"&&(S("在本机启动完整工作台。网页和终端可以读写同一份运行记录。"),h("setup","准备开发环境",T(),m(_),I("安装成功后，在仓库目录执行 ",H("uv run wh validate")," 校验内置案例。")),h("web","打开工作台",m(C),B,I("在案例库选择「图注审稿卡」。打开编辑器可以查看每一步用到的字段和按钮。"),p("studio.png","工作台编辑器中的案例画布与卡片预览")),h("import","加载下载的案例",I("点击",A(L("intro","play"),"在线预览"),"右上角的下载图标，把 ",H("my-review.json")," 放进仓库根目录。文件中保存流程定义，不包含预览时输入的内容。"),m(`uv run wh validate my-review.json
-uv run wh --cases my-review.json web --port 18029`),I("打开 ",A("http://127.0.0.1:18029/#cases","18029 端口的案例库"),"。找到「我的图注审稿卡」。副本的 ID 是 ",H("my-review"),"，可以和内置案例一起使用。"))),c==="create"&&(S("从一张交接卡开始。填写交接事项，确认内容，最后生成一份文档。"),h("init","生成案例",D(),m(`uv run wh init my-first
-uv run wh validate my-first.json`),I("打开生成的 ",H("my-first.json"),"。把 title 改成「每周反馈交接」，再修改 fields.task.default 中的交接事项。")),h("fields","理解案例结构",l([["id","工作台的唯一标识，用来区分案例。复制已有案例时先改这里。"],["fields","定义字段的名称、类型和初始值。多行文本用 paragraph，确认项用 check。"],["start","初始步骤的键，必须能在 steps 中找到。"],["steps","每一步用 show 展示内容，edit 指定输入项，actions 定义操作和去向。"],["actions","event 是事件名，to 指向下一步，require 列出必须完成的字段，files 定义输出文件。"]]),w("doc-buttons",ve("first-workbench.json","完整案例"),ve("case.schema.json","JSON Schema"))),h("test","试跑与交付",m(`uv run wh validate my-first.json
-uv run wh --cases my-first.json tui`),I("按 F2 打开列表，找到你命名的案例。填写事项，按 Ctrl + S 推进，勾选核对项后再次提交。按 F4 查看产物。"),A(R+"docs/authoring.md","案例编写指南"))),c==="embed"&&(S("把一张可编辑的 A2UI 卡片放进自己的网页，由宿主页面接收按钮事件。"),h("download","启动独立示例",I("下载并解压示例，在包含 index.html 的目录运行下面任意一条命令。示例内含样式、卡片数据和 Web Component。"),ve("wuji-card.zip","下载 wuji-card.zip"),m("py -m http.server 8080 --bind 127.0.0.1","Windows"),m("python3 -m http.server 8080 --bind 127.0.0.1","macOS / Linux"),I("打开 ",A("http://127.0.0.1:8080/","本机示例"),"。编辑卡片后点击「预览事件」，下方应出现包含 action 的 JSON。")),h("html","接入页面",I("把解压后的文件放在同一目录，在 HTML 中声明卡片，用模块脚本加载消息。"),i(`<workbench-card></workbench-card>
+uv sync --locked`,M="uv run wh web",D=H("保持终端打开，访问 ",W("http://127.0.0.1:18028/#cases","本机案例库"),"。按 Ctrl + C 停止服务。"),A=t+"/blob/main/",S=_=>m.append(n("h1","doc-head",l),H(_)),f=()=>H("先安装 Git、Python 3.11 或更高版本和 ",W("https://docs.astral.sh/uv/getting-started/installation/","uv"),"。在终端依次运行以下命令。"),k=()=>H("下列命令在仓库根目录执行。还没下载源码？",W($("install"),"安装与运行"));i==="intro"&&(m.append(B("doc-hero",B("doc-summary",n("h1","doc-head",l),H("用一张审稿卡，跑通你的第一个工作台。"),B("doc-buttons",w("play",[v("play",16),"在线体验"],"doc-action"),w("local",[v("terminal",16),"本地运行"],"doc-action subtle"))),n("img",{src:"./guide.svg",alt:"",width:360,height:197}))),u("play","体验审稿流程",H("从「退回补图注」开始，补写图注并复审通过，即可下载 ",K("caption.md"),"。"),lt(e),B("doc-tip",v("local",16),"预览只在当前页面运行。切换到「A2UI 消息」查看表单值，切换到「事件」查看提交内容。")),u("local","本地运行",f(),d(x+`
+`+M),D,W($("install","import"),"加载预览中下载的案例")),u("next","下一步",h(["create","embed","terminal"]))),i==="install"&&(S("在本机启动完整工作台。网页和终端可以读写同一份运行记录。"),u("setup","准备开发环境",f(),d(x),H("安装成功后，在仓库目录执行 ",K("uv run wh validate")," 校验内置案例。")),u("web","打开工作台",d(M),D,H("在案例库选择「图注审稿卡」。打开编辑器可以查看每一步用到的字段和按钮。"),p("studio.png","工作台编辑器中的案例画布与卡片预览")),u("import","加载下载的案例",H("点击",W($("intro","play"),"在线预览"),"右上角的下载图标，把 ",K("my-review.json")," 放进仓库根目录。文件中保存流程定义，不包含预览时输入的内容。"),d(`uv run wh validate my-review.json
+uv run wh --cases my-review.json web --port 18029`),H("打开 ",W("http://127.0.0.1:18029/#cases","18029 端口的案例库"),"。找到「我的图注审稿卡」。副本的 ID 是 ",K("my-review"),"，可以和内置案例一起使用。"))),i==="create"&&(S("从一张交接卡开始。填写交接事项，确认内容，最后生成一份文档。"),u("init","生成案例",k(),d(`uv run wh init my-first
+uv run wh validate my-first.json`),H("打开生成的 ",K("my-first.json"),"。把 title 改成「每周反馈交接」，再修改 fields.task.default 中的交接事项。")),u("fields","理解案例结构",c([["id","工作台的唯一标识，用来区分案例。复制已有案例时先改这里。"],["fields","定义字段的名称、类型和初始值。多行文本用 paragraph，确认项用 check。"],["start","初始步骤的键，必须能在 steps 中找到。"],["steps","每一步用 show 展示内容，edit 指定输入项，actions 定义操作和去向。"],["actions","event 是事件名，to 指向下一步，require 列出必须完成的字段，files 定义输出文件。"]]),B("doc-buttons",je("first-workbench.json","完整案例"),je("case.schema.json","JSON Schema"))),u("test","试跑与交付",d(`uv run wh validate my-first.json
+uv run wh --cases my-first.json tui`),H("按 F2 打开列表，找到你命名的案例。填写事项，按 Ctrl + S 推进，勾选核对项后再次提交。按 F4 查看产物。"),W(A+"docs/authoring.md","案例编写指南"))),i==="embed"&&(S("把一张可编辑的 A2UI 卡片放进自己的网页，由宿主页面接收按钮事件。"),u("download","启动独立示例",H("下载并解压示例，在包含 index.html 的目录运行下面任意一条命令。示例内含样式、卡片数据和 Web Component。"),je("wuji-card.zip","下载 wuji-card.zip"),d("py -m http.server 8080 --bind 127.0.0.1","Windows"),d("python3 -m http.server 8080 --bind 127.0.0.1","macOS / Linux"),H("打开 ",W("http://127.0.0.1:8080/","本机示例"),"。编辑卡片后点击「预览事件」，下方应出现包含 action 的 JSON。")),u("html","接入页面",H("把解压后的文件放在同一目录，在 HTML 中声明卡片，用模块脚本加载消息。"),r(`<workbench-card></workbench-card>
 <script type="module">
   import "./embed.js";
   const card = document.querySelector("workbench-card");
@@ -63,26 +65,26 @@ uv run wh --cases my-first.json tui`),I("按 F2 打开列表，找到你命名�
     console.log(name, context.revision, context);
   });
   card.messages = await (await fetch("./card.json")).json();
-<\/script>`,"HTML").el),h("event","处理事件",I("要换成自己的卡片，在",A("#components","组件库"),"中打开一个组件，复制「完整消息」替换示例中的 card.json，再刷新页面。"),I("点击按钮会触发 ",H("workbench-action"),"。这个示例只展示事件。接入服务时，先在服务端验证用户权限、步骤、版本和字段，再将返回的整组新消息赋给 ",H("card.messages"),"。"),A(R+"docs/integration.md","消息格式与集成约定"))),c==="terminal"&&(S("用键盘处理卡片，在网页、命令行和 TUI 之间继续同一次审稿。"),h("open","打开终端工作台",D(),m("uv run wh tui"),p("terminal.png","终端工作台的卡片、历史和操作面板")),h("keys","快捷键",l([["F2 / F3","选择案例 / 恢复历史记录"],["Ctrl + S","执行卡片主操作"],["F4","查看生成的文件"],["F5 / F6","刷新当前状态 / 查看 A2UI 消息"],["Ctrl + Q","退出终端工作台"]])),h("resume","继续同一次运行",I("退出 TUI 后，在仓库目录执行以下命令。复制返回的运行 ID，在后续命令中替换 RUN。"),m("uv run wh start review"),m(`uv run wh act RUN request_caption --revision 1
-uv run wh tui --resume RUN`),I("终端应从「补图注」开始。若其他窗口已推进这次审稿，按 F5 读取最新状态。"))),c==="cli"&&(S("wh 命令可以启动界面，也可以单独执行案例的某一步。"),h("cases","案例与校验",D(),l([["cases","列出可用的案例"],["catalog","输出组件目录与示例卡片"],["init NAME","生成 NAME.json"],["validate FILE","检查案例结构与步骤引用"],["schema","输出案例的 JSON Schema"]]),m(`uv run wh catalog
-uv run wh validate examples/first-workbench.json`)),h("runs","运行与导出",I("先执行第一条命令，再用返回的运行 ID 替换 RUN。"),m("uv run wh start review"),m(`uv run wh show RUN
+<\/script>`,"HTML").el),u("event","处理事件",H("要换成自己的卡片，在",W("#components","组件库"),"中打开一个组件，复制「完整消息」替换示例中的 card.json，再刷新页面。"),H("点击按钮会触发 ",K("workbench-action"),"。这个示例只展示事件。接入服务时，先在服务端验证用户权限、步骤、版本和字段，再将返回的整组新消息赋给 ",K("card.messages"),"。"),W(A+"docs/integration.md","消息格式与集成约定"))),i==="terminal"&&(S("用键盘处理卡片，在网页、命令行和 TUI 之间继续同一次审稿。"),u("open","打开终端工作台",k(),d("uv run wh tui"),p("terminal.png","终端工作台的卡片、历史和操作面板")),u("keys","快捷键",c([["F2 / F3","选择案例 / 恢复历史记录"],["Ctrl + S","执行卡片主操作"],["F4","查看生成的文件"],["F5 / F6","刷新当前状态 / 查看 A2UI 消息"],["Ctrl + Q","退出终端工作台"]])),u("resume","继续同一次运行",H("退出 TUI 后，在仓库目录执行以下命令。复制返回的运行 ID，在后续命令中替换 RUN。"),d("uv run wh start review"),d(`uv run wh act RUN request_caption --revision 1
+uv run wh tui --resume RUN`),H("终端应从「补图注」开始。若其他窗口已推进这次审稿，按 F5 读取最新状态。"))),i==="cli"&&(S("wh 命令可以启动界面，也可以单独执行案例的某一步。"),u("cases","案例与校验",k(),c([["cases","列出可用的案例"],["catalog","输出组件目录与示例卡片"],["init NAME","生成 NAME.json"],["validate FILE","检查案例结构与步骤引用"],["schema","输出案例的 JSON Schema"]]),d(`uv run wh catalog
+uv run wh validate examples/first-workbench.json`)),u("runs","运行与导出",H("先执行第一条命令，再用返回的运行 ID 替换 RUN。"),d("uv run wh start review"),d(`uv run wh show RUN
 uv run wh surface RUN
 uv run wh act RUN request_caption --revision 1
-uv run wh runs`),I("用 show 查看状态，surface 输出当前卡片消息，act 提交操作。完成审稿后，可把产物导出到新目录。"),m("uv run wh export RUN ./exported")),h("flags","指定案例与数据库",I("全局参数 ",H("--cases")," 和 ",H("--db")," 放在子命令前。要在多个界面间共享状态，请指定同一数据库。"),m("uv run wh --db demo.db --cases examples/first-workbench.json web --port 18029"))),c==="faq"&&(S("从预览、安装到多人接力，按遇到的问题定位。"),h("preview","刷新后找不到记录？",I("公开站的预览只在当前页面内运行。切换文档或刷新前，请先下载需要的文件。要保存每一步并在终端继续，请",A(L("install"),"在本机运行"),"。")),h("address","端口已被占用？",I("换一个空闲端口启动，然后在浏览器访问相同的端口。"),m("uv run wh web --port 18029")),h("revision","提示版本冲突？",I("同一张卡片可能已经在另一端提交。在 TUI 按 F5，或在命令行运行 ",H("uv run wh show RUN")," 查看最新步骤。核对字段后再决定是否提交。")),h("help","反馈与贡献",I("欢迎提交工作台案例、组件改进和文档修正。反馈问题时请附上版本、运行环境、复现步骤和预期结果，并移除私密内容。"),w("doc-buttons",A(n+"/issues/new","提交问题"),A(R+"CONTRIBUTING.md","贡献指南"))));let F=O.indexOf(a),W=(x,y)=>{if(!x)return w("");let[z,j]=x;return M(L(z),"doc-turn",!y&&f("left",17),w("",t("small","",y?"下一篇":"上一篇"),t("strong","",j)),y&&f("right",17))},ye=M(n+"/edit/main/site/guide.js","doc-meta",f("pen",15),"编辑此页"),ue=M(n+"/issues/new","doc-meta",f("chat",15),"问题反馈"),me=t("div",{class:"doc-menu","aria-label":"文档章节",role:"navigation"},w("doc-brand",f("blocks",19),"工作台搭建",t("span","","v"+r.version)),O.map(([x,y,z,j],N)=>[j!==O[N-1]?.[3]&&t("strong","",j),t("a",{href:L(x),"aria-current":x===c?"page":null},f(z,17),y)]),M(R+"CONTRIBUTING.md","",f("branch",17),"参与贡献",f("jump",14))),$=t("select",{"aria-label":"切换文档",onchange:x=>{location.hash=x.target.value}},O.map(([x,y])=>t("option",{value:L(x),selected:x===c},y))),Oe=t("div",{class:"doc-rail",role:"navigation","aria-label":"本页目录"},t("strong","","本页目录"),w("doc-toc",[...b].map(([x,y])=>y.link=k(x,y.title))),ye,ue);g.prepend(w("doc-crumb",f("book",16),M("#start","","开发文档"),f("next",13),t("span","",v),w("doc-switch",f("menu",16),$),w("doc-copy",q("复制 Markdown",()=>o(We(g)),"doc-meta","file"),q("复制链接",()=>o(location.href),"doc-meta","copy")))),g.append(w("doc-pager",W(O[F-1]),W(O[F+1],!0)));let Ne=w("manual",w("doc-side",me),g,Oe),re;function te(){let x=document.querySelector("header").getBoundingClientRect().bottom+52,y=b.values().next().value,z=window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;z||(re=void 0);for(let j of b.values())(j.el.getBoundingClientRect().top<=x||z)&&(y=j);z&&re&&(y=re);for(let j of b.values())j===y?j.link.setAttribute("aria-current","location"):j.link.removeAttribute("aria-current")}function he(x){let y=b.get(x);re=y,y?(y.el.focus({preventScroll:!0}),y.el.scrollIntoView()):window.scrollTo(0,0),te()}ne={id:c,go:he},window.addEventListener("scroll",te,{passive:!0}),window.addEventListener("resize",te);let He=requestAnimationFrame(()=>he(e.anchor));return{name:s,el:Ne,dispose(){ne=null,cancelAnimationFrame(He),window.removeEventListener("scroll",te),window.removeEventListener("resize",te)}}}function We(e){let o="`".repeat(3);function r(i){if(i.nodeType===Node.TEXT_NODE)return i.textContent;if(i.matches(".doc-crumb, .doc-pager, button, svg, img")||i.matches(".try"))return"";if(i.matches(".doc-command, .code")){let s=i.matches(".code")?"html":"sh";return o+s+`
-`+i.querySelector("pre").textContent+`
-`+o}let a=Array.from(i.childNodes,r).filter(Boolean),c=a.join("");switch(i.tagName){case"H1":return"# "+c;case"H2":return"## "+i.textContent;case"A":return i.matches(".doc-screen")?"!["+i.firstChild.alt+"]("+i.href+")":"["+c+"]("+i.href+")";case"CODE":return"`"+c+"`";case"P":return c;case"DT":return"- **"+c+"** ";case"DD":return c+`
-`;case"DL":return c.trim();default:return a.join(`
+uv run wh runs`),H("用 show 查看状态，surface 输出当前卡片消息，act 提交操作。完成审稿后，可把产物导出到新目录。"),d("uv run wh export RUN ./exported")),u("flags","指定案例与数据库",H("全局参数 ",K("--cases")," 和 ",K("--db")," 放在子命令前。要在多个界面间共享状态，请指定同一数据库。"),d("uv run wh --db demo.db --cases examples/first-workbench.json web --port 18029"))),i==="faq"&&(S("从预览、安装到多人接力，按遇到的问题定位。"),u("preview","刷新后找不到记录？",H("公开站的预览只在当前页面内运行。切换文档或刷新前，请先下载需要的文件。要保存每一步并在终端继续，请",W($("install"),"在本机运行"),"。")),u("address","端口已被占用？",H("换一个空闲端口启动，然后在浏览器访问相同的端口。"),d("uv run wh web --port 18029")),u("revision","提示版本冲突？",H("同一张卡片可能已经在另一端提交。在 TUI 按 F5，或在命令行运行 ",K("uv run wh show RUN")," 查看最新步骤。核对字段后再决定是否提交。")),u("help","反馈与贡献",H("欢迎提交工作台案例、组件改进和文档修正。反馈问题时请附上版本、运行环境、复现步骤和预期结果，并移除私密内容。"),B("doc-buttons",W(t+"/issues/new","提交问题"),W(A+"CONTRIBUTING.md","贡献指南"))));let C=U.indexOf(o),E=(_,I)=>{if(!_)return B("");let[R,L]=_;return j($(R),"doc-turn",!I&&v("left",17),B("",n("small","",I?"下一篇":"上一篇"),n("strong","",L)),I&&v("right",17))},z=j(t+"/edit/main/site/guide.js","doc-meta",v("pen",15),"编辑此页"),N=j(t+"/issues/new","doc-meta",v("chat",15),"问题反馈"),F=n("div",{class:"doc-menu","aria-label":"文档章节",role:"navigation"},B("doc-brand",v("blocks",19),"工作台搭建",n("span","","v"+s.version)),U.map(([_,I,R,L],V)=>[L!==U[V-1]?.[3]&&n("strong","",L),n("a",{href:$(_),"aria-current":_===i?"page":null},v(R,17),I)]),j(A+"CONTRIBUTING.md","",v("branch",17),"参与贡献",v("jump",14))),O=n("select",{"aria-label":"切换文档",onchange:_=>{location.hash=_.target.value}},U.map(([_,I])=>n("option",{value:$(_),selected:_===i},I))),fe=n("div",{class:"doc-rail",role:"navigation","aria-label":"本页目录"},n("strong","","本页目录"),B("doc-toc",[...b].map(([_,I])=>I.link=w(_,I.title))),z,N);m.prepend(B("doc-crumb",v("book",16),j("#start","","开发文档"),v("next",13),n("span","",g),B("doc-switch",v("menu",16),O),B("doc-copy",q("复制 Markdown",()=>a(dt(m)),"doc-meta","file"),q("复制链接",()=>a(location.href),"doc-meta","copy")))),m.append(B("doc-pager",E(U[C-1]),E(U[C+1],!0)));let X=B("manual",B("doc-side",F),m,fe),ne;function le(){let _=document.querySelector("header").getBoundingClientRect().bottom+52,I=b.values().next().value,R=window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;R||(ne=void 0);for(let L of b.values())(L.el.getBoundingClientRect().top<=_||R)&&(I=L);R&&ne&&(I=ne);for(let L of b.values())L===I?L.link.setAttribute("aria-current","location"):L.link.removeAttribute("aria-current")}function _e(_){let I=b.get(_);ne=I,I?(I.el.focus({preventScroll:!0}),I.el.scrollIntoView()):window.scrollTo(0,0),le()}pe={id:i,go:_e},window.addEventListener("scroll",le,{passive:!0}),window.addEventListener("resize",le);let et=requestAnimationFrame(()=>_e(e.anchor));return{name:l,el:X,dispose(){pe=null,cancelAnimationFrame(et),window.removeEventListener("scroll",le),window.removeEventListener("resize",le)}}}function dt(e){let a="`".repeat(3);function s(r){if(r.nodeType===Node.TEXT_NODE)return r.textContent;if(r.matches(".doc-crumb, .doc-pager, button, svg, img")||r.matches(".try"))return"";if(r.matches(".doc-command, .code")){let l=r.matches(".code")?"html":"sh";return a+l+`
+`+r.querySelector("pre").textContent+`
+`+a}let o=Array.from(r.childNodes,s).filter(Boolean),i=o.join("");switch(r.tagName){case"H1":return"# "+i;case"H2":return"## "+r.textContent;case"A":return r.matches(".doc-screen")?"!["+r.firstChild.alt+"]("+r.href+")":"["+i+"]("+r.href+")";case"CODE":return"`"+i+"`";case"P":return i;case"DT":return"- **"+i+"** ";case"DD":return i+`
+`;case"DL":return i.trim();default:return o.join(`
 
-`)}}return r(e)+`
+`)}}return s(e)+`
 
-`+location.href}var Q="https://github.com/PeterGuy326/workbench-studio-harness",De="无极积木",ze="Wuji Blocks",ge="工作台搭建",le={start:"开发文档",components:"组件",cases:"工作台案例",theme:"设计与主题"},d=(e,...n)=>t("div",e,...n),ee=e=>t("h2","",e),K=(...e)=>t("p","muted",e),se=e=>JSON.stringify(e,null,2),G=(e,n,o="outline",r="right")=>M(e,"cta "+o,n,f(r,16)),de=(e,n,o)=>t("button",{type:"button",class:"tool",title:e,"aria-label":e,onclick:o},f(n,19)),Fe=()=>M("#components","logo",t("img",{src:"mark.svg",width:39,height:39,alt:""}),De,t("span","",ze)),U,P,oe,Se,je=document.documentElement,V=!1;try{V=localStorage.getItem("wuji.mode")==="dark"}catch{}function Z(e){let n=E("#notice");n.textContent=e,n.className="show",clearTimeout(Se),Se=setTimeout(()=>n.className="",2200)}async function ie(e){try{await navigator.clipboard.writeText(e),Z("已复制到剪贴板")}catch{let n=t("textarea",{readonly:!0,rows:6,"aria-label":"待复制内容"},e);xe("请手动复制",n),n.select()}}function xe(e,...n){let o=t("dialog",{"aria-label":e,onclose:()=>o.remove(),onclick:r=>{r.target===o&&o.close()}},d("dialog-body",d("between",t("strong","",e),de("关闭","close",()=>o.close())),n));return document.body.append(o),o.showModal(),o}function ae(e,n="JSON"){let o=t("pre",{tabindex:0});function r(a){e=a;let c=a.split(/("(?:[^"\\]|\\.)*"\s*:?|\b(?:true|false|null|\d+)\b)/g);o.replaceChildren(...c.map((s,v)=>v%2?t("span",s.endsWith(":")?"key":s.startsWith('"')?"str":"num",s):s))}return r(e),{el:d("code",d("between",n,q("复制",()=>ie(e),"quiet","copy")),o),update:r}}function Re(){let e=t("input",{type:"search",placeholder:"搜组件、工作台或使用指南…","aria-label":"搜索",autocomplete:"off"}),n=d("results"),o=xe("站内搜索",e,n),r=[...P.map(a=>["components/"+a.name,a.title,a.name,a.description]),...oe.map(a=>["cases/"+a.id,a.title,a.category,a.summary]),...O.map(([a,c,,s,v])=>["start/"+a,c,s,v]),...Object.entries(le).map(([a,c])=>[a,c,"导航",""])];function i(){let a=r.filter(c=>c.join(" ").toLowerCase().includes(e.value.trim().toLowerCase()));n.replaceChildren(...a.map(([c,s,v])=>t("a",{href:"#"+c,onclick:()=>o.close()},f("jump",15),s,t("small","",v)))),a.length||n.append(K("没有匹配结果，试试「审稿」或 Button。"))}e.oninput=i,i(),e.focus(),o.onkeydown=a=>{let c=[e,...n.querySelectorAll("a")],s=c.indexOf(document.activeElement);a.key==="Enter"&&s===0&&(a.preventDefault(),c[1]?.click()),["ArrowDown","ArrowUp"].includes(a.key)&&(a.preventDefault(),c[(s+(a.key==="ArrowDown"?1:-1)+c.length)%c.length].focus())}}function Ve(e){let n=de("深浅模式","moon",()=>{V=!V,o();try{localStorage.setItem("wuji.mode",je.dataset.mode)}catch{}e==="theme"&&X()});function o(){je.dataset.mode=V?"dark":"light",n.replaceChildren(f(V?"sun":"moon",19)),n.title=V?"切换浅色":"切换深色",n.setAttribute("aria-label",n.title)}o();let r=f("code",22);r.setAttribute("stroke","none"),r.setAttribute("fill","currentColor"),r.firstChild.setAttribute("d","M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.18c-3.18.69-3.85-1.34-3.85-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.25 3.32.96.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.64 0-1.25.44-2.27 1.18-3.06-.12-.3-.51-1.46.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.56.23 2.72.11 3.02.74.79 1.18 1.81 1.18 3.06 0 4.38-2.68 5.34-5.23 5.63.41.36.78 1.06.78 2.14v3.16c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"),E("header").replaceChildren(d("wrap top",d("identity",Fe(),M("#components","business",ge)),t("nav",{"aria-label":"主导航"},Object.entries(le).map(([i,a])=>t("a",{href:"#"+i,"aria-current":e===i?"page":null},a))),d("tools",t("button",{class:"search","aria-label":"搜索",onclick:Re},f("search",16),t("span","","搜索文档"),t("kbd","",/mac/i.test(navigator.platform)?"⌘ K":"Ctrl K")),n,t("a",{class:"tool",href:Q,title:"GitHub","aria-label":"GitHub"},r))))}function pe(e,n,o,...r){return d("heading",d("",d("eyebrow",e),t("h1","",n),K(o)),d("actions",r))}function _e(e,n,o){let r=d("tabs");for(let[i,a]of Object.entries(e)){let c=q(a,()=>{for(let s of r.children)s.setAttribute("aria-pressed",String(s===c));o(i)},"tab");c.setAttribute("aria-pressed",String(i===n)),r.append(c)}return r}function Ge(e){let n=structuredClone(U.surface),o=n[1].updateComponents.components,r=v=>o.find(g=>g.id===v),i=n[2].updateDataModel.value;i.checked=!0,i.seconds=45,i.headline="我的第一篇开发手记",r("field_mode").options.push({label:"方形",value:"方形"}),r("label_confirm").text="确认方案";let a=Y(n,()=>Z("收到 confirm 事件 · 仅本页预览")),c=v=>E('[data-node="'+v+'"]',a.el),s=c(e.node.id);switch(e.name){case"Button":return d("actions",q("取消",()=>Z("已取消本次预览"),"a-Button"),s);case"Card":c("stack").replaceChildren(c("title"),c("field_checked"));break;case"Column":s.replaceChildren(c("title"),c("hint"));break;case"Row":s.prepend(q("重置",()=>{a.restore({checked:!1}),Z("已取消勾选")},"a-Button"),c("field_checked")),s.lastChild.remove();break;case"Divider":return d("sep",t("span","","视频方案"),s,t("small","","核对标题与时长"));case"Text":return d("types",s,c("hint"))}return s}function Je(){let e=d("grid");function n(o){e.replaceChildren(...P.filter(r=>o==="全部"||o===r.category).map(r=>t("article","tile",d("sample "+r.name,Ge(r)),M("#components/"+r.name,"tile-link",t("b","",r.title),t("span","",r.name),f("jump",16)))))}return n("全部"),[t("section","hero",d("wrap hero-inner",d("intro",d("eyebrow",t("span","version","v"+U.version),"Workbench Studio Harness"),t("h1","",ge,t("span","",".")),t("p","","挑组件、连步骤，搭出自己的 AI 工作台。",t("br"),"从一张审稿卡开始，在网页、聊天和终端里接力。"),d("actions",G("#start","快速上手","strong"),M("#cases/review","cta outline",f("play",15),"试试审稿卡"))),t("img",{class:"hero-art",src:"stack.svg",alt:"以 W 为标志的三层积木，周围悬浮着开关、代码键与滑杆",width:660,height:410}))),d("wrap section",d("between section-head",t("h2","","组件总览",t("sup","",P.length)),_e(Object.fromEntries(["全部","输入","动作","布局","内容"].map(o=>[o,o])),"全部",n)),e,d("between section-head more",ee("从案例开始"),M("#cases","quiet","全部案例",f("right",16))),Ae(oe.slice(0,3)))]}function Ae(e){let n={pen:8,review:0,video:1,support:2,research:3,release:4,budget:5,report:6};return d("grid",e.map(o=>M("#cases/"+o.id,"tile case",d("art",t("div",{style:"--y:"+n[o.icon]*12.5+"%"})),d("case-text",t("small","",o.category," · ",Object.keys(o.steps).length," 个步骤"),t("h3","",o.title,f("jump",16)),K(o.summary)))))}function Ke(e){let n=t("aside","",M("#components","back",f("grid",15),"组件总览")),o=t("select",{"aria-label":"切换组件",onchange:r=>location.hash="components/"+r.target.value});for(let r of["输入","动作","布局","内容"]){n.append(t("small","",r));for(let i of P.filter(a=>a.category===r))n.append(M("#components/"+i.name,i===e?"active":"",i.title,t("span","",i.name))),o.append(t("option",{value:i.name,selected:i===e},i.title+" "+i.name))}return[n,o]}var $e={Card:[["child","ID","指向唯一的内容容器，通常为 stack。"]],Row:[["children","ID[]","按顺序排列子节点，宽度不足自动换行。"],["align","center","沿交叉轴居中。"]],Column:[["children","ID[]","从上到下渲染，按数组顺序读取。"],["align","stretch","子节点填满可用宽度。"]],Divider:[["axis","horizontal","分隔字段区和操作区。"]],Text:[["text","string","纯文本，标题节点自动省略开头的 #。"],["variant","caption","可选，使用较小的辅助文字。"]],TextField:[["variant","shortText | longText","短输入最多 240 个字符，长文本最多 8000 个字符。"]],Slider:[["min / max","integer","含两个端点的整数区间。"],["steps","integer","当前固定为 max − min，每次移动 1。"]],ChoicePicker:[["options","{label,value}[]","每个选项有显示名和绑定值。"],["variant","mutuallyExclusive","单选，结果是含一个值的数组。"],["displayStyle","chips","使用标签式选择按钮。"]],CheckBox:[],Button:[["child","ID","按钮内的文本节点。"],["variant","primary | default","主操作或次要操作。"],["action.event","object","事件名及上下文。宿主负责校验版本和权限。"]]};function Ye(e){let n=[["id","ID","卡片内唯一的节点标识。"],["component",e.name,"组件类型。"],...$e[e.name]];e.category==="输入"&&n.push(["label","string","字段的可见名称。"],["value","@path","绑定 /form/ 下的字段，类型为 "+{TextField:"string",ChoicePicker:"string[]",Slider:"integer",CheckBox:"boolean"}[e.name]+"。"]);let o=(r,i)=>t("tr","",i.map(a=>t(r,"",a)));return d("table",t("table","",t("thead","",o("th",["属性","类型或取值","说明"])),t("tbody","",n.map(r=>o("td",r)))))}function Xe(){let e=t("textarea",{"aria-label":"退回意见",rows:2,placeholder:"请说明需要修改的地方"}),n=t("span",{"aria-live":"polite"}),o,r=q("退回修改",()=>{!e.value.trim()||r.disabled||(a("pending"),o=setTimeout(()=>{e.disabled&&(a("valid"),n.textContent="模拟完成，未发送请求")},1100))},"a-Button primary"),i={empty:"",spaces:"   ",valid:"请补上第二张图的出处。"};function a(c){clearTimeout(o),c in i&&(e.value=i[c]),c==="pending"&&!e.value.trim()&&(e.value=i.valid),e.disabled=c==="pending",r.disabled=e.disabled||!e.value.trim(),r.textContent=e.disabled?"提交中…":"退回修改",n.textContent=e.disabled?"提交中，防止重复操作":r.disabled?e.value.length?"只有空格，已禁用":"未填意见，已禁用":"意见有效，可退回"}return e.oninput=()=>a("edit"),a("empty"),d("panel lab",t("h3","","试验 · 什么情况下可以退回？"),K("切换四种状态，或亲自输入。这里由宿主控制禁用状态，真实提交还要在服务端校验。"),d("actions",Object.entries({empty:"空输入",spaces:"三个空格",valid:"有效意见",pending:"提交中"}).map(([c,s])=>q(s,()=>a(c),"chip"))),t("label","a-TextField",t("span","","退回意见"),e),d("between",n,r))}function Qe(e){let n=d("preview"),o=ae(se(e.node),"A2UI 1.0"),r=d("inspect"),i,a,c,s="node";function v(){let p={node:i[1].updateComponents.components.find(l=>l.id===e.node.id),form:a.form,action:c||a.actions[0].event(),surface:i};o.update(se(p[s])),E("[data-log]",r).textContent=s==="action"?c?"最近触发的事件":"事件预览 · 点击卡片底部按钮触发":"修改表单，查看绑定值与完整消息。"}function g(){i=structuredClone(U.surface),c=null,a=Y(i,p=>{c=p,s="action",b(),Z("已记录 confirm 事件")},p=>{i[2].updateDataModel.value=p,c=null,s==="node"?(s="form",b()):v()}),(e.name==="Card"?a.el:E('[data-node="'+e.node.id+'"]',a.el)).classList.add("highlight"),n.replaceChildren(a.el),b()}function b(){r.replaceChildren(_e({node:"节点",form:"表单",action:"事件",surface:"完整消息"},s,m=>{s=m,v()}),o.el,t("small",{"data-log":""})),v()}g();let k=P.indexOf(e),h=P[(k+1)%P.length];return d("wrap docs",Ke(e),d("doc",pe(e.category+" / "+e.name,e.title,e.description,q("复制链接",()=>ie(location.href),"quiet","copy")),e.name==="Button"&&Xe(),d("between sub",ee("交互示例"),q("重置",g,"quiet","refresh")),d("split viewer",n,r),d("between sub",ee("组件参数"),M("#theme","quiet","调整主题",f("right",15))),Ye(e),d("between sub",M("#start/embed","quiet","嵌入卡片",f("code")),G("#components/"+h.name,"下一个 · "+h.title))))}function Ze(e){let n=U.cases[e.id],o=d("stage"),r=d("log"),i=d("timeline"),a=d("files"),c,s;function v(){s=[],c=ce(n,g),r.replaceChildren(K("操作卡片，查看传给宿主的事件。")),i.replaceChildren(),a.replaceChildren(),b(1)}function g({rev:k,results:h,envelope:m}){Object.keys(h).length&&(s.unshift({rev:k,results:h}),a.replaceChildren(...s.map(({rev:p,results:l},u)=>{let _=t("details",{open:u===0},t("summary","","第 "+p+" 步生成 · "+Object.keys(l).length+" 份文件"));for(let[C,B]of Object.entries(l))_.append(d("between",q(C,()=>xe(C,ae(B,"预览").el,q("下载",()=>J(C,B),"cta strong","save")),"quiet","file"),de("下载 "+C,"save",()=>J(C,B))));return _}))),r.replaceChildren(ae(se(m),"最近事件").el),b(k+1),o.scrollIntoView({block:"nearest"})}function b(k){let{el:h,step:m}=c.render();o.replaceChildren(h),i.append(t("span","",String(k).padStart(2,"0"),"  ",m.title)),m.actions?.length||o.append(d("actions",q("再试一次",v,"cta outline","refresh"),G("#cases","更多案例")))}return v(),d("wrap section",M("#cases","quiet",f("left",15),"工作台案例"),pe(e.category,e.title,e.summary,q("复制链接",()=>ie(location.href),"quiet","copy"),q("下载案例",()=>J(e.id+".json",se(e)),"quiet","save")),d("info",f("local",17),"浏览器模拟 · 只在当前页面保留数据。提交与回执均为演示，离开页面会重置。"),d("split demo",o,d("panel activity",d("between",ee("操作记录"),q("重新开始",v,"quiet","refresh")),i,a,r)))}var qe=[["球场橙","#ff6826","#ae3909","#c8410b","#ffa575","#ff9157"],["群青蓝","#547bff","#204dd3","#204dd3","#94b7ff","#97bcff"],["松石绿","#00a388","#006957","#006957","#61dfb8","#67d9b9"]],X=()=>{};function et(){let e=0,n=10,o=40,r=d("preview theme-preview",Y(U.surface,()=>Z("预览成功，未发送数据")).el),i=ae("","CSS · 复制到 app.css 末尾"),a=t("output",""),c=t("input",{type:"range",min:0,max:20,value:10,oninput:g=>{n=+g.target.value,X()}}),s=d("actions",qe.map(([g,b],k)=>{let h=q(g,()=>{e=k,X()},"chip swatch");return h.prepend(t("i",{style:"background:"+b})),h}));X=()=>{let[,g,b,k,h,m]=qe[e],p={"--brand":g,"--accent":V?h:b,"--solid":V?m:k,"--height":o+"px","--radius":n+"px","--gap":o-24+"px"};for(let[l,u]of Object.entries(p))r.style.setProperty(l,u);r.style.setProperty("--tint","color-mix(in srgb,var(--brand) 10%,var(--panel))"),a.textContent=n+" px",Array.from(s.children).forEach((l,u)=>l.setAttribute("aria-pressed",String(u===e))),i.update(`:root, :host {
-`+Object.entries({...p,"--accent":b,"--solid":k}).map(([l,u])=>"  "+l+": "+u+";").join(`
+`+location.href}var ce="https://github.com/PeterGuy326/workbench-studio-harness",Je="无极积木",Ke="Wuji Blocks",Ze="工作台搭建",ge={start:"开发文档",components:"组件库",cases:"工作台案例",theme:"设计与主题"},y=(e,...t)=>n("div",e,...t),xe=e=>n("h2","",e),oe=(...e)=>n("p","muted",e),ye=e=>JSON.stringify(e,null,2),re=(e,t,a="outline",s="right")=>j(e,"cta "+a,t,v(s,16)),he=(e,t,a)=>n("button",{type:"button",class:"tool",title:e,"aria-label":e,onclick:a},v(t,19)),$e=()=>j("#components","logo",n("img",{src:"mark.svg",width:39,height:39,alt:""}),Je,n("span","",Ke)),te,ke,ue,Ue,Ve=document.documentElement,ee=!1;try{ee=localStorage.getItem("wuji.mode")==="dark"}catch{}function we(e){let t=Y("#notice");t.textContent=e,t.className="show",clearTimeout(Ue),Ue=setTimeout(()=>t.className="",2200)}async function me(e){try{await navigator.clipboard.writeText(e),we("已复制到剪贴板")}catch{let t=n("textarea",{readonly:!0,rows:6,"aria-label":"待复制内容"},e);ze("请手动复制",t),t.select()}}function ze(e,...t){let a=n("dialog",{"aria-label":e,onclose:()=>a.remove(),onclick:s=>{s.target===a&&a.close()}},y("dialog-body",y("between",n("strong","",e),he("关闭","close",()=>a.close())),t));return document.body.append(a),a.showModal(),a}function se(e,t="JSON"){let a=n("pre",{tabindex:0});function s(o){e=o;let i=o.split(/("(?:[^"\\]|\\.)*"\s*:?|\b(?:true|false|null|\d+)\b)/g);a.replaceChildren(...i.map((l,g)=>g%2?n("span",l.endsWith(":")?"key":l.startsWith('"')?"str":"num",l):l))}return s(e),{el:y("code",y("between",t,q("复制",()=>me(e),"quiet","copy")),a),update:s}}function Xe(){let e=n("input",{type:"search",placeholder:"搜组件、工作台或使用指南…","aria-label":"搜索",autocomplete:"off"}),t=y("results"),a=ze("站内搜索",e,t),s=[...ke.map(o=>["components/"+o.name,o.title,o.name,o.description]),...ue.map(o=>["cases/"+o.id,o.title,o.category,o.summary]),...U.map(([o,i,,l,g])=>["start/"+o,i,l,g]),...Object.entries(ge).map(([o,i])=>[o,i,"导航",""])];function r(){let o=s.filter(i=>i.join(" ").toLowerCase().includes(e.value.trim().toLowerCase()));t.replaceChildren(...o.map(([i,l,g])=>n("a",{href:"#"+i,onclick:()=>a.close()},v("jump",15),l,n("small","",g)))),o.length||t.append(oe("没有匹配结果，试试「审稿」或 Button。"))}e.oninput=r,r(),e.focus(),a.onkeydown=o=>{let i=[e,...t.querySelectorAll("a")],l=i.indexOf(document.activeElement);o.key==="Enter"&&l===0&&(o.preventDefault(),i[1]?.click()),["ArrowDown","ArrowUp"].includes(o.key)&&(o.preventDefault(),i[(l+(o.key==="ArrowDown"?1:-1)+i.length)%i.length].focus())}}function pt(e){let t=he("深浅模式","moon",()=>{ee=!ee,a();try{localStorage.setItem("wuji.mode",Ve.dataset.mode)}catch{}e==="theme"&&ae()});function a(){Ve.dataset.mode=ee?"dark":"light",t.replaceChildren(v(ee?"sun":"moon",19)),t.title=ee?"切换浅色":"切换深色",t.setAttribute("aria-label",t.title)}a();let s=v("code",22);s.setAttribute("stroke","none"),s.setAttribute("fill","currentColor"),s.firstChild.setAttribute("d","M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.18c-3.18.69-3.85-1.34-3.85-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.25 3.32.96.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.64 0-1.25.44-2.27 1.18-3.06-.12-.3-.51-1.46.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.56.23 2.72.11 3.02.74.79 1.18 1.81 1.18 3.06 0 4.38-2.68 5.34-5.23 5.63.41.36.78 1.06.78 2.14v3.16c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"),Y("header").replaceChildren(y("wrap top",y("identity",$e(),j("#components","business",Ze)),n("nav",{"aria-label":"主导航"},Object.entries(ge).map(([r,o])=>n("a",{href:"#"+r,"aria-current":e===r?"page":null},o))),y("tools",n("button",{class:"search","aria-label":"搜索",onclick:Xe},v("search",16),n("span","","搜索文档"),n("kbd","",/mac/i.test(navigator.platform)?"⌘ K":"Ctrl K")),t,n("a",{class:"tool",href:ce,title:"GitHub","aria-label":"GitHub"},s))))}function Be(e,t,a,...s){return y("heading",y("",y("eyebrow",e),n("h1","",t),oe(a)),y("actions",s))}function qe(e,t,a){let s=y("tabs");for(let[r,o]of Object.entries(e)){let i=q(o,()=>{for(let l of s.children)l.setAttribute("aria-pressed",String(l===i));a(r)},"tab");i.setAttribute("aria-pressed",String(r===t)),s.append(i)}return s}function Ye(e){let t={pen:8,review:0,video:1,support:2,research:3,release:4,budget:5,report:6};return y("grid",e.map(a=>j("#cases/"+a.id,"tile case",y("art",n("div",{style:"--y:"+t[a.icon]*12.5+"%"})),y("case-text",n("small","",a.category," · ",Object.keys(a.steps).length," 个步骤"),n("h3","",a.title,v("jump",16)),oe(a.summary)))))}var ut={Card:[["child","ID","指向唯一的内容容器，通常为 stack。"]],Row:[["children","ID[]","按顺序排列子节点，宽度不足自动换行。"],["align","center","沿交叉轴居中。"]],Column:[["children","ID[]","从上到下渲染，按数组顺序读取。"],["align","stretch","子节点填满可用宽度。"]],Divider:[["axis","horizontal","分隔字段区和操作区。"]],Text:[["text","string","纯文本，标题节点自动省略开头的 #。"],["variant","caption","可选，使用较小的辅助文字。"]],TextField:[["variant","shortText | longText","短输入最多 240 个字符，长文本最多 8000 个字符。"]],Slider:[["min / max","integer","含两个端点的整数区间。"],["steps","integer","当前固定为 max − min，每次移动 1。"]],ChoicePicker:[["options","{label,value}[]","每个选项有显示名和绑定值。"],["variant","mutuallyExclusive","单选，结果是含一个值的数组。"],["displayStyle","chips","使用标签式选择按钮。"]],CheckBox:[],Button:[["child","ID","按钮内的文本节点。"],["variant","primary | default","主操作或次要操作。"],["action.event","object","事件名及上下文。宿主负责校验版本和权限。"]]};function ht(e){let t=[["id","ID","卡片内唯一的节点标识。"],["component",e.name,"组件类型。"],...ut[e.name]];e.category==="输入"&&t.push(["label","string","字段的可见名称。"],["value","@path","绑定 /form/ 下的字段，类型为 "+{TextField:"string",ChoicePicker:"string[]",Slider:"integer",CheckBox:"boolean"}[e.name]+"。"]);let a=o=>{let i=l=>l.split(".").reduce((g,m)=>g?.[m],e.node);return o==="action.event"?e.node.action.event.name:o==="options"?e.node.options.map(l=>l.label).join(" / "):o==="value"?e.node.value["@path"]:o.split(" / ").map(l=>i(l)??"—").join(" / ")},s=["属性","类型或取值","组合示例值","说明"],r=(o,i)=>n("tr","",i.map((l,g)=>n(o,o==="th"?{scope:"col"}:{"data-label":s[g]},l)));return y("table",n("table","",n("thead","",r("th",s)),n("tbody","",t.map(([o,i,l])=>r("td",[o,i,String(a(o)),l])))))}function mt(){let e=n("textarea",{"aria-label":"退回意见",rows:2,placeholder:"请说明需要修改的地方"}),t=n("span",{"aria-live":"polite"}),a,s=q("退回修改",()=>{!e.value.trim()||s.disabled||(o("pending"),a=setTimeout(()=>{e.disabled&&(o("valid"),t.textContent="模拟完成，未发送请求")},1100))},"a-Button primary"),r={empty:"",spaces:"   ",valid:"请补上第二张图的出处。"};function o(i){clearTimeout(a),i in r&&(e.value=r[i]),i==="pending"&&!e.value.trim()&&(e.value=r.valid),e.disabled=i==="pending",s.disabled=e.disabled||!e.value.trim(),s.textContent=e.disabled?"提交中…":"退回修改",t.textContent=e.disabled?"提交中，防止重复操作":s.disabled?e.value.length?"只有空格，已禁用":"未填意见，已禁用":"意见有效，可退回"}return e.oninput=()=>o("edit"),o("empty"),y("panel lab",n("h3","","试验 · 什么情况下可以退回？"),oe("切换四种状态，或亲自输入。这里由宿主控制禁用状态，真实提交还要在服务端校验。"),y("actions",Object.entries({empty:"空输入",spaces:"三个空格",valid:"有效意见",pending:"提交中"}).map(([i,l])=>q(l,()=>o(i),"chip"))),n("label","a-TextField",n("span","","退回意见"),e),y("between",t,s))}function ft(e){let t=y("preview"),a=se(ye(e.node),"A2UI 1.0"),s=y("inspect"),r,o,i,l="node";function g(){let u={node:r[1].updateComponents.components.find(d=>d.id===e.node.id),form:o.form,action:i||o.actions[0].event(),surface:r};a.update(ye(u[l])),Y("[data-log]",s).textContent=l==="action"?i?"最近触发的事件":"事件预览 · 点击卡片底部按钮触发":"修改表单，查看绑定值与完整消息。"}function m(){r=structuredClone(te.surface),i=null,o=Q(r,u=>{i=u,l="action",b(),we("已记录 confirm 事件")},u=>{r[2].updateDataModel.value=u,i=null,l==="node"?(l="form",b()):g()}),(e.name==="Card"?o.el:Y('[data-node="'+e.node.id+'"]',o.el)).classList.add("highlight"),t.replaceChildren(o.el),b()}function b(){s.replaceChildren(qe({node:"节点",form:"表单",action:"事件",surface:"完整消息"},l,w=>{l=w,g()}),a.el,n("small",{"data-log":""})),g()}return m(),[y("between sub",xe("组合示例"),q("重置",m,"quiet","refresh")),n("p","doc-text","在完整视频方案中调整字段，查看节点、表单和提交事件。"),y("split viewer",t,s)]}function vt(e){let t=te.cases[e.id],a=y("stage"),s=y("log"),r=y("timeline"),o=y("files"),i,l;function g(){l=[],i=be(t,m),s.replaceChildren(oe("操作卡片，查看传给宿主的事件。")),r.replaceChildren(),o.replaceChildren(),b(1)}function m({rev:w,results:u,envelope:d}){Object.keys(u).length&&(l.unshift({rev:w,results:u}),o.replaceChildren(...l.map(({rev:p,results:c},h)=>{let x=n("details",{open:h===0},n("summary","","第 "+p+" 步生成 · "+Object.keys(c).length+" 份文件"));for(let[M,D]of Object.entries(c))x.append(y("between",q(M,()=>ze(M,se(D,"预览").el,q("下载",()=>Z(M,D),"cta strong","save")),"quiet","file"),he("下载 "+M,"save",()=>Z(M,D))));return x}))),s.replaceChildren(se(ye(d),"最近事件").el),b(w+1),a.scrollIntoView({block:"nearest"})}function b(w){let{el:u,step:d}=i.render();a.replaceChildren(u),r.append(n("span","",String(w).padStart(2,"0"),"  ",d.title)),d.actions?.length||a.append(y("actions",q("再试一次",g,"cta outline","refresh"),re("#cases","更多案例")))}return g(),y("wrap section",j("#cases","quiet",v("left",15),"工作台案例"),Be(e.category,e.title,e.summary,q("复制链接",()=>me(location.href),"quiet","copy"),q("下载案例",()=>Z(e.id+".json",ye(e)),"quiet","save")),y("info",v("local",17),"浏览器模拟 · 只在当前页面保留数据。提交与回执均为演示，离开页面会重置。"),y("split demo",a,y("panel activity",y("between",xe("操作记录"),q("重新开始",g,"quiet","refresh")),r,o,s)))}var Pe=[["球场橙","#ff6826","#ae3909","#c8410b","#ffa575","#ff9157"],["群青蓝","#547bff","#204dd3","#204dd3","#94b7ff","#97bcff"],["松石绿","#00a388","#006957","#006957","#61dfb8","#67d9b9"]],ae=()=>{};function bt(){let e=0,t=10,a=40,s=y("preview theme-preview",Q(te.surface,()=>we("预览成功，未发送数据")).el),r=se("","CSS · 复制到 app.css 末尾"),o=n("output",""),i=n("input",{type:"range",min:0,max:20,value:10,oninput:m=>{t=+m.target.value,ae()}}),l=y("actions",Pe.map(([m,b],w)=>{let u=q(m,()=>{e=w,ae()},"chip swatch");return u.prepend(n("i",{style:"background:"+b})),u}));ae=()=>{let[,m,b,w,u,d]=Pe[e],p={"--brand":m,"--accent":ee?u:b,"--solid":ee?d:w,"--height":a+"px","--radius":t+"px","--gap":a-24+"px"};for(let[c,h]of Object.entries(p))s.style.setProperty(c,h);s.style.setProperty("--tint","color-mix(in srgb,var(--brand) 10%,var(--panel))"),o.textContent=t+" px",Array.from(l.children).forEach((c,h)=>c.setAttribute("aria-pressed",String(h===e))),r.update(`:root, :host {
+`+Object.entries({...p,"--accent":b,"--solid":w}).map(([c,h])=>"  "+c+": "+h+";").join(`
 `)+`
 }
 :root[data-mode="dark"], :host([data-mode="dark"]) {
-  --accent: `+h+`;
-  --solid: `+m+`;
-}`)},X();let v=[["纸白","#F7F7F3"],["墨黑","#14191F"],["球场橙","#FF6826"],["焦点蓝","#204DD3"]];return d("wrap section",pe("Wuji Design","设计与主题","从一枚 W 开始，把篮球的活力和技术手记的留白带进工作台。",G("theme.css","查看样式","outline","code")),d("split studio",d("panel settings",ee("定制卡片"),t("strong","","强调色"),s,t("label","a-Slider",t("span","","圆角",a),c),t("strong","","控件密度"),_e({compact:"紧凑",regular:"标准",airy:"宽松"},"regular",g=>{o={compact:36,regular:40,airy:48}[g],X()}),i.el),r),d("sub",ee("无极积木 · 品牌规范"),K("无极积木是品牌。工作台搭建是第一条业务线，包含组件库、工作台编辑器和案例。Workbench Studio Harness 是这条业务线的开源项目。")),d("signature",t("img",{src:"brand/wordmark.svg",alt:"无极积木 Wuji Blocks"}),t("img",{src:"brand/inverse.svg",alt:"深色背景组合标志"})),d("colors",v.map(([g,b])=>t("button",{class:"color",onclick:()=>ie(b)},t("i",{style:"background:"+b}),g,t("code","",b)))),d("grid rules",[["01　形状","两侧立柱和中央折角拼成 W。保留一个笔画宽的留白，缩至 24 px 仍能辨认。"],["02　用色","纸白铺底，墨黑承载信息。球场橙标记品牌，深橙用于操作，蓝色描出键盘焦点。"],["03　字体","界面用系统黑体，标题 32 px，正文 14 px。代码用等宽字。技术封面用粗黑体短标题。"],["04　间距","以 4 px 为单位。字段间距 16 px，卡片内边距 24 px，操作区允许换行。"],["05　反馈","交互过渡 160 ms，按下位移 1 px。尊重减少动态效果设置，错误要给出文字原因。"],["06　语气","按钮写清动作和对象。用「退回补图注」告诉读者下一步发生什么。"]].map(([g,b])=>d("panel",t("strong","",g),K(b)))),d("actions",M("wuji-brand.zip","cta strong",f("save",16),"下载品牌标志"),G("mark.svg","W 标志","outline","jump"),G("stack.svg","品牌插画","outline","jump"),G("#start","使用主题","outline")))}var be;function Be(){let[e,n,o]=location.hash.slice(1).split("/");if(e==="start"&&Me(n,o))return;be?.(),be=null;let r=E("main"),i=Object.hasOwn(le,e)?e:"components";Ve(i);let a,c=le[i];if(i==="components"){let s=P.find(v=>v.name===n);s?(c=s.title+" "+s.name,a=Qe(s)):a=Je()}else if(i==="cases"){let s=oe.find(v=>v.id===n);s?(c=s.title,a=Ze(s)):a=d("wrap section",pe("Workbench Studio Harness","工作台案例","选一个场景，改写示例，亲自走一遍。所有操作都留在当前页面。",G(Q+"/blob/main/docs/authoring.md","贡献案例","outline","jump")),Ae(oe))}else if(i==="theme")a=et();else{let s=Ie({id:n,anchor:o,data:U,repo:Q,copy:ie,code:ae,tool:de});a=s.el,c=s.name,be=s.dispose}document.title=c+" · "+ge+" · "+De+" "+ze,r.replaceChildren(...[a].flat()),r.focus({preventScroll:!0}),window.scrollTo(0,0)}function Ee(e){U=e,P=["Button","ChoicePicker","Slider","TextField","CheckBox","Card","Row","Column","Divider","Text"].map(n=>U.components.find(o=>o.name===n)),oe=Object.values(U.cases).map(n=>n.recipe),E("footer").append(d("wrap between",Fe(),d("actions",M(Q,"quiet","GitHub",f("jump",14)),M(Q+"/blob/main/CONTRIBUTING.md","quiet","参与贡献"),M(Q+"/blob/main/LICENSE","quiet","Apache-2.0")))),E(".skip").onclick=n=>{n.preventDefault(),E("main").focus()},window.addEventListener("keydown",n=>{(n.ctrlKey||n.metaKey)&&n.key.toLowerCase()==="k"&&(n.preventDefault(),E("dialog")||Re())}),window.addEventListener("hashchange",Be),Be()}Ee({catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",surface:[{version:"1.0",createSurface:{surfaceId:"run_gallery_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_gallery_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","field_headline","field_mode","field_seconds","field_checked","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 核对视频方案"},{id:"hint",component:"Text",text:"修改任意字段，观察回传的上下文。",variant:"caption"},{id:"field_headline",component:"TextField",label:"标题",value:{"@path":"/form/headline"},variant:"shortText"},{id:"field_mode",component:"ChoicePicker",label:"画幅",value:{"@path":"/form/mode"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏",value:"竖屏"},{label:"横屏",value:"横屏"}]},{id:"field_seconds",component:"Slider",label:"时长（秒）",value:{"@path":"/form/seconds"},min:15,max:90,steps:75},{id:"field_checked",component:"CheckBox",label:"已核对标题与时长",value:{"@path":"/form/checked"}},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["confirm"],align:"center"},{id:"label_confirm",component:"Text",text:"预览事件"},{id:"confirm",component:"Button",variant:"primary",child:"label_confirm",action:{event:{name:"confirm",context:{revision:1,headline:{"@path":"/form/headline"},mode:{"@path":"/form/mode"},seconds:{"@path":"/form/seconds"},checked:{"@path":"/form/checked"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_gallery_v1",path:"/form",value:{headline:"给下一次试验留一份记录",mode:["竖屏"],seconds:30,checked:!1}}}],components:[{name:"Card",title:"卡片",category:"布局",description:"一张卡对应一个可操作的步骤，根节点为 root。",node:{id:"root",component:"Card",child:"stack"}},{name:"Column",title:"纵向容器",category:"布局",description:"按顺序放置标题、表单、说明与操作。",node:{id:"stack",component:"Column",children:["title","hint","field_headline","field_mode","field_seconds","field_checked","divider","buttons"],align:"stretch"}},{name:"Row",title:"横向容器",category:"布局",description:"将同一步骤的多个操作放在一行，窄屏自动换行。",node:{id:"buttons",component:"Row",children:["confirm"],align:"center"}},{name:"Divider",title:"分隔线",category:"布局",description:"将输入与确认操作分开。",node:{id:"divider",component:"Divider",axis:"horizontal"}},{name:"Text",title:"文本",category:"内容",description:"用正文和小字展示状态、只读数据与提示。",node:{id:"title",component:"Text",text:"# 核对视频方案"}},{name:"TextField",title:"文本输入",category:"输入",description:"短文本、长段落共用一个绑定值。",node:{id:"field_headline",component:"TextField",label:"标题",value:{"@path":"/form/headline"},variant:"shortText"}},{name:"ChoicePicker",title:"单项选择",category:"输入",description:"从给定选项中选择一个值，绑定到单元素数组。",node:{id:"field_mode",component:"ChoicePicker",label:"画幅",value:{"@path":"/form/mode"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏",value:"竖屏"},{label:"横屏",value:"横屏"}]}},{name:"Slider",title:"数值滑杆",category:"输入",description:"整数区间内取值，在终端可直接键入。",node:{id:"field_seconds",component:"Slider",label:"时长（秒）",value:{"@path":"/form/seconds"},min:15,max:90,steps:75}},{name:"CheckBox",title:"核对框",category:"输入",description:"确认动作可要求明确勾选，服务端再次校验。",node:{id:"field_checked",component:"CheckBox",label:"已核对标题与时长",value:{"@path":"/form/checked"}}},{name:"Button",title:"操作按钮",category:"动作",description:"绑定允许的事件、来源组件和当前修订号。",node:{id:"confirm",component:"Button",variant:"primary",child:"label_confirm",action:{event:{name:"confirm",context:{revision:1,headline:{"@path":"/form/headline"},mode:{"@path":"/form/mode"},seconds:{"@path":"/form/seconds"},checked:{"@path":"/form/checked"}}}}}}],cases:{creator:{recipe:{id:"creator",title:"自媒体创作工作台",summary:"一篇原稿生成四份草稿和视频分镜，审稿后核对模拟回执。",category:"内容创作",icon:"pen",start:"write",fields:{title:{label:"文章标题",default:"我把一周的选题画成了一张地图"},body:{label:"原稿",kind:"paragraph",default:`每到周一，我都会在白板上写下读者最近问的三个问题。
+  --accent: `+u+`;
+  --solid: `+d+`;
+}`)},ae();let g=[["纸白","#F7F7F3"],["墨黑","#14191F"],["球场橙","#FF6826"],["焦点蓝","#204DD3"]];return y("wrap section",Be("Wuji Design","设计与主题","从一枚 W 开始，把篮球的活力和技术手记的留白带进工作台。",re("theme.css","查看样式","outline","code")),y("split studio",y("panel settings",xe("定制卡片"),n("strong","","强调色"),l,n("label","a-Slider",n("span","","圆角",o),i),n("strong","","控件密度"),qe({compact:"紧凑",regular:"标准",airy:"宽松"},"regular",m=>{a={compact:36,regular:40,airy:48}[m],ae()}),r.el),s),y("sub",xe("无极积木 · 品牌规范"),oe("无极积木是品牌。工作台搭建是第一条业务线，包含组件库、工作台编辑器和案例。Workbench Studio Harness 是这条业务线的开源项目。")),y("signature",n("img",{src:"brand/wordmark.svg",alt:"无极积木 Wuji Blocks"}),n("img",{src:"brand/inverse.svg",alt:"深色背景组合标志"})),y("colors",g.map(([m,b])=>n("button",{class:"color",onclick:()=>me(b)},n("i",{style:"background:"+b}),m,n("code","",b)))),y("grid rules",[["01　形状","两侧立柱和中央折角拼成 W。保留一个笔画宽的留白，缩至 24 px 仍能辨认。"],["02　用色","纸白铺底，墨黑承载信息。球场橙标记品牌，深橙用于操作，蓝色描出键盘焦点。"],["03　字体","界面用系统黑体，标题 32 px，正文 14 px。代码用等宽字。技术封面用粗黑体短标题。"],["04　间距","以 4 px 为单位。字段间距 16 px，卡片内边距 24 px，操作区允许换行。"],["05　反馈","交互过渡 160 ms，按下位移 1 px。尊重减少动态效果设置，错误要给出文字原因。"],["06　语气","按钮写清动作和对象。用「退回补图注」告诉读者下一步发生什么。"]].map(([m,b])=>y("panel",n("strong","",m),oe(b)))),y("actions",j("wuji-brand.zip","cta strong",v("save",16),"下载品牌标志"),re("mark.svg","W 标志","outline","jump"),re("stack.svg","品牌插画","outline","jump"),re("#start","使用主题","outline")))}var De;function Ge(){let[e,t,a]=location.hash.slice(1).split("/");if(e==="start"&&Fe(t,a))return;De?.(),De=null;let s=Y("main"),r=Object.hasOwn(ge,e)?e:"components";pt(r);let o,i=ge[r];if(r==="components"){let l=ke.find(g=>g.name===t);l&&(i=l.title+" "+l.name),o=Oe({components:ke,data:te,cases:ue,code:se,tool:he,copy:me,tabs:qe,toast:we,matrix:ht,rejection:mt,composition:ft,caseGrid:Ye},l)}else if(r==="cases"){let l=ue.find(g=>g.id===t);l?(i=l.title,o=vt(l)):o=y("wrap section",Be("Workbench Studio Harness","工作台案例","选一个场景，改写示例，亲自走一遍。所有操作都留在当前页面。",re(ce+"/blob/main/docs/authoring.md","贡献案例","outline","jump")),Ye(ue))}else if(r==="theme")o=bt();else{let l=We({id:t,anchor:a,data:te,repo:ce,copy:me,code:se,tool:he});o=l.el,i=l.name,De=l.dispose}document.title=i+" · "+Ze+" · "+Je+" "+Ke,s.replaceChildren(...[o].flat()),s.focus({preventScroll:!0}),window.scrollTo(0,0)}function Qe(e){te=e,ke=["Button","ChoicePicker","Slider","TextField","CheckBox","Card","Row","Column","Divider","Text"].map(t=>te.components.find(a=>a.name===t)),ue=Object.values(te.cases).map(t=>t.recipe),Y("footer").append(y("wrap between",$e(),y("actions",j(ce,"quiet","GitHub",v("jump",14)),j(ce+"/blob/main/CONTRIBUTING.md","quiet","参与贡献"),j(ce+"/blob/main/LICENSE","quiet","Apache-2.0")))),Y(".skip").onclick=t=>{t.preventDefault(),Y("main").focus()},window.addEventListener("keydown",t=>{(t.ctrlKey||t.metaKey)&&t.key.toLowerCase()==="k"&&(t.preventDefault(),Y("dialog")||Xe())}),window.addEventListener("hashchange",Ge),Ge()}Qe({catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",surface:[{version:"1.0",createSurface:{surfaceId:"run_gallery_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_gallery_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","field_headline","field_mode","field_seconds","field_checked","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 核对视频方案"},{id:"hint",component:"Text",text:"修改任意字段，观察回传的上下文。",variant:"caption"},{id:"field_headline",component:"TextField",label:"标题",value:{"@path":"/form/headline"},variant:"shortText"},{id:"field_mode",component:"ChoicePicker",label:"画幅",value:{"@path":"/form/mode"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏",value:"竖屏"},{label:"横屏",value:"横屏"}]},{id:"field_seconds",component:"Slider",label:"时长（秒）",value:{"@path":"/form/seconds"},min:15,max:90,steps:75},{id:"field_checked",component:"CheckBox",label:"已核对标题与时长",value:{"@path":"/form/checked"}},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["confirm"],align:"center"},{id:"label_confirm",component:"Text",text:"预览事件"},{id:"confirm",component:"Button",variant:"primary",child:"label_confirm",action:{event:{name:"confirm",context:{revision:1,headline:{"@path":"/form/headline"},mode:{"@path":"/form/mode"},seconds:{"@path":"/form/seconds"},checked:{"@path":"/form/checked"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_gallery_v1",path:"/form",value:{headline:"给下一次试验留一份记录",mode:["竖屏"],seconds:30,checked:!1}}}],components:[{name:"Card",title:"卡片",category:"布局",description:"一张卡对应一个可操作的步骤，根节点为 root。",node:{id:"root",component:"Card",child:"stack"}},{name:"Column",title:"纵向容器",category:"布局",description:"按顺序放置标题、表单、说明与操作。",node:{id:"stack",component:"Column",children:["title","hint","field_headline","field_mode","field_seconds","field_checked","divider","buttons"],align:"stretch"}},{name:"Row",title:"横向容器",category:"布局",description:"将同一步骤的多个操作放在一行，窄屏自动换行。",node:{id:"buttons",component:"Row",children:["confirm"],align:"center"}},{name:"Divider",title:"分隔线",category:"布局",description:"将输入与确认操作分开。",node:{id:"divider",component:"Divider",axis:"horizontal"}},{name:"Text",title:"文本",category:"内容",description:"用正文和小字展示状态、只读数据与提示。",node:{id:"title",component:"Text",text:"# 核对视频方案"}},{name:"TextField",title:"文本输入",category:"输入",description:"短文本、长段落共用一个绑定值。",node:{id:"field_headline",component:"TextField",label:"标题",value:{"@path":"/form/headline"},variant:"shortText"}},{name:"ChoicePicker",title:"单项选择",category:"输入",description:"从给定选项中选择一个值，绑定到单元素数组。",node:{id:"field_mode",component:"ChoicePicker",label:"画幅",value:{"@path":"/form/mode"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏",value:"竖屏"},{label:"横屏",value:"横屏"}]}},{name:"Slider",title:"数值滑杆",category:"输入",description:"整数区间内取值，在终端可直接键入。",node:{id:"field_seconds",component:"Slider",label:"时长（秒）",value:{"@path":"/form/seconds"},min:15,max:90,steps:75}},{name:"CheckBox",title:"核对框",category:"输入",description:"确认动作可要求明确勾选，服务端再次校验。",node:{id:"field_checked",component:"CheckBox",label:"已核对标题与时长",value:{"@path":"/form/checked"}}},{name:"Button",title:"操作按钮",category:"动作",description:"绑定允许的事件、来源组件和当前修订号。",node:{id:"confirm",component:"Button",variant:"primary",child:"label_confirm",action:{event:{name:"confirm",context:{revision:1,headline:{"@path":"/form/headline"},mode:{"@path":"/form/mode"},seconds:{"@path":"/form/seconds"},checked:{"@path":"/form/checked"}}}}}}],cases:{creator:{recipe:{id:"creator",title:"自媒体创作工作台",summary:"一篇原稿生成四份草稿和视频分镜，审稿后核对模拟回执。",category:"内容创作",icon:"pen",start:"write",fields:{title:{label:"文章标题",default:"我把一周的选题画成了一张地图"},body:{label:"原稿",kind:"paragraph",default:`每到周一，我都会在白板上写下读者最近问的三个问题。
 这周我把相近的问题用线连起来，发现五条留言都在问同一件事。于是我决定先做一篇实测，把过程和失败的地方一起给大家看。`},format:{label:"视频画幅",kind:"choice",default:["竖屏 9:16"],options:["竖屏 9:16","横屏 16:9"]},approved:{label:"我已检查四份草稿和分镜",kind:"check",default:!1},reason:{label:"退回意见",kind:"paragraph"}},steps:{write:{title:"准备原稿",prompt:"先改一改示例稿。会在本地整理出公众号、知乎、头条和掘金四份可编辑的 Markdown 草稿，另附一份分镜表。",edit:["title","body","format"],actions:[{event:"prepare",label:"生成草稿与分镜",to:"review",require:["title","body"],tool:"media"}]},review:{title:"人工审稿",prompt:"打开产物逐份核对。可以退回修改，确认后将模拟一次已提交但没有收到回执的情况。",edit:["approved","reason"],show:["title","format"],actions:[{event:"approve",label:"通过并模拟提交",to:"pending",require:["approved"],tool:"submit"},{event:"revise",label:"退回修改",to:"revise",require:["reason"]}]},revise:{title:"修改原稿",prompt:"根据意见更新内容，旧版产物仍可在历史版本中查看。",edit:["title","body","format"],show:["reason"],actions:[{event:"prepare",label:"重新生成草稿",to:"review",require:["title","body"],tool:"media"}]},pending:{title:"核对回执",prompt:"本地模拟收件箱已登记这次提交，但没有返回确认。先按提交编号查询，避免重复提交。",show:["title"],actions:[{event:"reconcile",label:"查询本地回执",to:"done",tool:"verify"}]},done:{title:"完成",prompt:"回执已核对。四份草稿和分镜可导出，本次没有调用任何外部平台。",show:["title","format"]}}},values:{title:"我把一周的选题画成了一张地图",body:`每到周一，我都会在白板上写下读者最近问的三个问题。
 这周我把相近的问题用线连起来，发现五条留言都在问同一件事。于是我决定先做一篇实测，把过程和失败的地方一起给大家看。`,format:["竖屏 9:16"],approved:!1,reason:""},steps:{write:[{version:"1.0",createSurface:{surfaceId:"run_creator_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_creator_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","field_title","field_body","field_format","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 准备原稿"},{id:"hint",component:"Text",text:"先改一改示例稿。会在本地整理出公众号、知乎、头条和掘金四份可编辑的 Markdown 草稿，另附一份分镜表。",variant:"caption"},{id:"field_title",component:"TextField",label:"文章标题",value:{"@path":"/form/title"},variant:"shortText"},{id:"field_body",component:"TextField",label:"原稿",value:{"@path":"/form/body"},variant:"longText"},{id:"field_format",component:"ChoicePicker",label:"视频画幅",value:{"@path":"/form/format"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏 9:16",value:"竖屏 9:16"},{label:"横屏 16:9",value:"横屏 16:9"}]},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["prepare"],align:"center"},{id:"label_prepare",component:"Text",text:"生成草稿与分镜"},{id:"prepare",component:"Button",variant:"primary",child:"label_prepare",action:{event:{name:"prepare",context:{revision:1,title:{"@path":"/form/title"},body:{"@path":"/form/body"},format:{"@path":"/form/format"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_creator_v1",path:"/form",value:{title:"我把一周的选题画成了一张地图",body:`每到周一，我都会在白板上写下读者最近问的三个问题。
 这周我把相近的问题用线连起来，发现五条留言都在问同一件事。于是我决定先做一篇实测，把过程和失败的地方一起给大家看。`,format:["竖屏 9:16"]}}}],review:[{version:"1.0",createSurface:{surfaceId:"run_creator_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_creator_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_title","fact_format","field_approved","field_reason","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 人工审稿"},{id:"hint",component:"Text",text:"打开产物逐份核对。可以退回修改，确认后将模拟一次已提交但没有收到回执的情况。",variant:"caption"},{id:"fact_title",component:"Text",text:"文章标题　我把一周的选题画成了一张地图"},{id:"fact_format",component:"Text",text:"视频画幅　竖屏 9:16"},{id:"field_approved",component:"CheckBox",label:"我已检查四份草稿和分镜",value:{"@path":"/form/approved"}},{id:"field_reason",component:"TextField",label:"退回意见",value:{"@path":"/form/reason"},variant:"longText"},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["approve","revise"],align:"center"},{id:"label_approve",component:"Text",text:"通过并模拟提交"},{id:"approve",component:"Button",variant:"primary",child:"label_approve",action:{event:{name:"approve",context:{revision:1,approved:{"@path":"/form/approved"},reason:{"@path":"/form/reason"}}}}},{id:"label_revise",component:"Text",text:"退回修改"},{id:"revise",component:"Button",variant:"default",child:"label_revise",action:{event:{name:"revise",context:{revision:1,approved:{"@path":"/form/approved"},reason:{"@path":"/form/reason"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_creator_v1",path:"/form",value:{approved:!1,reason:""}}}],revise:[{version:"1.0",createSurface:{surfaceId:"run_creator_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_creator_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_reason","field_title","field_body","field_format","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 修改原稿"},{id:"hint",component:"Text",text:"根据意见更新内容，旧版产物仍可在历史版本中查看。",variant:"caption"},{id:"fact_reason",component:"Text",text:"退回意见　未填写"},{id:"field_title",component:"TextField",label:"文章标题",value:{"@path":"/form/title"},variant:"shortText"},{id:"field_body",component:"TextField",label:"原稿",value:{"@path":"/form/body"},variant:"longText"},{id:"field_format",component:"ChoicePicker",label:"视频画幅",value:{"@path":"/form/format"},variant:"mutuallyExclusive",displayStyle:"chips",options:[{label:"竖屏 9:16",value:"竖屏 9:16"},{label:"横屏 16:9",value:"横屏 16:9"}]},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["prepare"],align:"center"},{id:"label_prepare",component:"Text",text:"重新生成草稿"},{id:"prepare",component:"Button",variant:"primary",child:"label_prepare",action:{event:{name:"prepare",context:{revision:1,title:{"@path":"/form/title"},body:{"@path":"/form/body"},format:{"@path":"/form/format"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_creator_v1",path:"/form",value:{title:"我把一周的选题画成了一张地图",body:`每到周一，我都会在白板上写下读者最近问的三个问题。
@@ -126,4 +128,557 @@ uv run wh runs`),I("用 show 查看状态，surface 输出当前卡片消息，a
 {risk}
 
 ## 下周优先项
-{next}`}},{event:"revise",label:"返回修改",to:"write"}]},done:{title:"完成",prompt:"周报已保存，可在产物中预览或下载。",show:["team"]}}},values:{team:"产品体验组",wins:"完成了 5 次可用性访谈，整理了首次体验清单。",risk:"需要确认移动端适配范围。",next:"验证修改后的首屏流程。",privacy:!1},steps:{write:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","field_team","field_wins","field_risk","field_next","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 收集进展"},{id:"hint",component:"Text",text:"用具体结果写出一条进展，再补充需要协作的事项。",variant:"caption"},{id:"field_team",component:"TextField",label:"小组",value:{"@path":"/form/team"},variant:"shortText"},{id:"field_wins",component:"TextField",label:"完成的工作",value:{"@path":"/form/wins"},variant:"longText"},{id:"field_risk",component:"TextField",label:"风险与依赖",value:{"@path":"/form/risk"},variant:"longText"},{id:"field_next",component:"TextField",label:"下周优先项",value:{"@path":"/form/next"},variant:"longText"},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["preview"],align:"center"},{id:"label_preview",component:"Text",text:"预览周报"},{id:"preview",component:"Button",variant:"primary",child:"label_preview",action:{event:{name:"preview",context:{revision:1,team:{"@path":"/form/team"},wins:{"@path":"/form/wins"},risk:{"@path":"/form/risk"},next:{"@path":"/form/next"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_weekly_v1",path:"/form",value:{team:"产品体验组",wins:"完成了 5 次可用性访谈，整理了首次体验清单。",risk:"需要确认移动端适配范围。",next:"验证修改后的首屏流程。"}}}],review:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_team","fact_wins","fact_risk","fact_next","field_privacy","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 核对内容"},{id:"hint",component:"Text",text:"这份周报会保存到本机，请先检查信息范围。",variant:"caption"},{id:"fact_team",component:"Text",text:"小组　产品体验组"},{id:"fact_wins",component:"Text",text:"完成的工作　完成了 5 次可用性访谈，整理了首次体验清单。"},{id:"fact_risk",component:"Text",text:"风险与依赖　需要确认移动端适配范围。"},{id:"fact_next",component:"Text",text:"下周优先项　验证修改后的首屏流程。"},{id:"field_privacy",component:"CheckBox",label:"已移除敏感信息",value:{"@path":"/form/privacy"}},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["finish","revise"],align:"center"},{id:"label_finish",component:"Text",text:"导出周报"},{id:"finish",component:"Button",variant:"primary",child:"label_finish",action:{event:{name:"finish",context:{revision:1,privacy:{"@path":"/form/privacy"}}}}},{id:"label_revise",component:"Text",text:"返回修改"},{id:"revise",component:"Button",variant:"default",child:"label_revise",action:{event:{name:"revise",context:{revision:1,privacy:{"@path":"/form/privacy"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_weekly_v1",path:"/form",value:{privacy:!1}}}],done:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_team"],align:"stretch"},{id:"title",component:"Text",text:"# 完成"},{id:"hint",component:"Text",text:"周报已保存，可在产物中预览或下载。",variant:"caption"},{id:"fact_team",component:"Text",text:"小组　产品体验组"}]}}]}}},version:"0.2.1"});})();
+{next}`}},{event:"revise",label:"返回修改",to:"write"}]},done:{title:"完成",prompt:"周报已保存，可在产物中预览或下载。",show:["team"]}}},values:{team:"产品体验组",wins:"完成了 5 次可用性访谈，整理了首次体验清单。",risk:"需要确认移动端适配范围。",next:"验证修改后的首屏流程。",privacy:!1},steps:{write:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","field_team","field_wins","field_risk","field_next","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 收集进展"},{id:"hint",component:"Text",text:"用具体结果写出一条进展，再补充需要协作的事项。",variant:"caption"},{id:"field_team",component:"TextField",label:"小组",value:{"@path":"/form/team"},variant:"shortText"},{id:"field_wins",component:"TextField",label:"完成的工作",value:{"@path":"/form/wins"},variant:"longText"},{id:"field_risk",component:"TextField",label:"风险与依赖",value:{"@path":"/form/risk"},variant:"longText"},{id:"field_next",component:"TextField",label:"下周优先项",value:{"@path":"/form/next"},variant:"longText"},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["preview"],align:"center"},{id:"label_preview",component:"Text",text:"预览周报"},{id:"preview",component:"Button",variant:"primary",child:"label_preview",action:{event:{name:"preview",context:{revision:1,team:{"@path":"/form/team"},wins:{"@path":"/form/wins"},risk:{"@path":"/form/risk"},next:{"@path":"/form/next"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_weekly_v1",path:"/form",value:{team:"产品体验组",wins:"完成了 5 次可用性访谈，整理了首次体验清单。",risk:"需要确认移动端适配范围。",next:"验证修改后的首屏流程。"}}}],review:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_team","fact_wins","fact_risk","fact_next","field_privacy","divider","buttons"],align:"stretch"},{id:"title",component:"Text",text:"# 核对内容"},{id:"hint",component:"Text",text:"这份周报会保存到本机，请先检查信息范围。",variant:"caption"},{id:"fact_team",component:"Text",text:"小组　产品体验组"},{id:"fact_wins",component:"Text",text:"完成的工作　完成了 5 次可用性访谈，整理了首次体验清单。"},{id:"fact_risk",component:"Text",text:"风险与依赖　需要确认移动端适配范围。"},{id:"fact_next",component:"Text",text:"下周优先项　验证修改后的首屏流程。"},{id:"field_privacy",component:"CheckBox",label:"已移除敏感信息",value:{"@path":"/form/privacy"}},{id:"divider",component:"Divider",axis:"horizontal"},{id:"buttons",component:"Row",children:["finish","revise"],align:"center"},{id:"label_finish",component:"Text",text:"导出周报"},{id:"finish",component:"Button",variant:"primary",child:"label_finish",action:{event:{name:"finish",context:{revision:1,privacy:{"@path":"/form/privacy"}}}}},{id:"label_revise",component:"Text",text:"返回修改"},{id:"revise",component:"Button",variant:"default",child:"label_revise",action:{event:{name:"revise",context:{revision:1,privacy:{"@path":"/form/privacy"}}}}}]}},{version:"1.0",updateDataModel:{surfaceId:"run_weekly_v1",path:"/form",value:{privacy:!1}}}],done:[{version:"1.0",createSurface:{surfaceId:"run_weekly_v1",catalogId:"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}},{version:"1.0",updateComponents:{surfaceId:"run_weekly_v1",components:[{id:"root",component:"Card",child:"stack"},{id:"stack",component:"Column",children:["title","hint","fact_team"],align:"stretch"},{id:"title",component:"Text",text:"# 完成"},{id:"hint",component:"Text",text:"周报已保存，可在产物中预览或下载。",variant:"caption"},{id:"fact_team",component:"Text",text:"小组　产品体验组"}]}}]}}},version:"0.2.1",offline:{js:`(()=>{var C={disk:"M4 3h12l5 5v13H3V3h1m3 0v7h10V4M7 21v-7h10v7M14 6v1",canvas:"M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6",fit:"M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 8h8v8H8z",minus:"M5 12h14",undo:"M4 10h10a6 6 0 1 1 0 12h-3M4 10l5-5m-5 5 5 5",redo:"M20 10H10a6 6 0 1 0 0 12h3m7-12-5-5m5 5-5 5",sun:"M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",moon:"M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z",tune:"M3 6h5m4 0h9M3 18h10m4 0h4M8 4h4v4H8zm5 12h4v4h-4zM3 12h18",move:"M12 2v20m-4-16 4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4",layout:"M3 3h7v5H3zM14 3h7v5h-7zM3 16h7v5H3zM14 16h7v5h-7zM6.5 8v8m11-8v8",trash:"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",grid:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",chat:"M20 13a6 6 0 0 1-6 6H9l-5 3v-5a6 6 0 0 1-2-4V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6z M7 9h8M7 13h5",blocks:"M4 7l8-4 8 4-8 4z M3 12l9 4.5 9-4.5 M3 17l9 4.5 9-4.5",history:"M3 11a9 9 0 1 1 1 6M3 5v6h6 M12 7v6l3 2",search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",close:"M6 6l12 12M18 6 6 18",plus:"M5 12h14M12 5v14",right:"M4 12h16M14 6l6 6-6 6",left:"M20 12H4m6 6-6-6 6-6",next:"M9 6l6 6-6 6",down:"M6 9l6 6 6-6",jump:"M5 19 19 5M6 5h13v13",refresh:"M3 10a9 9 0 0 1 17-2M20 3v6h-6M21 14a9 9 0 0 1-17 2M4 21v-6h6",book:"M12 6Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1zM12 6v14",branch:"M4 3h6v6H4zM14 15h6v6h-6zM7 9v9h7M10 6h7v5",copy:"M9 9h12v12H9z M5 15H3V3h12v2",save:"M12 3v12M7 10l5 5 5-5M4 15v5h16v-5",play:"M6 4v16l14-8z",ok:"M4 12l5 5L20 6",pen:"M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M9 12 19 2l3 3-10 10-4 1zM16 5l3 3",review:"M13 3H5v18h14V9zM13 3v6h6M8 14l3 3 5-5",video:"M3 7h18v13H3zM3 7 2 4l18-3 1 4M9 3 6 7m9-5-3 5m-2 4 5 3-5 3z",support:"M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-4 M3 11h4v6H4a1 1 0 0 1-1-1zM21 11h-4v6h4zM10 21h3",research:"M10 5H4v15h11v-3 M20 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M18.5 13l4 4",release:"M9 3h6v4H9zM9 5H5v16h14V5h-4M8 13l3 3 5-6",budget:"M4 7h16v14H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2l12-2v5 M21 12h-6a2 2 0 0 0 0 4h6z",report:"M4 20V4h16v16zM8 16v-4m4 4V8m4 8v-6",custom:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18",file:"M14 3H5v18h14V8zM14 3v5h5M9 12h6m-6 4h4",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",terminal:"M3 4h18v16H3zM7 9l3 3-3 3M13 15h4",menu:"M3 6h18M3 12h18M3 18h18",send:"M12 20V4m-7 7 7-7 7 7",star:"M12 2l3 7 7 .8-5.3 4.8 1.7 7.2-6.4-3.9-6.4 3.9 1.7-7.2L2 9.8 9 9z",panel:"M3 4h18v16H3zm11 0v16",local:"M3 4h18v13H3zM8 21h8m-4-4v4"};function t(c,s,...d){let u=document.createElement(c);if(typeof s=="string")u.className=s;else for(let[l,p]of Object.entries(s||{}))l.startsWith("on")?u.addEventListener(l.slice(2),p):p!=null&&p!==!1&&u.setAttribute(l,p===!0?"":p);for(let l of d.flat(1/0))l!=null&&l!==!1&&u.append(l);return u}function S(c,s=18){let d="http://www.w3.org/2000/svg",u=document.createElementNS(d,"svg"),l=document.createElementNS(d,"path");for(let[p,m]of Object.entries({viewBox:"0 0 24 24",width:s,height:s,fill:"none",stroke:"currentColor","stroke-width":1.8,"stroke-linejoin":"round","stroke-linecap":"round","aria-hidden":"true"}))u.setAttribute(p,m);return l.setAttribute("d",C[c]||C.custom),u.append(l),u}function x(c){let s=Number(c.max)-Number(c.min),d=s>0?(Number(c.value)-Number(c.min))/s:0;c.style.setProperty("--position",d*100+"%")}function j(c,s=()=>{},d=()=>{}){let u=c[0].createSurface,l=c[1].updateComponents.components,p=new Map(l.map(n=>[n.id,n])),m=structuredClone(c.find(n=>n.updateDataModel)?.updateDataModel.value||{}),y=n=>n?.["@path"]?m[n["@path"].slice(6)]:n,H=new Map,V=l.filter(n=>n.component==="Button");function k(n){let e=n.action.event,a=Object.fromEntries(Object.entries(e.context).map(([r,M])=>[r,y(M)]));return{version:"1.0",action:{name:e.name,surfaceId:u.surfaceId,sourceComponentId:n.id,timestamp:new Date().toISOString(),context:a}}}function f(n){let e=p.get(n),a="a-"+e.component,r=e.value?.["@path"].slice(6),M=y(e.value),b=o=>{m[r]=o,d({...m})},g=o=>(H.set(r,o),o),i;switch(e.component){case"Column":case"Row":i=t("div",a,e.children.map(f));break;case"Card":i=t("div",a,f(e.child));break;case"Text":{let o=y(e.text);if(n==="title")i=t("h3",a,o.replace(/^# /,""));else if(n.startsWith("fact_")){let[v,...h]=o.split("　");i=t("div",a+" fact",t("b","",v),t("p","",h.join("　")))}else i=t("span",a+" "+(e.variant||"body"),o);break}case"TextField":{let o=e.variant==="longText",v=g(t(o?"textarea":"input",{rows:o?4:void 0,autocomplete:"off",maxlength:o?8e3:240,name:r,oninput:h=>b(h.target.value)}));v.value=M,i=t("label",a,t("span","",e.label),v);break}case"ChoicePicker":{let o=g(t("fieldset",a,t("legend","",e.label))),v=crypto.randomUUID();for(let h of e.options){let I=t("input",{type:"radio",name:v,value:h.value,checked:h.value===M[0],onchange:()=>b([h.value])});o.append(t("label","pill",I,t("span","",h.label)))}i=o;break}case"CheckBox":{let o=g(t("input",{type:"checkbox",name:r,checked:M,onchange:v=>b(v.target.checked)}));i=t("label",a,o,t("span","",e.label));break}case"Slider":{let o=t("output","",String(M)),v=g(t("input",{type:"range",min:e.min,max:e.max,value:M,name:r,step:1,oninput:h=>{o.textContent=h.target.value,x(h.target),b(Number(h.target.value))}}));x(v),i=t("label",a,t("span","",e.label,o),v);break}case"Divider":i=t("hr",a);break;case"Button":i=t("button",{class:"btn "+a+(e.variant==="primary"?" primary":""),type:"button","data-event":e.action.event.name,onclick:()=>s(k(e))},f(e.child),e.variant==="primary"&&S("right",16));break;default:throw new Error("不支持的组件 "+e.component)}return i.dataset.component=e.component,i.dataset.node=n,i}let T=f("root");function E(n){for(let[e,a]of Object.entries(n)){let r=H.get(e);if(r){if(r.tagName==="FIELDSET")for(let M of r.querySelectorAll("input"))M.checked=M.value===a[0];else r.type==="checkbox"?r.checked=a:(r.value=a,r.type==="range"&&(r.previousElementSibling.querySelector("output").textContent=a,x(r)));m[e]=a}}}return{el:T,form:m,restore:E,actions:V.map(n=>({name:n.action.event.name,label:p.get(n.child).text,run:()=>s(k(n)),event:()=>k(n)}))}}var O=JSON.parse(document.getElementById("messages").textContent),N=t("pre",{"aria-live":"polite"});function z(c){N.textContent=JSON.stringify(c,null,2)}var w=j(O,z,z);z(Object.keys(w.form).length?w.form:O[1].updateComponents.components);document.querySelector("main").append(t("h1","","无极积木 · 组件示例"),w.el,t("h2","","当前数据与操作事件"),N);})();
+`,css:`:root,
+:host {
+  --paper: #f7f7f3;
+  --panel: #fff;
+  --ink: #14191f;
+  --muted: #59616c;
+  --line: #e4e4e0;
+  --well: #f5f5f2;
+  --brand: #ff6826;
+  --accent: #ae3909;
+  --solid: #c8410b;
+  --on: #fff;
+  --success: #13744e;
+  --error: #b82930;
+  --focus: #204dd3;
+  --radius: 10px;
+  --height: 40px;
+  --gap: 16px;
+  --sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Consolas, monospace;
+  --speed: 160ms;
+}
+:root[data-mode="dark"],
+:host([data-mode="dark"]) {
+  color-scheme: dark;
+  --paper: #161618;
+  --panel: #1e1f22;
+  --ink: #f6f6f3;
+  --muted: #b3b5bc;
+  --well: #292a2e;
+  --line: #393a40;
+  --accent: #ffa575;
+  --solid: #ff9157;
+  --on: #281608;
+  --focus: #95baff;
+  --success: #68dcb3;
+  --error: #ff9097;
+}
+:root,
+:host {
+  --tint: color-mix(in srgb, var(--brand) 10%, var(--panel));
+  --ring: color-mix(in srgb, var(--focus) 19%, transparent);
+  --shadow: 0 2px 4px #24201805, 0 10px 32px #33251e08;
+}
+:host {
+  display: block;
+}
+:where(.a-Card, .a-Card *) {
+  box-sizing: border-box;
+}
+.a-Card {
+  font: 14px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--panel);
+  padding: calc(var(--gap) * 1.5);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: calc(var(--radius) * 1.6);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.a-Column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.a-Row,
+.a-Button,
+.a-CheckBox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.a-Row {
+  flex-wrap: wrap;
+}
+h3.a-Text {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 700;
+}
+.a-Text.caption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+h3.a-Text + .caption {
+  margin-top: calc(var(--gap) * -0.65);
+}
+.a-Text.fact {
+  background: var(--well);
+  border-radius: var(--radius);
+  padding: 12px 15px;
+}
+.a-Text.fact b {
+  font-size: 12px;
+  color: var(--muted);
+}
+.a-Text.fact p {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+}
+.a-ChoicePicker {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.a-ChoicePicker legend,
+.a-Slider > span,
+.a-TextField > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+}
+.a-TextField,
+.a-Slider {
+  display: block;
+  min-width: 0;
+}
+.a-TextField :is(input, textarea),
+.a-Button,
+.pill > span {
+  box-sizing: border-box;
+  min-height: var(--height);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--ink) 21%, var(--panel));
+  border-radius: var(--radius);
+  padding: 8px 15px;
+  color: var(--ink);
+  font: 500 14px/1.5 var(--sans);
+  transition:
+    background var(--speed),
+    border-color var(--speed),
+    transform var(--speed);
+}
+.a-TextField :is(input, textarea) {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  line-height: 1.6;
+  padding: 7px 12px;
+}
+.a-TextField textarea {
+  min-height: 88px;
+}
+.a-Button,
+.pill > span {
+  cursor: pointer;
+  justify-content: center;
+  font-weight: 600;
+  box-shadow: 0 2px 2px #2221;
+}
+.a-Button.primary {
+  color: var(--on);
+  background: var(--solid);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 #ffffff40,
+    0 3px 6px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.a-Button svg {
+  flex-shrink: 0;
+}
+.a-Button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.a-Button:enabled:hover {
+  background: var(--well);
+}
+.a-Button.primary:enabled:hover {
+  background: color-mix(in srgb, var(--solid) 89%, #341200);
+}
+.a-Button:enabled:active {
+  transform: translateY(1px);
+}
+.pill {
+  display: inline-block;
+  margin: 2px 7px 2px 0;
+  max-width: 100%;
+  position: relative;
+}
+.pill > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pill > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--height) - 4px);
+  padding: 5px 14px;
+  font-size: 13px;
+  box-shadow: none;
+}
+.pill input:checked + span {
+  color: var(--accent);
+  border-color: var(--brand);
+  background: var(--tint);
+}
+.pill:hover > span,
+.a-TextField :is(input, textarea):hover {
+  border-color: var(--brand);
+}
+.a-CheckBox,
+.a-Slider input {
+  cursor: pointer;
+}
+.a-CheckBox input,
+.a-Slider input {
+  accent-color: var(--solid);
+  margin: 0;
+  cursor: pointer;
+}
+.a-CheckBox input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.a-Slider input {
+  width: 100%;
+  display: block;
+  min-height: 22px;
+}
+.a-Slider output {
+  font: 600 14px var(--mono);
+  color: var(--accent);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--tint);
+}
+.a-Divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2px 0;
+  width: 100%;
+}
+:where(
+  .a-Button,
+  .a-CheckBox input,
+  .a-TextField input,
+  .a-TextField textarea,
+  .a-Slider input
+):focus-visible,
+.pill input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--ring);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :host {
+    --speed: 0ms;
+  }
+}
+/* Use the same controls in the gallery, downloaded cards and offline examples. */
+.a-CheckBox input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, var(--panel));
+  background: var(--panel);
+  transition:
+    background var(--speed),
+    border-color var(--speed);
+}
+.a-CheckBox input:checked {
+  background: var(--solid);
+  border-color: var(--solid);
+}
+.a-CheckBox input:checked:before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border: solid var(--on);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.a-CheckBox input:hover {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.a-Slider input {
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--solid) var(--position),
+      color-mix(in srgb, var(--ink) 13%, var(--panel)) var(--position)
+    )
+    center/100% 5px no-repeat;
+  border: 0;
+  padding: 0;
+}
+.a-Slider input::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--solid);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 4px #23140125;
+}
+.a-Slider input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--solid);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 4px #23140125;
+}
+.a-Slider input:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px var(--tint);
+}
+.a-Slider input:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 5px var(--tint);
+}
+@media (forced-colors: active) {
+  .a-CheckBox input,
+  .a-Slider input,
+  .a-Slider input::-webkit-slider-thumb {
+    appearance: auto;
+  }
+  .a-CheckBox input:checked:before {
+    content: none;
+  }
+}
+
+        body{margin:0;background:var(--paper);font:14px var(--sans);color:var(--ink)}
+        main{max-width:540px;margin:6vh auto;padding:20px} h1,h2{font-size:16px;margin:24px 0 16px}
+        pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#20232a;color:white;
+            padding:20px;border-radius:12px;line-height:1.6}
+        `,notice:`Workbench Studio Harness
+Copyright 2026 PeterGuy326
+
+This project implements a subset of the A2UI 1.0 basic catalog.
+The optional verification script downloads upstream schemas from
+https://github.com/a2ui-project/a2ui for local validation.
+The upstream schemas are not bundled with this distribution.
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+`}});})();
