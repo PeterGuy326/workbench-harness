@@ -27,3 +27,9 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist
 - 逐个走通案例，至少测试一次退回、再次生成、模拟回执和产物下载。
 - 在手机和桌面宽度下检查导航与布局，使用键盘搜索、切换明暗和主题，解压 wuji-card.zip 后测试事件。
 - 只发布构建产物，核对分支和公开地址，避免带入个人文稿、凭据和运行记录。
+
+## 开发文档
+
+[快速上手](https://peterguy326.github.io/workbench-studio-harness/#start) 和案例页共用 `flow.js` 的本地预览。章节列表在 `guide.js` 的 `guidePages` 中，章节地址为 `#start/<page>/<section>`。更新标题时请保留已有的英文路径，站内搜索直接读取章节列表。
+
+发布前在快速上手中修改意见，切到 A2UI 消息核对字段，退回补图注后查看事件版本。再试一次退回、复审、下载和重置。确认「复制 Markdown」只包含公开文档。将下载的 my-review.json 放在仓库根目录，运行 `uv run wh validate my-review.json` 验证案例。

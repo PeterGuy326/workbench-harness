@@ -7,13 +7,14 @@ import {
   download,
 } from "../src/workbench_harness/static/ui.js";
 import { card } from "../src/workbench_harness/static/surface.js";
-import { produce, display } from "./preview.js";
+import { flow } from "./flow.js";
+import { guide, guidePages, navigateGuide } from "./guide.js";
 
 const repo = "https://github.com/PeterGuy326/workbench-studio-harness";
 const brand = "无极积木",
   en = "Wuji Blocks";
 const business = "工作台搭建";
-const routes = { components: "组件", cases: "工作台案例", theme: "设计与主题", start: "快速上手" };
+const routes = { start: "开发文档", components: "组件", cases: "工作台案例", theme: "设计与主题" };
 const box = (cls, ...items) => h("div", cls, ...items),
   title = (text) => h("h2", "", text),
   note = (...parts) => h("p", "muted", parts);
@@ -116,6 +117,7 @@ function search() {
   const list = [
     ...components.map((x) => ["components/" + x.name, x.title, x.name, x.description]),
     ...cases.map((x) => ["cases/" + x.id, x.title, x.category, x.summary]),
+    ...guidePages.map(([id, label, , group, hint]) => ["start/" + id, label, group, hint]),
     ...Object.entries(routes).map(([id, name]) => [id, name, "导航", ""]),
   ];
   function find() {
@@ -604,7 +606,7 @@ function detail(x) {
       matrix(x),
       box(
         "between sub",
-        a("#start", "quiet", "嵌入卡片", icon("code")),
+        a("#start/embed", "quiet", "嵌入卡片", icon("code")),
         cta("#components/" + other.name, "下一个 · " + other.title),
       ),
     ),
@@ -617,100 +619,54 @@ function scenario(r) {
     log = box("log"),
     history = box("timeline"),
     files = box("files");
-  let state, key, rev, artifacts;
+  let demo, artifacts;
   function reset() {
-    state = structuredClone(spec.values);
-    key = r.start;
-    rev = 1;
     artifacts = [];
-    log.replaceChildren(note("操作左侧卡片，查看传给宿主的事件。"));
+    demo = flow(spec, advance);
+    log.replaceChildren(note("操作卡片，查看传给宿主的事件。"));
     history.replaceChildren();
     files.replaceChildren();
-    draw();
+    draw(1);
   }
-  function draw() {
-    const step = r.steps[key];
-    const messages = structuredClone(spec.steps[key]);
-    const sid = "run_" + r.id + "_v" + rev;
-    for (const m of messages)
-      (m.createSurface || m.updateComponents || m.updateDataModel).surfaceId = sid;
-    for (const n of messages[1].updateComponents.components) {
-      if (n.action) n.action.event.context.revision = rev;
-      if (n.id.startsWith("fact_")) {
-        const field = n.id.slice(5);
-        n.text = r.fields[field].label + "　" + (display(state[field]) || "未填写");
-      }
-    }
-    const alert = h("p", { class: "error", role: "alert" });
-    const view = card(
-      messages,
-      (envelope) => {
-        if (envelope.action.surfaceId !== "run_" + r.id + "_v" + rev) return;
-        const action = step.actions.find((a) => a.event === envelope.action.name);
-        const next = { ...state, ...view.form };
-        const missing = action.require?.find(
-          (k) => next[k] === false || String(next[k]).trim() === "",
-        );
-        if (missing) {
-          alert.textContent = "请完成「" + r.fields[missing].label + "」";
-          $('[name="' + missing + '"]', view.el)?.focus();
-          return;
-        }
-        let results;
-        try {
-          results = produce(action, next);
-        } catch (e) {
-          alert.textContent = e.message;
-          return;
-        }
-        if (Object.keys(results).length) {
-          artifacts.unshift({ rev, results });
-          files.replaceChildren(
-            ...artifacts.map(({ rev, results }, i) => {
-              const group = h(
-                "details",
-                { open: i === 0 },
-                h(
-                  "summary",
-                  "",
-                  "第 " + rev + " 步生成 · " + Object.keys(results).length + " 份文件",
-                ),
-              );
-              for (const [name, text] of Object.entries(results))
-                group.append(
-                  box(
-                    "between",
-                    btn(
-                      name,
-                      () =>
-                        modal(
-                          name,
-                          code(text, "预览").el,
-                          btn("下载", () => download(name, text), "cta strong", "save"),
-                        ),
-                      "quiet",
-                      "file",
-                    ),
-                    tool("下载 " + name, "save", () => download(name, text)),
-                  ),
-                );
-              return group;
-            }),
+  function advance({ rev, results, envelope }) {
+    if (Object.keys(results).length) {
+      artifacts.unshift({ rev, results });
+      files.replaceChildren(
+        ...artifacts.map(({ rev, results }, i) => {
+          const group = h(
+            "details",
+            { open: i === 0 },
+            h("summary", "", "第 " + rev + " 步生成 · " + Object.keys(results).length + " 份文件"),
           );
-        }
-        state = next;
-        key = action.to;
-        rev++;
-        log.replaceChildren(code(json(envelope), "最近事件").el);
-        draw();
-        stage.scrollIntoView({ block: "nearest" });
-      },
-      () => (alert.textContent = ""),
-    );
-    view.restore(state);
-    const row = $(".a-Row", view.el);
-    if (row) row.before(alert);
-    stage.replaceChildren(view.el);
+          for (const [name, text] of Object.entries(results))
+            group.append(
+              box(
+                "between",
+                btn(
+                  name,
+                  () =>
+                    modal(
+                      name,
+                      code(text, "预览").el,
+                      btn("下载", () => download(name, text), "cta strong", "save"),
+                    ),
+                  "quiet",
+                  "file",
+                ),
+                tool("下载 " + name, "save", () => download(name, text)),
+              ),
+            );
+          return group;
+        }),
+      );
+    }
+    log.replaceChildren(code(json(envelope), "最近事件").el);
+    draw(rev + 1);
+    stage.scrollIntoView({ block: "nearest" });
+  }
+  function draw(rev) {
+    const { el, step } = demo.render();
+    stage.replaceChildren(el);
     history.append(h("span", "", String(rev).padStart(2, "0"), "  ", step.title));
     if (!step.actions?.length)
       stage.append(
@@ -894,62 +850,12 @@ function themes() {
     ),
   );
 }
-function start() {
-  return box(
-    "wrap section guide",
-    heading("Get started", "快速上手", "先试一张卡，再把它放进你的网页、聊天窗口或本机工作台。"),
-    box(
-      "split",
-      box(
-        "panel",
-        title("01　把卡片嵌进网页"),
-        note("下载独立示例，解压后在该目录启动静态服务。打开 http://localhost:8080 即可操作。"),
-        h(
-          "a",
-          { class: "cta strong", href: "wuji-card.zip", download: true },
-          icon("save", 17),
-          "下载卡片示例",
-        ),
-        code("python -m http.server 8080 --bind 127.0.0.1", "Shell").el,
-      ),
-      box(
-        "panel",
-        title("02　监听操作事件"),
-        note("用组件详情的「完整消息」替换 card.json。宿主负责权限、版本检查和业务操作。"),
-        code(
-          '<workbench-card></workbench-card>\n<script type="module">\n  import "./embed.js";\n  const el = document.querySelector("workbench-card");\n  el.messages = await (await fetch("./card.json")).json();\n  el.addEventListener("workbench-action", e => {\n    console.log(e.detail);\n  });\n</script>',
-          "HTML",
-        ).el,
-      ),
-    ),
-    box(
-      "panel",
-      title("03　在本机搭建工作台"),
-      note(
-        "安装 Python 3.11+、Git 和 uv。运行后访问 http://localhost:18028，在画布里编辑流程。另开终端运行 uv run wh tui，接着处理同一份记录。",
-      ),
-      code(
-        "git clone " + repo + ".git\ncd workbench-studio-harness\nuv sync --locked\nuv run wh web",
-        "Shell",
-      ).el,
-    ),
-    box(
-      "panel",
-      title("一起搭下一块积木"),
-      note(
-        "从真实工作里挑一个反复做的小步骤，写下输入、结果和需要人确认的地方。欢迎带着脱敏案例、组件提案或可复现的问题加入。",
-      ),
-      box(
-        "actions",
-        cta(repo + "/blob/main/CONTRIBUTING.md", "贡献指南", "strong", "jump"),
-        cta(repo + "/issues/new/choose", "提个想法", "outline", "jump"),
-        cta(repo + "/blob/main/docs/authoring.md", "写一个案例", "outline", "jump"),
-      ),
-    ),
-  );
-}
+let stopGuide;
 function route() {
-  const [key, id] = location.hash.slice(1).split("/");
+  const [key, id, anchor] = location.hash.slice(1).split("/");
+  if (key === "start" && navigateGuide(id, anchor)) return;
+  stopGuide?.();
+  stopGuide = null;
   const main = $("main");
   const section = Object.hasOwn(routes, key) ? key : "components";
   header(section);
@@ -977,7 +883,13 @@ function route() {
         ),
         caseGrid(cases),
       );
-  } else page = section === "theme" ? themes() : start();
+  } else if (section === "theme") page = themes();
+  else {
+    const doc = guide({ id, anchor, data, repo, copy, code, tool });
+    page = doc.el;
+    name = doc.name;
+    stopGuide = doc.dispose;
+  }
   document.title = name + " · " + business + " · " + brand + " " + en;
   main.replaceChildren(...[page].flat());
   main.focus({ preventScroll: true });

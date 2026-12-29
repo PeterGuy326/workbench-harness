@@ -1,5 +1,6 @@
 """Build a standalone public gallery from the packaged examples only."""
 
+import hashlib
 import json
 import os
 import shutil
@@ -32,12 +33,16 @@ def catalog():
 
 def build(out):
     data = catalog()
-    for file in ("index.html", "stack.svg", "theme.css", "site.css"):
+    for file in ("stack.svg", "guide.svg", "theme.css", "site.css", "guide.css"):
         shutil.copyfile(SITE / file, out / file)
     for file in ("mark.svg", "minis.png"):
         shutil.copyfile(STATIC / file, out / file)
     for file in ("LICENSE", "NOTICE"):
         shutil.copyfile(ROOT / file, out / file)
+    for image in ("studio.png", "terminal.png"):
+        shutil.copyfile(ROOT / "docs/images" / image, out / image)
+    shutil.copyfile(ROOT / "examples/first-workbench.json", out / "first-workbench.json")
+    shutil.copyfile(ROOT / "docs/case.schema.json", out / "case.schema.json")
     (out / ".nojekyll").touch()
     shutil.copytree(SITE / "brand", out / "brand")
     with ZipFile(out / "wuji-brand.zip", "w", ZIP_DEFLATED) as package:
@@ -61,6 +66,12 @@ def build(out):
         cwd=SITE,
         check=True,
     )
+    # Keep file:// previews working while invalidating old Pages bundles on each change.
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    for asset in ("app.js", "theme.css", "site.css", "guide.css"):
+        digest = hashlib.sha256((out / asset).read_bytes()).hexdigest()[:12]
+        html = html.replace(f'"./{asset}"', f'"./{asset}?v={digest}"')
+    (out / "index.html").write_text(html, encoding="utf-8")
     with ZipFile(out / "wuji-card.zip", "w", ZIP_DEFLATED) as package:
         for file in ("embed.js", "surface.js", "ui.js"):
             package.write(STATIC / file, file)
