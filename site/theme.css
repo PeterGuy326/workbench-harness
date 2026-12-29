@@ -262,3 +262,76 @@ h3.a-Text + .caption {
     --speed: 0ms;
   }
 }
+/* Use the same controls in the gallery, downloaded cards and offline examples. */
+.a-CheckBox input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, var(--panel));
+  background: var(--panel);
+  transition:
+    background var(--speed),
+    border-color var(--speed);
+}
+.a-CheckBox input:checked {
+  background: var(--solid);
+  border-color: var(--solid);
+}
+.a-CheckBox input:checked:before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border: solid var(--on);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.a-CheckBox input:hover {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.a-Slider input {
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--solid) var(--position),
+      color-mix(in srgb, var(--ink) 13%, var(--panel)) var(--position)
+    )
+    center/100% 5px no-repeat;
+  border: 0;
+  padding: 0;
+}
+.a-Slider input::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--solid);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 4px #23140125;
+}
+.a-Slider input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--solid);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 1px 4px #23140125;
+}
+.a-Slider input:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px var(--tint);
+}
+.a-Slider input:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 5px var(--tint);
+}
+@media (forced-colors: active) {
+  .a-CheckBox input,
+  .a-Slider input,
+  .a-Slider input::-webkit-slider-thumb {
+    appearance: auto;
+  }
+  .a-CheckBox input:checked:before {
+    content: none;
+  }
+}

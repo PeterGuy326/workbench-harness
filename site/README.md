@@ -33,3 +33,11 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist
 [快速上手](https://peterguy326.github.io/workbench-studio-harness/#start) 和案例页共用 `flow.js` 的本地预览。章节列表在 `guide.js` 的 `guidePages` 中，章节地址为 `#start/<page>/<section>`。更新标题时请保留已有的英文路径，站内搜索直接读取章节列表。
 
 发布前在快速上手中修改意见，切到 A2UI 消息核对字段，退回补图注后查看事件版本。再试一次退回、复审、下载和重置。确认「复制 Markdown」只包含公开文档。将下载的 my-review.json 放在仓库根目录，运行 `uv run wh validate my-review.json` 验证案例。
+
+## 组件示例
+
+组件总览、属性配置与离线 HTML 复用 `examples.js` 生成的 A2UI 消息，统一使用 `surface.js` 渲染。组合示例使用 Python 目录中的完整表单。参数表的「组合示例值」来自这个表单，预览的实时值见「完整消息」。预览中的文案和表单数据会写入导出文件，分享前请检查内容。
+
+- 下载离线 HTML 后可以直接打开。文件内包含当前示例、样式、渲染器和许可声明。
+- 接入现有页面时，下载 card.json 替换 wuji-card.zip 解压后的同名文件。输入型组件更改绑定值，按钮会派发 workbench-action。要查看带提交按钮的完整表单，请用组合示例。
+- 新增组件时，在 `examples.js` 添加预设和消息构造逻辑，在 `library.js` 添加图标，更新组件顺序和参数表。运行 `node --test tests/examples.test.mjs` 后，检查预览、重置、明暗模式与两种导出格式。

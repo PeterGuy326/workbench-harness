@@ -33,7 +33,15 @@ def catalog():
 
 def build(out):
     data = catalog()
-    for file in ("stack.svg", "guide.svg", "theme.css", "site.css", "guide.css"):
+    for file in (
+        "stack.svg",
+        "components.svg",
+        "guide.svg",
+        "theme.css",
+        "site.css",
+        "guide.css",
+        "library.css",
+    ):
         shutil.copyfile(SITE / file, out / file)
     for file in ("mark.svg", "minis.png"):
         shutil.copyfile(STATIC / file, out / file)
@@ -51,8 +59,27 @@ def build(out):
             package.write(asset, asset.name)
         for file in ("LICENSE", "NOTICE"):
             package.write(out / file, file)
-    entry = "import {init} from './main.js';init(" + json.dumps(data, ensure_ascii=False) + ")"
     binary = SITE / "node_modules/.bin" / ("esbuild.cmd" if os.name == "nt" else "esbuild")
+    renderer = subprocess.run(
+        [str(binary), "standalone.js", "--bundle", "--target=es2022", "--minify", "--charset=utf8"],
+        cwd=SITE,
+        check=True,
+        capture_output=True,
+    )
+    data["offline"] = {
+        "js": renderer.stdout.decode(),
+        "css": (SITE / "theme.css").read_text(encoding="utf-8")
+        + """
+        body{margin:0;background:var(--paper);font:14px var(--sans);color:var(--ink)}
+        main{max-width:540px;margin:6vh auto;padding:20px} h1,h2{font-size:16px;margin:24px 0 16px}
+        pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#20232a;color:white;
+            padding:20px;border-radius:12px;line-height:1.6}
+        """,
+        "notice": "\n".join(
+            (out / file).read_text(encoding="utf-8") for file in ("NOTICE", "LICENSE")
+        ),
+    }
+    entry = "import {init} from './main.js';init(" + json.dumps(data, ensure_ascii=False) + ")"
     subprocess.run(
         [
             str(binary),
@@ -68,7 +95,7 @@ def build(out):
     )
     # Keep file:// previews working while invalidating old Pages bundles on each change.
     html = (SITE / "index.html").read_text(encoding="utf-8")
-    for asset in ("app.js", "theme.css", "site.css", "guide.css"):
+    for asset in ("app.js", "theme.css", "site.css", "guide.css", "library.css"):
         digest = hashlib.sha256((out / asset).read_bytes()).hexdigest()[:12]
         html = html.replace(f'"./{asset}"', f'"./{asset}?v={digest}"')
     (out / "index.html").write_text(html, encoding="utf-8")

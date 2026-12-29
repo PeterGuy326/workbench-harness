@@ -1,6 +1,12 @@
 /** A2UI basic 1.0 subset emitted by surface.py. No evaluation, HTML or external resources. */
 import { h, icon } from "./ui.js";
 
+function updateRange(input) {
+  const span = Number(input.max) - Number(input.min);
+  const ratio = span > 0 ? (Number(input.value) - Number(input.min)) / span : 0;
+  input.style.setProperty("--position", ratio * 100 + "%");
+}
+
 export function card(messages, onAction = () => {}, onChange = () => {}) {
   const surface = messages[0].createSurface;
   const components = messages[1].updateComponents.components;
@@ -109,10 +115,12 @@ export function card(messages, onAction = () => {}, onChange = () => {}) {
             step: 1,
             oninput: (e) => {
               count.textContent = e.target.value;
+              updateRange(e.target);
               edit(Number(e.target.value));
             },
           }),
         );
+        updateRange(input);
         view = h("label", cls, h("span", "", n.label, count), input);
         break;
       }
@@ -149,8 +157,10 @@ export function card(messages, onAction = () => {}, onChange = () => {}) {
       } else if (input.type === "checkbox") input.checked = value;
       else {
         input.value = value;
-        if (input.type === "range")
+        if (input.type === "range") {
           input.previousElementSibling.querySelector("output").textContent = value;
+          updateRange(input);
+        }
       }
       form[key] = value;
     }

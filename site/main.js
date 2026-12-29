@@ -7,6 +7,7 @@ import {
   download,
 } from "../src/workbench_harness/static/ui.js";
 import { card } from "../src/workbench_harness/static/surface.js";
+import { library } from "./library.js";
 import { flow } from "./flow.js";
 import { guide, guidePages, navigateGuide } from "./guide.js";
 
@@ -14,7 +15,12 @@ const repo = "https://github.com/PeterGuy326/workbench-studio-harness";
 const brand = "无极积木",
   en = "Wuji Blocks";
 const business = "工作台搭建";
-const routes = { start: "开发文档", components: "组件", cases: "工作台案例", theme: "设计与主题" };
+const routes = {
+  start: "开发文档",
+  components: "组件库",
+  cases: "工作台案例",
+  theme: "设计与主题",
+};
 const box = (cls, ...items) => h("div", cls, ...items),
   title = (text) => h("h2", "", text),
   note = (...parts) => h("p", "muted", parts);
@@ -225,129 +231,6 @@ function tabs(options, initial, change) {
   }
   return items;
 }
-function specimen(x) {
-  const messages = structuredClone(data.surface);
-  const nodes = messages[1].updateComponents.components;
-  const by = (id) => nodes.find((n) => n.id === id);
-  const form = messages[2].updateDataModel.value;
-  form.checked = true;
-  form.seconds = 45;
-  form.headline = "我的第一篇开发手记";
-  by("field_mode").options.push({ label: "方形", value: "方形" });
-  by("label_confirm").text = "确认方案";
-  const view = card(messages, () => toast("收到 confirm 事件 · 仅本页预览"));
-  const node = (id) => $('[data-node="' + id + '"]', view.el);
-  const target = node(x.node.id);
-  switch (x.name) {
-    case "Button":
-      return box(
-        "actions",
-        btn("取消", () => toast("已取消本次预览"), "a-Button"),
-        target,
-      );
-    case "Card":
-      node("stack").replaceChildren(node("title"), node("field_checked"));
-      break;
-    case "Column":
-      target.replaceChildren(node("title"), node("hint"));
-      break;
-    case "Row":
-      target.prepend(
-        btn(
-          "重置",
-          () => {
-            view.restore({ checked: false });
-            toast("已取消勾选");
-          },
-          "a-Button",
-        ),
-        node("field_checked"),
-      );
-      target.lastChild.remove();
-      break;
-    case "Divider":
-      return box("sep", h("span", "", "视频方案"), target, h("small", "", "核对标题与时长"));
-    case "Text":
-      return box("types", target, node("hint"));
-  }
-  return target;
-}
-function home() {
-  const grid = box("grid");
-  function filter(kind) {
-    grid.replaceChildren(
-      ...components
-        .filter((x) => kind === "全部" || kind === x.category)
-        .map((x) =>
-          h(
-            "article",
-            "tile",
-            box("sample " + x.name, specimen(x)),
-            a(
-              "#components/" + x.name,
-              "tile-link",
-              h("b", "", x.title),
-              h("span", "", x.name),
-              icon("jump", 16),
-            ),
-          ),
-        ),
-    );
-  }
-  filter("全部");
-  return [
-    h(
-      "section",
-      "hero",
-      box(
-        "wrap hero-inner",
-        box(
-          "intro",
-          box("eyebrow", h("span", "version", "v" + data.version), "Workbench Studio Harness"),
-          h("h1", "", business, h("span", "", ".")),
-          h(
-            "p",
-            "",
-            "挑组件、连步骤，搭出自己的 AI 工作台。",
-            h("br"),
-            "从一张审稿卡开始，在网页、聊天和终端里接力。",
-          ),
-          box(
-            "actions",
-            cta("#start", "快速上手", "strong"),
-            a("#cases/review", "cta outline", icon("play", 15), "试试审稿卡"),
-          ),
-        ),
-        h("img", {
-          class: "hero-art",
-          src: "stack.svg",
-          alt: "以 W 为标志的三层积木，周围悬浮着开关、代码键与滑杆",
-          width: 660,
-          height: 410,
-        }),
-      ),
-    ),
-    box(
-      "wrap section",
-      box(
-        "between section-head",
-        h("h2", "", "组件总览", h("sup", "", components.length)),
-        tabs(
-          Object.fromEntries(["全部", "输入", "动作", "布局", "内容"].map((x) => [x, x])),
-          "全部",
-          filter,
-        ),
-      ),
-      grid,
-      box(
-        "between section-head more",
-        title("从案例开始"),
-        a("#cases", "quiet", "全部案例", icon("right", 16)),
-      ),
-      caseGrid(cases.slice(0, 3)),
-    ),
-  ];
-}
 function caseGrid(rows) {
   const pos = {
     pen: 8,
@@ -375,25 +258,6 @@ function caseGrid(rows) {
       ),
     ),
   );
-}
-function aside(current) {
-  const nav = h("aside", "", a("#components", "back", icon("grid", 15), "组件总览"));
-  const select = h("select", {
-    "aria-label": "切换组件",
-    onchange: (e) => (location.hash = "components/" + e.target.value),
-  });
-  for (const group of ["输入", "动作", "布局", "内容"]) {
-    nav.append(h("small", "", group));
-    for (const c of components.filter((x) => x.category === group)) {
-      nav.append(
-        a("#components/" + c.name, c === current ? "active" : "", c.title, h("span", "", c.name)),
-      );
-      select.append(
-        h("option", { value: c.name, selected: c === current }, c.title + " " + c.name),
-      );
-    }
-  }
-  return [nav, select];
 }
 const props = {
   Card: [["child", "ID", "指向唯一的内容容器，通常为 stack。"]],
@@ -448,22 +312,35 @@ function matrix(x) {
           "。",
       ],
     );
+  const sample = (key) => {
+    const read = (k) => k.split(".").reduce((obj, prop) => obj?.[prop], x.node);
+    if (key === "action.event") return x.node.action.event.name;
+    if (key === "options") return x.node.options.map((o) => o.label).join(" / ");
+    if (key === "value") return x.node.value["@path"];
+    return key
+      .split(" / ")
+      .map((k) => read(k) ?? "—")
+      .join(" / ");
+  };
+  const headings = ["属性", "类型或取值", "组合示例值", "说明"];
   const row = (tag, cells) =>
     h(
       "tr",
       "",
-      cells.map((t) => h(tag, "", t)),
+      cells.map((t, i) =>
+        h(tag, tag === "th" ? { scope: "col" } : { "data-label": headings[i] }, t),
+      ),
     );
   return box(
     "table",
     h(
       "table",
       "",
-      h("thead", "", row("th", ["属性", "类型或取值", "说明"])),
+      h("thead", "", row("th", headings)),
       h(
         "tbody",
         "",
-        rows.map((c) => row("td", c)),
+        rows.map(([key, type, desc]) => row("td", [key, type, String(sample(key)), desc])),
       ),
     ),
   );
@@ -525,7 +402,7 @@ function rejection() {
     box("between", status, run),
   );
 }
-function detail(x) {
+function composition(x) {
   const preview = box("preview");
   const panel = code(json(x.node), "A2UI 1.0");
   const side = box("inspect");
@@ -586,31 +463,11 @@ function detail(x) {
     show();
   }
   setup();
-  const i = components.indexOf(x),
-    other = components[(i + 1) % components.length];
-  return box(
-    "wrap docs",
-    aside(x),
-    box(
-      "doc",
-      heading(
-        x.category + " / " + x.name,
-        x.title,
-        x.description,
-        btn("复制链接", () => copy(location.href), "quiet", "copy"),
-      ),
-      x.name === "Button" && rejection(),
-      box("between sub", title("交互示例"), btn("重置", setup, "quiet", "refresh")),
-      box("split viewer", preview, side),
-      box("between sub", title("组件参数"), a("#theme", "quiet", "调整主题", icon("right", 15))),
-      matrix(x),
-      box(
-        "between sub",
-        a("#start/embed", "quiet", "嵌入卡片", icon("code")),
-        cta("#components/" + other.name, "下一个 · " + other.title),
-      ),
-    ),
-  );
+  return [
+    box("between sub", title("组合示例"), btn("重置", setup, "quiet", "refresh")),
+    h("p", "doc-text", "在完整视频方案中调整字段，查看节点、表单和提交事件。"),
+    box("split viewer", preview, side),
+  ];
 }
 
 function scenario(r) {
@@ -863,10 +720,24 @@ function route() {
     name = routes[section];
   if (section === "components") {
     const c = components.find((c) => c.name === id);
-    if (c) {
-      name = c.title + " " + c.name;
-      page = detail(c);
-    } else page = home();
+    if (c) name = c.title + " " + c.name;
+    page = library(
+      {
+        components,
+        data,
+        cases,
+        code,
+        tool,
+        copy,
+        tabs,
+        toast,
+        matrix,
+        rejection,
+        composition,
+        caseGrid,
+      },
+      c,
+    );
   } else if (section === "cases") {
     const r = cases.find((r) => r.id === id);
     if (r) {
