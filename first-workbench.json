@@ -1,0 +1,73 @@
+{
+  "id": "first-workbench",
+  "title": "第一张交接卡",
+  "summary": "写一句交接说明，确认后生成文档。",
+  "category": "我的案例",
+  "start": "draft",
+  "fields": {
+    "task": {
+      "label": "交接事项",
+      "kind": "paragraph",
+      "default": "周五前复查用户反馈。"
+    },
+    "checked": {
+      "label": "已核对内容",
+      "kind": "check",
+      "default": false
+    }
+  },
+  "steps": {
+    "draft": {
+      "title": "准备交接",
+      "prompt": "写下下一位同事需要知道的事。",
+      "edit": [
+        "task"
+      ],
+      "actions": [
+        {
+          "event": "next",
+          "label": "继续",
+          "to": "review",
+          "require": [
+            "task"
+          ]
+        }
+      ]
+    },
+    "review": {
+      "title": "确认事项",
+      "prompt": "核对内容或返回修改。",
+      "edit": [
+        "checked"
+      ],
+      "show": [
+        "task"
+      ],
+      "actions": [
+        {
+          "event": "save",
+          "label": "保存",
+          "to": "done",
+          "require": [
+            "checked"
+          ],
+          "files": {
+            "handoff.md": "# 交接事项\n\n{task}"
+          }
+        },
+        {
+          "event": "revise",
+          "label": "修改",
+          "to": "draft"
+        }
+      ]
+    },
+    "done": {
+      "title": "已完成",
+      "prompt": "交接文档已在本地保存。",
+      "show": [
+        "task"
+      ]
+    }
+  }
+}
